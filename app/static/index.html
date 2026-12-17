@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3E6B">
+    <title data-i18n="landing_document_title">VillageCare - Rural Health Assistance</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=24">
+    <link rel="stylesheet" href="/static/css/utilities.css">
+    <link rel="stylesheet" href="/static/css/theme.css?v=25">
+    <!-- Local Lucide Icons -->
+    <script src="/static/js/lucide.min.js"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+    <body class="landing-body min-h-screen flex flex-col text-[var(--text-muted)]">
+
+    <!-- Top Sand Header + Sliding 7px Woven Stripe -->
+    <header class="public-topbar sticky top-0 z-30">
+        <div class="vc-container py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-decoration-none shrink-0">
+                <div class="w-10 h-10 rounded-[6px] brand-icon-box flex items-center justify-center shrink-0">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight flex items-center gap-2 whitespace-nowrap">
+                        <span data-i18n="app_title">VillageCare</span>
+                    </h1>
+                </div>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-2 max-w-full">
+                <!-- Language Switcher -->
+                <div class="lang-switcher-pill" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+                    <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+                    <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+                </div>
+            </div>
+        </div>
+        <div class="header-woven-stripe" aria-hidden="true"></div>
+    </header>
+
+    <!-- Centered Main Container (max-width 1280px, 24px side padding) -->
+    <main class="landing-main vc-container flex-1 flex flex-col w-full">
+
+        <!-- Split Screen Hero: Deep Navy Panel Left (#0D3E6B), Vertical-Centered Sign-in Right -->
+        <div class="login-split-shell w-full">
+
+            <!-- Left Deep Navy Panel (Dot Grid, High-Contrast Serif Headline + Marker Word, 3 Checkmarks, Zero Illustrations) -->
+            <section class="landing-hero-panel vc-stagger-1 landing-reveal" aria-label="VillageCare overview">
+                <div class="space-y-5">
+                    <h2 id="landing-hero-headline" class="hero-display-title">
+                        <span class="hero-heading-line">Rural healthcare</span>
+                        <span class="hero-heading-line">for every <mark class="hero-word-mark">family</mark></span>
+                    </h2>
+                    <p class="hero-lead-copy" data-i18n="landing_hero_description">
+                        Connecting patients, health workers, and healthcare services in one place.
+                    </p>
+                </div>
+
+                <ul class="hero-check-list" aria-label="Key capabilities">
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_benefit_voice_title">Voice support</span>
+                    </li>
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_benefit_lang_desc">English, Hindi, Telugu, Tamil</span>
+                    </li>
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_benefit_mobile_desc">Use on any smartphone</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Right Sign-In Column (Stacks First <= 900px) -->
+            <div class="landing-signin-col vc-stagger-2 landing-reveal">
+                <div class="landing-signin-panel space-y-5">
+                    <div>
+                        <h3 id="landing-welcome-heading" class="signin-serif-heading">Welcome back</h3>
+                        <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="landing_login_subtitle">One sign-in for patients, health workers, and administrators</p>
+                    </div>
+
+                    <!-- Common Login Form -->
+                    <form id="landing-login-form" onsubmit="handlePortalLogin(event)" class="space-y-4">
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="portal-username" data-i18n="landing_username_label">Username or mobile number</label>
+                            <input type="text" id="portal-username" required class="form-input w-full" autocomplete="username" data-i18n-placeholder="landing_username_placeholder" placeholder="Enter your username or mobile number">
+                        </div>
+
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="portal-password" data-i18n="landing_password_label">Password</label>
+                            <div class="password-field-wrap">
+                                <input type="password" id="portal-password" required class="form-input w-full" autocomplete="current-password" data-i18n-placeholder="landing_password_placeholder" placeholder="Enter your password">
+                                <button type="button" id="portal-password-toggle" class="password-toggle-btn" onclick="togglePasswordVisibility()" aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <div class="flex justify-end mt-1.5">
+                                <button type="button" id="forgot-password-toggle-btn" onclick="toggleForgotPasswordPanel()" class="btn-inline-link text-base hover:underline font-semibold" data-i18n="forgot_password_link">Forgot password?</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-signin-primary w-full py-3.5">
+                            <span id="portal-login-btn-text" data-i18n="landing_signin_common">Sign in</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5 btn-arrow-icon" aria-hidden="true"></i>
+                        </button>
+                    </form>
+
+                    <div class="signin-or-divider" aria-hidden="true"><span>or</span></div>
+
+                    <a href="/register" class="btn btn-outline w-full py-3 min-h-[52px]">
+                        <span data-i18n="landing_register_link">New patient? Create an account</span>
+                    </a>
+
+                    <div class="pt-1">
+                        <button type="button" id="landing-listen-steps-btn" onclick="speakLandingSteps()" class="btn-inline-link inline-flex items-center gap-2 text-base">
+                            <i data-lucide="volume-2" class="w-4 h-4" aria-hidden="true"></i>
+                            <span>Listen to these steps</span>
+                        </button>
+                    </div>
+
+                    <!-- Password Reset Request & Completion Panel -->
+                    <div id="forgot-password-panel" class="mt-4 pt-4 border-t border-[var(--border)] space-y-4" hidden>
+                        <div class="flex items-center justify-between gap-2">
+                            <h4 class="text-base font-bold text-[var(--heading)]" data-i18n="forgot_password_title">Password Reset</h4>
+                            <button type="button" onclick="toggleForgotPasswordPanel(false)" class="btn btn-outline btn-sm" data-i18n="btn_cancel">Cancel</button>
+                        </div>
+                        <form id="forgot-request-form" onsubmit="handleForgotPasswordRequest(event)" class="space-y-3">
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="fp-username" data-i18n="landing_username_label">Username or mobile number</label>
+                                <input type="text" id="fp-username" required class="form-input w-full" maxlength="100" data-i18n-placeholder="landing_username_placeholder" placeholder="Enter your username or mobile number">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="fp-reason" data-i18n="forgot_reason_label">Reason (optional)</label>
+                                <input type="text" id="fp-reason" class="form-input w-full" maxlength="500" data-i18n-placeholder="forgot_reason_placeholder" placeholder="e.g. Forgot password or new phone">
+                            </div>
+                            <button type="submit" class="btn btn-outline btn-block" data-i18n="forgot_submit_btn">Request Password Reset</button>
+                        </form>
+                        <div id="fp-status-msg" class="hospital-card p-3 text-base text-[var(--heading)]" hidden></div>
+
+                        <form id="reset-complete-form" onsubmit="handleCompletePasswordReset(event)" class="space-y-3 pt-3 border-t border-[var(--border)]">
+                            <p class="text-base font-semibold text-[var(--heading)]" data-i18n="reset_with_code_heading">Already have an approved reset code?</p>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="rp-username" data-i18n="landing_username_label">Username or mobile number</label>
+                                <input type="text" id="rp-username" required class="form-input w-full" maxlength="100">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="rp-code" data-i18n="reset_code_label">Admin Reset Code</label>
+                                <input type="text" id="rp-code" required class="form-input w-full" maxlength="100" placeholder="e.g. A1B2C3D4E5">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="rp-new-password" data-i18n="reset_new_password_label">New Password (min 6 characters)</label>
+                                <input type="password" id="rp-new-password" required minlength="6" maxlength="128" class="form-input w-full">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" data-i18n="reset_set_password_btn">Set New Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Plain Row of 4 Equal Features (Single Stroke Icon Style #1565C0) -->
+        <section class="landing-benefits-row w-full vc-stagger-3 landing-reveal" aria-label="Platform highlights">
+            <div class="landing-benefit-item">
+                <i data-lucide="mic" class="w-6 h-6 landing-benefit-icon" aria-hidden="true"></i>
+                <div>
+                    <h3 class="benefit-highlight-title" data-i18n="landing_benefit_voice_title">Voice Support</h3>
+                    <p class="benefit-highlight-desc" data-i18n="landing_benefit_voice_desc">Listen and speak in your language</p>
+                </div>
+            </div>
+            <div class="landing-benefit-item">
+                <i data-lucide="home" class="w-6 h-6 landing-benefit-icon" aria-hidden="true"></i>
+                <div>
+                    <h3 class="benefit-highlight-title" data-i18n="landing_benefit_rural_title">Rural Friendly</h3>
+                    <p class="benefit-highlight-desc" data-i18n="landing_benefit_rural_desc">Simple, clear and easy to use</p>
+                </div>
+            </div>
+            <div class="landing-benefit-item">
+                <i data-lucide="languages" class="w-6 h-6 landing-benefit-icon" aria-hidden="true"></i>
+                <div>
+                    <h3 class="benefit-highlight-title" data-i18n="landing_benefit_lang_title">Multi-language</h3>
+                    <p class="benefit-highlight-desc" data-i18n="landing_benefit_lang_desc">English, Hindi, Telugu, Tamil</p>
+                </div>
+            </div>
+            <div class="landing-benefit-item">
+                <i data-lucide="smartphone" class="w-6 h-6 landing-benefit-icon" aria-hidden="true"></i>
+                <div>
+                    <h3 class="benefit-highlight-title" data-i18n="landing_benefit_mobile_title">Works on Mobile</h3>
+                    <p class="benefit-highlight-desc" data-i18n="landing_benefit_mobile_desc">Use on any smartphone</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Platform Tour: Underlined Tabs, Sliding 200ms Indicator & Static 16:10 Screenshots -->
+        <section id="landing-showcase" class="landing-tour-section vc-stagger-4 landing-reveal" aria-label="See how VillageCare works">
+            <div class="tour-header-row">
+                <h2 class="section-heading">See how VillageCare works</h2>
+            </div>
+
+            <div class="tour-tablist-wrap">
+                <div class="tour-tablist" id="tour-tablist" role="tablist" aria-label="Application screens">
+                    <button type="button" role="tab" id="tour-tab-0" aria-controls="tour-panel-0" aria-selected="true" tabindex="0" class="tour-tab-btn active" onclick="setLandingShowcaseSlide(0)">Patient Portal</button>
+                    <button type="button" role="tab" id="tour-tab-1" aria-controls="tour-panel-1" aria-selected="false" tabindex="-1" class="tour-tab-btn" onclick="setLandingShowcaseSlide(1)">Prescription Vision</button>
+                    <button type="button" role="tab" id="tour-tab-2" aria-controls="tour-panel-2" aria-selected="false" tabindex="-1" class="tour-tab-btn" onclick="setLandingShowcaseSlide(2)">Voice &amp; Assistant</button>
+                    <button type="button" role="tab" id="tour-tab-3" aria-controls="tour-panel-3" aria-selected="false" tabindex="-1" class="tour-tab-btn" onclick="setLandingShowcaseSlide(3)">Health Worker Portal</button>
+                    <button type="button" role="tab" id="tour-tab-4" aria-controls="tour-panel-4" aria-selected="false" tabindex="-1" class="tour-tab-btn" onclick="setLandingShowcaseSlide(4)">Admin Dashboard</button>
+                    <span id="tour-tab-indicator" class="tour-tab-indicator" aria-hidden="true"></span>
+                </div>
+                <div class="tour-step-links">
+                    <button type="button" id="showcase-prev-btn" class="btn-inline-link" onclick="stepLandingShowcase(-1)" aria-label="Previous preview">Previous</button>
+                    <button type="button" id="showcase-next-btn" class="btn-inline-link" onclick="stepLandingShowcase(1)" aria-label="Next preview">Next</button>
+                </div>
+            </div>
+
+            <div id="landing-showcase-panels">
+                <div role="tabpanel" id="tour-panel-0" aria-labelledby="tour-tab-0" class="tour-panel">
+                    <div>
+                        <span class="tour-panel-tag">Patient Care</span>
+                        <h3 class="tour-panel-heading">Simple Rural Patient Dashboard</h3>
+                        <p class="text-base text-[var(--text-muted)]">Large visual tiles for Scan Paper, Talk to Us, My Health Worker, daily medicine schedules, and one-tap 108 ambulance information.</p>
+                    </div>
+                    <div class="tour-screenshot-frame">
+                        <img class="tour-screenshot-img" src="/static/img/previews/patient-dashboard.png" alt="VillageCare Patient Portal dashboard preview">
+                    </div>
+                </div>
+
+                <div role="tabpanel" id="tour-panel-1" aria-labelledby="tour-tab-1" class="tour-panel" hidden>
+                    <div>
+                        <span class="tour-panel-tag">AI Prescription Reading</span>
+                        <h3 class="tour-panel-heading">Side-by-Side Original &amp; Reviewed Medicines</h3>
+                        <p class="text-base text-[var(--text-muted)]">Patients compare the uploaded prescription photo beside clear extracted medicine directions, with unclear items marked for doctor or pharmacist confirmation.</p>
+                    </div>
+                    <div class="tour-screenshot-frame">
+                        <img class="tour-screenshot-img" src="/static/img/previews/prescription-vision.png" alt="VillageCare Prescription Vision side-by-side workspace" loading="lazy">
+                    </div>
+                </div>
+
+                <div role="tabpanel" id="tour-panel-2" aria-labelledby="tour-tab-2" class="tour-panel" hidden>
+                    <div>
+                        <span class="tour-panel-tag">Multilingual Voice</span>
+                        <h3 class="tour-panel-heading">VillageCare Assistant &amp; Regional Speech</h3>
+                        <p class="text-base text-[var(--text-muted)]">Listen and ask questions in English, हिंदी (Hindi), తెలుగు (Telugu), and தமிழ் (Tamil) powered by verified health guides and regional audio.</p>
+                    </div>
+                    <div class="tour-screenshot-frame">
+                        <img class="tour-screenshot-img" src="/static/img/previews/voice-assistant.png" alt="VillageCare multilingual voice settings and assistant" loading="lazy">
+                    </div>
+                </div>
+
+                <div role="tabpanel" id="tour-panel-3" aria-labelledby="tour-tab-3" class="tour-panel" hidden>
+                    <div>
+                        <span class="tour-panel-tag">PHC Workflows</span>
+                        <h3 class="tour-panel-heading">Healthcare Worker Coordination</h3>
+                        <p class="text-base text-[var(--text-muted)]">Track assigned patients, review uploaded prescriptions, add visit guidance notes, manage appointments, and respond to missed-dose follow-ups.</p>
+                    </div>
+                    <div class="tour-screenshot-frame">
+                        <img class="tour-screenshot-img" src="/static/img/previews/worker-portal.png" alt="VillageCare Healthcare Worker Portal preview" loading="lazy">
+                    </div>
+                </div>
+
+                <div role="tabpanel" id="tour-panel-4" aria-labelledby="tour-tab-4" class="tour-panel" hidden>
+                    <div>
+                        <span class="tour-panel-tag">Operations</span>
+                        <h3 class="tour-panel-heading">Admin Facility &amp; Care Oversight</h3>
+                        <p class="text-base text-[var(--text-muted)]">Assign health workers to patients, monitor healthcare facility directories, approve password resets, and track system audit logs.</p>
+                    </div>
+                    <div class="tour-screenshot-frame">
+                        <img class="tour-screenshot-img" src="/static/img/previews/admin-portal.png" alt="VillageCare Admin Portal preview" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="/static/js/api.js?v=20"></script>
+    <script src="/static/js/i18n.js?v=20"></script>
+    <script src="/static/js/landing_i18n.js?v=20"></script>
+    <script src="/static/js/ui_accessibility.js?v=20"></script>
+    <script src="/static/js/pwa.js?v=20"></script>
+    <script src="/static/js/landing_visuals.js?v=1" defer></script>
+    <script>
+        function togglePasswordVisibility() {
+            const input = document.getElementById("portal-password");
+            const btn = document.getElementById("portal-password-toggle");
+            if (!input || !btn) return;
+            const revealing = input.type === "password";
+            input.type = revealing ? "text" : "password";
+            btn.textContent = revealing ? "Hide" : "Show";
+            btn.setAttribute("aria-label", revealing ? "Hide password" : "Show password");
+            btn.setAttribute("aria-pressed", revealing ? "true" : "false");
+        }
+
+        function speakLandingSteps() {
+            const lang = localStorage.getItem("app_lang") || "en";
+            const msg = lang === "hi"
+                ? "लॉग इन करने के लिए अपना उपयोगकर्ता नाम या मोबाइल नंबर और पासवर्ड लिखें, फिर साइन इन दबाएँ। नए मरीज़ नीचे दिए गए पंजीकरण बटन से खाता बना सकते हैं।"
+                : lang === "te"
+                    ? "సైన్ ఇన్ చేయడానికి మీ యూజర్ పేరు లేదా మొబైల్ నంబర్ మరియు పాస్‌వర్డ్ నమోదు చేసి సైన్ ఇన్ నొక్కండి. కొత్త రోగులు క్రింది ఖాతా సృష్టించు బటన్ ద్వారా నమోదు చేసుకోవచ్చు."
+                    : lang === "ta"
+                        ? "உள்நுழைய உங்கள் பயனர் பெயர் அல்லது மொபைல் எண் மற்றும் கடவுச்சொல்லை உள்ளிட்டு உள்நுழைவு பொத்தானை அழுத்தவும். புதிய நோயாளிகள் கீழே புதிய கணக்கு உருவாக்கலாம்."
+                        : "Enter your username or mobile number and password, then select Sign in. New patients can select New patient Create an account below.";
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(msg);
+                utter.lang = lang === "hi" ? "hi-IN" : lang === "te" ? "te-IN" : lang === "ta" ? "ta-IN" : "en-IN";
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function syncLandingCopyForLanguage(lang) {
+            const headline = document.getElementById("landing-hero-headline");
+            const welcome = document.getElementById("landing-welcome-heading");
+            const active = (lang || localStorage.getItem("app_lang") || "en").toLowerCase();
+            if (headline) {
+                if (active === "en") {
+                    headline.innerHTML = 'Rural healthcare for every <mark class="hero-word-mark">family</mark>';
+                } else if (typeof t === "function") {
+                    const txt = t("landing_village_tagline", "Rural healthcare for every family");
+                    const parts = txt.trim().split(/\s+/);
+                    const last = parts.pop() || "";
+                    headline.innerHTML = `${parts.join(" ")} <mark class="hero-word-mark">${last}</mark>`.trim();
+                }
+            }
+            if (welcome) {
+                welcome.textContent = active === "en" ? "Welcome back" : (typeof t === "function" ? t("landing_login_title", "Welcome back") : "Welcome back");
+            }
+        }
+
+        async function handlePortalLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById("portal-username").value.trim();
+            const password = document.getElementById("portal-password").value;
+
+            try {
+                const res = await apiRequest("/api/auth/login", {
+                    method: "POST",
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (res && res.access_token) {
+                    setAuthSession(res);
+                    const roleLabel = res.role === "patient"
+                        ? t("landing_role_patient", "Patient")
+                        : (res.role === "healthcare_worker" || res.role === "worker")
+                            ? t("landing_role_worker", "Health worker")
+                            : t("landing_role_admin", "Administrator");
+                    showToast(`Signed in as ${roleLabel}.`, "success");
+                    setTimeout(() => {
+                        if (res.role === "patient") window.location.href = "/patient";
+                        else if (res.role === "healthcare_worker" || res.role === "worker") window.location.href = "/worker";
+                        else if (res.role === "admin") window.location.href = "/admin";
+                    }, 300);
+                }
+            } catch (err) {
+                // Handled in apiRequest
+            }
+        }
+
+        function toggleForgotPasswordPanel(forceState) {
+            const panel = document.getElementById("forgot-password-panel");
+            if (!panel) return;
+            panel.hidden = typeof forceState === "boolean" ? !forceState : !panel.hidden;
+            if (!panel.hidden) {
+                const loginUser = document.getElementById("portal-username")?.value?.trim();
+                if (loginUser) {
+                    const fpUser = document.getElementById("fp-username");
+                    const rpUser = document.getElementById("rp-username");
+                    if (fpUser && !fpUser.value) fpUser.value = loginUser;
+                    if (rpUser && !rpUser.value) rpUser.value = loginUser;
+                }
+            }
+        }
+
+        async function handleForgotPasswordRequest(e) {
+            e.preventDefault();
+            const username = document.getElementById("fp-username").value.trim();
+            const reason = document.getElementById("fp-reason").value.trim();
+            const statusBox = document.getElementById("fp-status-msg");
+            try {
+                const res = await apiRequest("/api/auth/forgot-password", {
+                    method: "POST",
+                    body: JSON.stringify({ username, reason })
+                });
+                if (res && statusBox) {
+                    statusBox.textContent = res.message;
+                    statusBox.hidden = false;
+                    document.getElementById("rp-username").value = username;
+                    showToast(t("forgot_submitted_toast", "Reset request submitted."), "success");
+                }
+            } catch (_) {}
+        }
+
+        async function handleCompletePasswordReset(e) {
+            e.preventDefault();
+            const username = document.getElementById("rp-username").value.trim();
+            const reset_code = document.getElementById("rp-code").value.trim();
+            const new_password = document.getElementById("rp-new-password").value;
+            const statusBox = document.getElementById("fp-status-msg");
+            try {
+                const res = await apiRequest("/api/auth/reset-password", {
+                    method: "POST",
+                    body: JSON.stringify({ username, reset_code, new_password })
+                });
+                if (res) {
+                    if (statusBox) {
+                        statusBox.textContent = res.message;
+                        statusBox.hidden = false;
+                    }
+                    document.getElementById("portal-username").value = username;
+                    document.getElementById("portal-password").value = "";
+                    document.getElementById("reset-complete-form").reset();
+                    showToast(res.message, "success");
+                }
+            } catch (_) {}
+        }
+
+        let showcaseSlideIndex = 0;
+
+        function updateTourIndicator(btn) {
+            const indicator = document.getElementById("tour-tab-indicator");
+            const tablist = document.getElementById("tour-tablist");
+            if (!indicator || !tablist || !btn) return;
+            indicator.style.width = `${btn.offsetWidth}px`;
+            indicator.style.transform = `translate3d(${btn.offsetLeft}px, ${btn.offsetTop + btn.offsetHeight - 3}px, 0)`;
+        }
+
+        function setLandingShowcaseSlide(idx, moveFocus = false) {
+            const tabs = Array.from(document.querySelectorAll(".tour-tab-btn"));
+            const panels = Array.from(document.querySelectorAll("#landing-showcase-panels [role='tabpanel']"));
+            if (!tabs.length || !panels.length) return;
+            showcaseSlideIndex = ((idx % tabs.length) + tabs.length) % tabs.length;
+
+            tabs.forEach((btn, i) => {
+                const active = i === showcaseSlideIndex;
+                btn.classList.toggle("active", active);
+                btn.setAttribute("aria-selected", active ? "true" : "false");
+                btn.setAttribute("tabindex", active ? "0" : "-1");
+                if (active) {
+                    updateTourIndicator(btn);
+                    if (moveFocus) btn.focus();
+                }
+            });
+
+            panels.forEach((panel, i) => {
+                if (i === showcaseSlideIndex) {
+                    panel.hidden = false;
+                    panel.classList.add("is-fading");
+                    requestAnimationFrame(() => panel.classList.remove("is-fading"));
+                } else {
+                    panel.hidden = true;
+                }
+            });
+        }
+
+        function stepLandingShowcase(delta) {
+            setLandingShowcaseSlide(showcaseSlideIndex + delta, false);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide && lucide.createIcons) {
+                lucide.createIcons();
+            }
+            syncLandingCopyForLanguage(localStorage.getItem("app_lang") || "en");
+            window.addEventListener("languageChanged", (e) => {
+                syncLandingCopyForLanguage(e?.detail?.lang);
+            });
+
+            const tablist = document.getElementById("tour-tablist");
+            if (tablist) {
+                tablist.addEventListener("keydown", (e) => {
+                    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+                    const current = tabs.indexOf(document.activeElement);
+                    if (current === -1) return;
+                    if (e.key === "ArrowRight") {
+                        e.preventDefault();
+                        setLandingShowcaseSlide(current + 1, true);
+                    } else if (e.key === "ArrowLeft") {
+                        e.preventDefault();
+                        setLandingShowcaseSlide(current - 1, true);
+                    } else if (e.key === "Home") {
+                        e.preventDefault();
+                        setLandingShowcaseSlide(0, true);
+                    } else if (e.key === "End") {
+                        e.preventDefault();
+                        setLandingShowcaseSlide(tabs.length - 1, true);
+                    }
+                });
+            }
+            const firstTab = document.querySelector(".tour-tab-btn.active");
+            if (firstTab) updateTourIndicator(firstTab);
+            window.addEventListener("resize", () => {
+                const cur = document.querySelector(".tour-tab-btn.active");
+                if (cur) updateTourIndicator(cur);
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+

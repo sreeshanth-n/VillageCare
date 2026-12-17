@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3E6B">
+    <title>Healthcare Worker Dashboard - VillageCare Rural Health</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=23">
+    <link rel="stylesheet" href="/static/css/utilities.css">
+    <link rel="stylesheet" href="/static/css/theme.css?v=23">
+    <!-- Lucide Icons -->
+    <script src="/static/js/lucide.min.js"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body class="has-bottom-nav text-[var(--text)] bg-[var(--bg)]">
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- Mobile Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+        <!-- 1. Dedicated Healthcare Worker Sidebar Navigation -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="brand-icon-box">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="brand-title">VillageCare</div>
+                        <div class="brand-subtitle" data-i18n="portal_worker">Health Worker Portal</div>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-mobile-close btn btn-outline btn-sm" onclick="toggleMobileSidebar()" aria-label="Close navigation">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation Links (Grouped & Prioritised) -->
+            <div class="sidebar-nav-container">
+                <div class="nav-section-title">Daily Care</div>
+                <a class="sidebar-link active" href="#view=dashboard" onclick="event.preventDefault(); switchWorkerView('dashboard')" id="nav-dashboard">
+                    <i data-lucide="house" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_worker_dashboard">Dashboard</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=patient-mgmt" onclick="event.preventDefault(); switchWorkerView('patient-mgmt')" id="nav-patient-mgmt">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="worker_assigned_patients_title">Assigned Patients</span>
+                    <span class="sidebar-badge" id="badge-total-patients" hidden>0</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=followup" onclick="event.preventDefault(); switchWorkerView('followup')" id="nav-followup">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_followup">Follow-up Monitoring</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=appointments" onclick="event.preventDefault(); switchWorkerView('appointments')" id="nav-appointments">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_appointments">Appointments</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=messages" onclick="event.preventDefault(); switchWorkerView('messages')" id="nav-messages">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_messages">Messages</span>
+                </a>
+
+                <a class="sidebar-link danger-link" href="#view=emergencies" onclick="event.preventDefault(); switchWorkerView('emergencies')" id="nav-emergencies">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_urgent_cases">Urgent Cases</span>
+                </a>
+
+                <div class="nav-section-title mt-2">Records &amp; Tools</div>
+                <a class="sidebar-link" href="#view=consultations" onclick="event.preventDefault(); switchWorkerView('consultations')" id="nav-consultations">
+                    <i data-lucide="clipboard-plus" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_consultations">Consultations</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=patient-records" onclick="event.preventDefault(); switchWorkerView('patient-records')" id="nav-patient-records">
+                    <i data-lucide="file-text" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_patient_records">Patient Medical Records</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=rx-mgmt" onclick="event.preventDefault(); switchWorkerView('rx-mgmt')" id="nav-rx-mgmt">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_rx_mgmt">Prescription Management</span>
+                    <span class="sidebar-badge" id="badge-total-docs" hidden>0</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=patient-reg" onclick="event.preventDefault(); switchWorkerView('patient-reg')" id="nav-patient-reg">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_patient_reg">Patient Registration</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=ai-trans" onclick="event.preventDefault(); switchWorkerView('ai-trans')" id="nav-ai-trans">
+                    <i data-lucide="languages" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_ai_trans">Medical Translation</span>
+                </a>
+
+                <div class="nav-section-title mt-2">Account</div>
+                <a class="sidebar-link" href="#view=profile" onclick="event.preventDefault(); switchWorkerView('profile')" id="nav-profile">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_worker_profile">My Profile</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=language" onclick="event.preventDefault(); switchWorkerView('language')" id="nav-language">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_lang_settings">Language Settings</span>
+                </a>
+            </div>
+
+            <!-- Sidebar User Card & Logout Footer (consistent with Patient Portal) -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user-card mb-3">
+                    <div class="user-avatar" id="sidebar-worker-avatar">W</div>
+                    <div class="min-w-0">
+                        <div class="user-name-label truncate" id="sidebar-worker-name">Health Worker</div>
+                        <div class="user-role-label truncate" id="sidebar-worker-code">—</div>
+                    </div>
+                </div>
+                <button type="button" onclick="clearAuthSession()" class="btn btn-outline btn-block text-base py-2 text-[var(--danger)] flex items-center justify-center gap-1.5">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span data-i18n="nav_logout">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="app-main">
+
+            <!-- Topbar Navigation (matches Patient Portal spacing & alignment) -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="topbar-mobile-drawer-btn p-2 rounded-lg border border-[var(--border)] text-[var(--text-muted)]" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <span class="text-base text-[var(--text-muted)] uppercase tracking-wider font-semibold block" id="topbar-section-breadcrumb">Dashboard</span>
+                        <h1 class="text-lg font-bold text-[var(--text)] truncate" id="topbar-section-title">Worker Dashboard</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" id="global-nav-help-btn" class="btn btn-outline btn-sm vc-nav-help-btn" onclick="window.VillageCareNavGuide?.open()" aria-label="Help Me Find Something">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span class="vc-nav-help-label" data-i18n="nav_find_help">Help Me Find Something</span>
+                    </button>
+                    <!-- Follow-Up Medication Reminder Bell -->
+                    <button type="button" id="worker-topbar-reminder-bell" class="btn btn-outline btn-sm relative flex items-center gap-1.5" onclick="switchWorkerView('followup')" aria-label="Medication reminders">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span id="worker-reminder-bell-badge" class="sidebar-badge" hidden>0</span>
+                    </button>
+
+                    <!-- User Profile Control & Dropdown -->
+                    <div class="relative topbar-profile-wrap">
+                        <button type="button" id="worker-topbar-profile-btn" class="topbar-user-btn" onclick="toggleWorkerDropdown(this)" aria-haspopup="menu" aria-expanded="false" aria-controls="worker-dropdown-menu" aria-label="Account menu">
+                            <span class="topbar-avatar-circle" id="topbar-worker-avatar">W</span>
+                            <span class="text-base font-semibold hidden sm:inline truncate max-w-[160px]" id="topbar-worker-name">Health Worker</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                        <div id="worker-dropdown-menu" class="popover-menu header-profile-dropdown" role="menu" aria-hidden="true">
+                            <div class="p-3 border-b border-[var(--border)]">
+                                <p class="font-bold text-base text-[var(--text)]" id="dropdown-worker-full-name">Health Worker</p>
+                                <p class="text-base text-[var(--text-muted)]" id="dropdown-worker-meta" data-i18n="role_worker">Healthcare Worker</p>
+                            </div>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchWorkerView('profile'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                                <span data-i18n="nav_worker_profile">My Profile</span>
+                            </button>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchWorkerView('language'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="languages" class="w-4 h-4"></i>
+                                <span data-i18n="nav_lang_accessibility">Language &amp; Accessibility</span>
+                            </button>
+                            <button type="button" role="menuitem" class="popover-item danger" onclick="clearAuthSession()">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span data-i18n="nav_logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="header-woven-stripe" aria-hidden="true"></div>
+
+            <!-- Main Content Container -->
+            <main class="app-content">
+                <div id="worker-subview-backbar" class="patient-subview-backbar" hidden>
+                    <button type="button" id="worker-subview-back-btn" class="btn btn-outline" onclick="goBackWorkerView()">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span id="worker-subview-back-label" data-i18n="btn_back">Back</span>
+                    </button>
+                </div>
+
+                <!-- =========================================================================
+                     VIEW 1: WORKER DASHBOARD OVERVIEW
+                     ========================================================================= -->
+                <section id="view-dashboard" class="dashboard-view active-view space-y-6">
+                    <!-- Worker Welcome Banner -->
+                    <div class="hospital-card welcome-illustrated-card">
+                        <div class="welcome-illustrated-grid">
+                            <div class="welcome-illustrated-copy space-y-2.5">
+                                <span class="badge badge-cobalt">Primary Health Care &amp; Community Network</span>
+                                <h2 class="text-xl sm:text-2xl font-bold">
+                                    <span data-i18n="welcome_back">Welcome</span>, <span id="dash-worker-name">Health Worker</span>
+                                </h2>
+                                <p class="welcome-subtext" id="dash-worker-center-info">
+                                    Healthcare Worker • Primary Health Centre
+                                </p>
+                                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                                    <button type="button" onclick="switchWorkerView('patient-reg')" class="btn btn-primary btn-sm touch-target">
+                                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_register_patient">Register New Patient</span>
+                                    </button>
+                                    <button type="button" onclick="switchWorkerView('patient-records')" class="btn btn-outline btn-sm touch-target">
+                                        <i data-lucide="upload" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_upload_prescription">Upload Prescription</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Summary Metric Cards: 2x2 grid on mobile, 1 row of 4 on desktop -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="stat-card stat-card-centered tone-cobalt">
+                            <div class="stat-icon-box">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <p class="stat-value text-[var(--primary)]" id="stat-worker-patients">0</p>
+                            <p class="stat-label" data-i18n="stat_registered_patients">Assigned Patients</p>
+                        </div>
+
+                        <div class="stat-card stat-card-centered tone-sage">
+                            <div class="stat-icon-box">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                            </div>
+                            <p class="stat-value text-[var(--sage-dark)]" id="stat-worker-docs">0</p>
+                            <p class="stat-label" data-i18n="stat_prescriptions_handled">Prescriptions Handled</p>
+                        </div>
+
+                        <div class="stat-card stat-card-centered tone-coral">
+                            <div class="stat-icon-box">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <p class="stat-value text-[var(--coral-dark)]" id="stat-worker-schedules">0</p>
+                            <p class="stat-label" data-i18n="stat_active_schedules">Active Schedules</p>
+                        </div>
+
+                        <div class="stat-card stat-card-centered tone-purple">
+                            <div class="stat-icon-box">
+                                <i data-lucide="activity" class="w-5 h-5"></i>
+                            </div>
+                            <p class="stat-value text-[var(--purple-dark)]" id="stat-worker-adherence">—</p>
+                            <p class="stat-label" data-i18n="stat_adherence_rate">Medication Adherence</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Daily Clinical Priorities -->
+                    <div class="hospital-card card-surface-ice p-4 flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-base font-bold text-[var(--text)]" data-i18n="worker_today_priorities">Today's Priorities</span>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="switchWorkerView('patient-mgmt')" class="btn btn-outline btn-sm"><i data-lucide="users" class="w-4 h-4"></i><span data-i18n="worker_assigned_patients_title">Assigned Patients</span></button>
+                            <button type="button" onclick="switchWorkerView('appointments')" class="btn btn-outline btn-sm"><i data-lucide="calendar-check" class="w-4 h-4"></i><span data-i18n="nav_appointments">Appointments</span></button>
+                            <button type="button" onclick="switchWorkerView('messages')" class="btn btn-outline btn-sm"><i data-lucide="message-square" class="w-4 h-4"></i><span data-i18n="nav_messages">Messages</span></button>
+                            <button type="button" onclick="switchWorkerView('followup')" class="btn btn-outline btn-sm"><i data-lucide="clock" class="w-4 h-4"></i><span data-i18n="nav_followup">Follow-up Monitoring</span></button>
+                            <button type="button" onclick="switchWorkerView('emergencies')" class="btn btn-danger-outline btn-sm"><i data-lucide="alert-triangle" class="w-4 h-4"></i><span data-i18n="nav_urgent_cases">Urgent Cases</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Patient Activity & Quick Patient Search -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Quick Patient Search & My Patients (5 Cols) -->
+                        <div class="lg:col-span-5 hospital-card p-5 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                    <span class="section-icon-badge tone-cobalt"><i data-lucide="users" class="w-4 h-4"></i></span>
+                                    <span data-i18n="worker_my_patients">My Patients</span>
+                                </h3>
+                                <button type="button" onclick="switchWorkerView('patient-mgmt')" class="btn btn-outline btn-sm">
+                                    <span data-i18n="worker_view_all">View All</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div class="search-input-wrapper max-w-full">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                <input type="text" id="dash-patient-search" oninput="debounceDashPatientSearch()" placeholder="Search patients by name, code, village, or phone...">
+                            </div>
+
+                            <div id="dash-patient-list" class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Recent Prescriptions & Activity Stream (7 Cols) -->
+                        <div class="lg:col-span-7 hospital-card card-surface-sand p-5 space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                    <i data-lucide="file-text" class="w-4 h-4 text-[var(--primary)]"></i>
+                                    <span>Recent Prescription Processing Stream</span>
+                                </h3>
+                                <button type="button" onclick="switchWorkerView('rx-mgmt')" class="btn btn-outline btn-sm shrink-0">
+                                    <span data-i18n="btn_view_all">View All</span>
+                                </button>
+                            </div>
+
+                            <div id="dash-recent-docs-stream" class="space-y-2.5">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 2: WORKER PROFILE MANAGEMENT (3.3)
+                     ========================================================================= -->
+                <section id="view-profile" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Account</span>
+                        <h2 class="page-intro-title" data-i18n="profile_title">Healthcare Worker Profile Management</h2>
+                        <p class="page-intro-subtitle">
+                            Maintain your staff designation, assigned hospital or PHC center, contact details, and account security.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left Worker Summary Card (4 cols) -->
+                        <div class="lg:col-span-4 hospital-card p-6 text-center space-y-4">
+                            <div class="w-20 h-20 rounded-lg bg-[var(--primary-tint)] text-[var(--primary)] font-bold text-2xl flex items-center justify-center mx-auto border-2 border-[var(--border)]" id="worker-profile-avatar-large">
+                                W
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-[var(--text)]" id="worker-card-full-name">Health Worker</h3>
+                                <p class="text-base text-[var(--primary)] font-semibold" id="worker-card-code">—</p>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" id="worker-card-designation">Community Health Worker</p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)] space-y-2 text-left text-base">
+                                <div class="flex justify-between gap-3 py-1">
+                                    <span class="text-[var(--text-muted)] shrink-0">Assigned PHC:</span>
+                                    <span class="font-semibold text-[var(--text)] text-right" id="worker-card-phc">—</span>
+                                </div>
+                                <div class="flex justify-between gap-3 py-1">
+                                    <span class="text-[var(--text-muted)] shrink-0">Assigned Village:</span>
+                                    <span class="font-semibold text-[var(--text)] text-right" id="worker-card-village">—</span>
+                                </div>
+                                <div class="flex justify-between gap-3 py-1">
+                                    <span class="text-[var(--text-muted)] shrink-0">Account Status:</span>
+                                    <span class="badge badge-active" data-i18n="field_status_active">Active</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Profile Form & Password Form (8 cols) -->
+                        <div class="lg:col-span-8 space-y-6">
+                            <!-- Worker Info Form -->
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-4 pb-2 border-b border-[var(--border)]">
+                                    Staff Details & Clinical Assignment
+                                </h3>
+                                <form id="worker-profile-form" onsubmit="handleWorkerProfileSave(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="field_full_name">Full Name</label>
+                                            <input type="text" id="wprof-name" required class="form-input">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_phone">Phone Number</label>
+                                            <input type="text" id="wprof-phone" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_designation">Designation / Role</label>
+                                            <input type="text" id="wprof-qual" class="form-input" placeholder="e.g. Community Health Worker">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_phc_center">Hospital / PHC Center</label>
+                                            <input type="text" id="wprof-phc" class="form-input" placeholder="e.g. Rampur Primary Health Centre">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_assigned_village">Assigned Village</label>
+                                            <input type="text" id="wprof-village" class="form-input" placeholder="e.g. Rampur Block 1">
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-2 text-right">
+                                        <button type="submit" class="btn btn-accent touch-target">
+                                            <i data-lucide="check" class="w-4 h-4"></i>
+                                            <span data-i18n="btn_update_profile">Save Profile Changes</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Change Password -->
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-4 pb-2 border-b border-[var(--border)]" data-i18n="profile_security">
+                                    Security & Change Password
+                                </h3>
+                                <form id="worker-password-form" onsubmit="handleWorkerPasswordChange(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="profile_current_password">Current Password</label>
+                                            <input type="password" id="wprof-current-pass" required class="form-input">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="profile_new_password">New Password</label>
+                                            <input type="password" id="wprof-new-pass" required minlength="4" class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 text-right">
+                                        <button type="submit" class="btn btn-outline touch-target">
+                                            <i data-lucide="lock" class="w-4 h-4"></i>
+                                            <span data-i18n="btn_change_password">Change Password</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 3: PATIENT MANAGEMENT DIRECTORY
+                     ========================================================================= -->
+                <section id="view-patient-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Assigned Roster</span>
+                        <h2 class="page-intro-title" data-i18n="worker_assigned_patients_title">Assigned Patients</h2>
+                        <p class="page-intro-subtitle" data-i18n="worker_assigned_patients_subtitle">
+                            Patients assigned to you by the hospital or registered under your care. Access is restricted to your assigned patients only.
+                        </p>
+                    </div>
+
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="search-input-wrapper">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <input type="text" id="patient-mgmt-search" oninput="debouncePatientMgmtSearch()" placeholder="Search by name, ID, village, or phone...">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <select id="patient-mgmt-village-filter" onchange="filterPatientMgmtByVillage()" class="form-select text-base w-auto">
+                                <option value="all">All Villages</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Modern Data Table -->
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_code">Patient ID</th>
+                                    <th data-i18n="th_name">Full Name</th>
+                                    <th>Age / Gender</th>
+                                    <th data-i18n="th_village">Village</th>
+                                    <th data-i18n="th_phone">Phone</th>
+                                    <th>Prescriptions</th>
+                                    <th>Active Regimen</th>
+                                    <th class="text-right" data-i18n="th_actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="worker-patients-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 4: PATIENT REGISTRATION
+                     ========================================================================= -->
+                <section id="view-patient-reg" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Intake</span>
+                        <h2 class="page-intro-title" data-i18n="um_module_patient_reg">Patient Registration</h2>
+                        <p class="page-intro-subtitle">
+                            <span data-i18n="worker_register_patient_intro">Register a patient and add them to your assigned list.</span>
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 sm:p-8 max-w-3xl mx-auto">
+                        <form id="worker-patient-reg-form" onsubmit="handleWorkerPatientRegister(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_full_name">Full Name</label>
+                                    <input type="text" id="wreg-name" required class="form-input" placeholder="e.g. Ramesh Kumar">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_username">Mobile Number / Username</label>
+                                    <input type="text" id="wreg-phone" required class="form-input" placeholder="e.g. 9876543210">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_age">Age</label>
+                                    <input type="number" id="wreg-age" class="form-input" placeholder="e.g. 48" min="1" max="120">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_gender">Gender</label>
+                                    <select id="wreg-gender" class="form-select">
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_preferred_lang">Preferred Language</label>
+                                    <select id="wreg-lang" class="form-select">
+                                        <option value="hi">हिंदी (Hindi)</option>
+                                        <option value="en">English</option>
+                                        <option value="te">తెలుగు (Telugu)</option>
+                                        <option value="ta">தமிழ் (Tamil)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_village">Address / Village</label>
+                                    <input type="text" id="wreg-village" required class="form-input" placeholder="e.g. Rampur Village">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_emergency_contact">Emergency Contact Person & Phone</label>
+                                    <input type="text" id="wreg-emergency" class="form-input" placeholder="Family member contact">
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label class="form-label required" data-i18n="field_temporary_password">Set an account password for the patient</label>
+                                <input type="password" id="wreg-password" required minlength="8" class="form-input" autocomplete="new-password">
+                            </div>
+
+                            <div class="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
+                                <button type="button" onclick="switchWorkerView('patient-mgmt')" class="btn btn-outline touch-target" data-i18n="btn_cancel">Cancel</button>
+                                <button type="submit" class="btn btn-accent touch-target" data-i18n="btn_register_patient">Register New Patient</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Recently Registered Patients List -->
+                    <div class="hospital-card p-6">
+                        <h4 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-3" data-i18n="worker_recent_patients">Recently registered patients</h4>
+                        <div class="table-responsive">
+                            <table class="hospital-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_code">Patient ID</th>
+                                        <th data-i18n="th_name">Name</th>
+                                        <th data-i18n="th_village">Village</th>
+                                        <th data-i18n="th_phone">Phone</th>
+                                        <th data-i18n="field_preferred_lang">Language</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="worker-recent-registrations-tbody">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 5: PATIENT MEDICAL RECORDS & CLINICAL NOTES
+                     ========================================================================= -->
+                <section id="view-patient-records" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Records</span>
+                        <h2 class="page-intro-title" data-i18n="nav_patient_records">Patient Medical Records</h2>
+                        <p class="page-intro-subtitle" data-i18n="worker_documents_intro">Open a patient's records, check the text read from them, and add visit notes.</p>
+                    </div>
+
+                    <!-- Patient Selector Bar -->
+                    <div class="hospital-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3 w-full sm:w-auto">
+                            <label class="text-base font-bold text-[var(--text)] shrink-0" data-i18n="select_patient">Select patient</label>
+                            <select id="records-patient-selector" onchange="onRecordsPatientSelected(event)" class="form-select text-base">
+                                <!-- Dynamic -->
+                            </select>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        <select id="worker-upload-doc-type" class="form-select" aria-label="Document type">
+                            <option value="prescription" data-i18n="document_type_prescription">Prescription</option>
+                            <option value="discharge_summary" data-i18n="document_type_discharge">Discharge summary</option>
+                            <option value="medical_report" data-i18n="document_type_report">Medical report</option>
+                            <option value="lab_report" data-i18n="document_type_lab">Lab report</option>
+                            <option value="healthcare_instructions" data-i18n="document_type_instructions">Health instructions</option>
+                            <option value="other" data-i18n="document_type_other">Other document</option>
+                        </select>
+                        <label class="btn btn-accent touch-target cursor-pointer shrink-0">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span data-i18n="upload_for_patient">Upload for patient</span>
+                            <input type="file" id="worker-upload-patient-file" accept="image/*,application/pdf" class="hidden" onchange="handleWorkerUploadForPatient(event)">
+                        </label>
+                        </div>
+                    </div>
+
+                    <!-- Selected Patient File Details -->
+                    <div id="patient-records-file-detail" class="space-y-6">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 6: PRESCRIPTION MANAGEMENT
+                     ========================================================================= -->
+                <section id="view-rx-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Prescriptions &amp; OCR</span>
+                        <h2 class="page-intro-title" data-i18n="nav_rx_mgmt">Prescription Management</h2>
+                        <p class="page-intro-subtitle" data-i18n="worker_documents_review_intro">Review uploaded records, check the text, and read simple explanations.</p>
+                    </div>
+
+                    <div class="hospital-card p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <label for="worker-document-type-filter" class="form-label mb-0" data-i18n="document_filter_label">Show document type</label>
+                        <select id="worker-document-type-filter" class="form-select sm:max-w-sm" onchange="loadWorkerPrescriptions()">
+                            <option value="" data-i18n="document_filter_all">All records</option>
+                            <option value="prescription" data-i18n="document_type_prescription">Prescription</option>
+                            <option value="discharge_summary" data-i18n="document_type_discharge">Discharge summary</option>
+                            <option value="medical_report" data-i18n="document_type_report">Medical report</option>
+                            <option value="lab_report" data-i18n="document_type_lab">Lab report</option>
+                            <option value="healthcare_instructions" data-i18n="document_type_instructions">Health instructions</option>
+                            <option value="other" data-i18n="document_type_other">Other document</option>
+                        </select>
+                    </div>
+
+                    <div id="worker-all-prescriptions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Loaded dynamically -->
+                    </div>
+
+                    <!-- Worker Clinical Sheet for Prescription Inspection & OCR -->
+                    <div id="worker-rx-inspection-sheet" class="hospital-card p-6 border border-[var(--border)] hidden space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b-2 border-[var(--border)] gap-4">
+                            <div>
+                                <span class="badge badge-primary text-base font-bold uppercase tracking-wider" id="worker-sheet-doc-type">Prescription</span>
+                                <h3 class="text-xl font-bold text-[var(--text)] mt-1" id="worker-sheet-doc-title">Prescription Details</h3>
+                                <p class="text-base text-[var(--text-muted)]" id="worker-sheet-doc-meta">Uploaded Document</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <a id="worker-sheet-file-link" href="#" class="btn btn-outline btn-sm">
+                                    <span><i data-lucide="external-link" class="w-4 h-4"></i> <span data-i18n="open_original">View original</span></span>
+                                </a>
+                                <button onclick="document.getElementById('worker-rx-inspection-sheet').classList.add('hidden')" class="btn btn-outline btn-sm text-[var(--primary)]">
+                                    <span><i data-lucide="x" class="w-4 h-4"></i> <span data-i18n="btn_close">Close</span></span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Side-by-side or Stacked Document Image & OCR Text -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                            <!-- Left: Original Image -->
+                            <div class="lg:col-span-5 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                        <span><i data-lucide="file" class="w-4 h-4"></i></span>
+                                        <span>Original Document Preview</span>
+                                    </h4>
+                                    <div class="vc-doc-toolbar">
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="zoomWorkerPreview(-0.2)" aria-label="Zoom out"><i data-lucide="zoom-out" class="w-4 h-4"></i><span>-</span></button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="resetWorkerPreviewTransform()" aria-label="Fit to screen"><span>Fit</span></button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="zoomWorkerPreview(0.2)" aria-label="Zoom in"><i data-lucide="zoom-in" class="w-4 h-4"></i><span>+</span></button>
+                                        <button type="button" class="btn btn-outline btn-sm" onclick="rotateWorkerPreview()" aria-label="Rotate"><i data-lucide="rotate-cw" class="w-4 h-4"></i></button>
+                                    </div>
+                                </div>
+                                <div class="vc-doc-stage">
+                                    <img id="worker-sheet-preview-img" src="" alt="Prescription Preview" class="max-h-96 mx-auto object-contain rounded-lg border border-[var(--border)] hidden">
+                                    <p id="worker-sheet-preview-placeholder" class="text-base text-[var(--text-muted)]" data-i18n="original_preview">The original document preview will appear here.</p>
+                                </div>
+                            </div>
+
+                            <!-- Right: Extracted OCR Text & Prescribed Tablets -->
+                            <div class="lg:col-span-7 space-y-4">
+                                <div>
+                                    <h4 class="text-base font-bold text-[var(--text)] flex items-center gap-2 mb-2">
+                                        <span><i data-lucide="pill" class="w-4 h-4"></i></span>
+                                        <span>Prescribed Tablets & Timings</span>
+                                    </h4>
+                                    <div id="worker-sheet-tablets-list" class="space-y-2">
+                                        <!-- Rendered dynamically -->
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                            <span><i data-lucide="search" class="w-4 h-4"></i></span>
+                                            <span data-i18n="worker_read_text">Text read from the document</span>
+                                        </h4>
+                                        <span id="worker-sheet-ocr-confidence" class="ocr-confidence-text" data-i18n="ocr_quality_unavailable">Reading quality is not available.</span>
+                                    </div>
+                                    <p id="worker-hindi-notice" class="text-base text-[var(--warn-text)]" data-i18n="ocr_hindi_missing" hidden>Hindi text may not be read correctly.</p>
+                                    <textarea id="worker-sheet-ocr-raw-text" rows="7" class="form-textarea font-sans text-base leading-relaxed w-full" data-i18n-placeholder="worker_ocr_review_placeholder" placeholder="Review and correct the extracted prescription text here before saving..."></textarea>
+                                    <div class="flex flex-wrap gap-2 mt-3">
+                                        <button type="button" id="worker-vision-btn" onclick="analyzeWorkerPrescriptionWithVision()" class="btn btn-outline btn-sm">
+                                            <i data-lucide="scan-eye" class="w-4 h-4"></i>
+                                            <span data-i18n="btn_read_vision_ai">Read with AI Vision</span>
+                                        </button>
+                                        <button type="button" onclick="retryWorkerPrescriptionOcr()" class="btn btn-outline btn-sm">
+                                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                            <span data-i18n="worker_ocr_run">Read text again</span>
+                                        </button>
+                                        <button type="button" onclick="saveAndExplainWorkerPrescription()" class="btn btn-primary btn-sm">
+                                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                                            <span data-i18n="worker_ocr_save_explain">Save & explain for patient</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="worker-sheet-ai-summary" class="hidden p-4 bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <h5 class="text-base font-bold text-[var(--text)]" data-i18n="simple_explanation">Simple explanation</h5>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <button type="button" class="btn btn-outline btn-sm" onclick="speakWorkerSummary('en')">
+                                                <i data-lucide="volume-2" class="w-4 h-4"></i> <span data-i18n="listen">Listen</span>
+                                            </button>
+                                            <button type="button" class="btn btn-outline btn-sm audio-stop-btn" onclick="stopAllAudioPlayback()">
+                                                <i data-lucide="square" class="w-4 h-4"></i> <span data-i18n="btn_stop">Stop</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p id="worker-sheet-ai-en" class="text-base text-[var(--text)] whitespace-pre-line"></p>
+                                    <p id="worker-sheet-ai-hi" class="text-base text-[var(--text)] whitespace-pre-line hindi-text pt-2 border-t border-[var(--border)]"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 7: MEDICAL TRANSLATION SUPPORT
+                     ========================================================================= -->
+                <section id="view-ai-trans" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Multilingual Support</span>
+                        <h2 class="page-intro-title" data-i18n="nav_ai_trans">Medical Translation</h2>
+                        <p class="page-intro-subtitle" data-i18n="worker_translation_intro">
+                            Turn reviewed notes into simple instructions for patients.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 max-w-3xl mx-auto space-y-4">
+                        <div class="form-group mb-0">
+                            <label class="form-label" data-i18n="worker_translation_input_label">Reviewed prescription text or notes</label>
+                            <textarea id="ai-trans-input-text" rows="6" class="form-textarea font-sans text-base leading-relaxed" placeholder="e.g. Tab Paracetamol 500mg 1-0-1 TDS pc 5 days, Cap Amoxicillin 500mg BD..."></textarea>
+                            <p id="worker-sample-record-note" class="hidden text-base text-[var(--warn-text)]" data-i18n="sample_record_notice">Sample record for practice only. This is not a patient's scan.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3 items-end">
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="worker-trans-target-lang" data-i18n="translate_to">Translate to</label>
+                                <select id="worker-trans-target-lang" class="form-select">
+                                    <option value="en">English</option>
+                                    <option value="hi" selected>Hindi (हिंदी)</option>
+                                    <option value="te">Telugu (తెలుగు)</option>
+                                    <option value="ta">Tamil (தமிழ்)</option>
+                                </select>
+                            </div>
+                            <button type="button" onclick="loadSampleTextIntoTrans()" class="btn btn-outline touch-target" data-i18n="load_sample_record">Load sample record</button>
+                            <button type="button" onclick="runWorkerAITranslation()" class="btn btn-primary touch-target">
+                                <i data-lucide="file-check" class="w-4 h-4"></i>
+                                <span data-i18n="btn_translate_document">Translate &amp; Simplify</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="worker-ai-trans-results" class="max-w-3xl mx-auto">
+                        <!-- Dynamic -->
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 9: FOLLOW-UP MONITORING
+                     ========================================================================= -->
+                <section id="view-followup" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Adherence</span>
+                        <h2 class="page-intro-title" data-i18n="worker_followup_title">Medication Adherence &amp; Follow-Up Monitoring</h2>
+                        <p class="page-intro-subtitle">
+                            Monitor community patients with pending medications today, track adherence, and plan daily home visits.
+                        </p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="worker_follow_up_patient_code">Patient ID</th>
+                                    <th data-i18n="th_name">Patient Name</th>
+                                    <th data-i18n="th_village">Village</th>
+                                    <th data-i18n="worker_follow_up_missed">Missed doses</th>
+                                    <th data-i18n="worker_follow_up_adherence">Weekly adherence</th>
+                                    <th data-i18n="worker_follow_up_status">Status</th>
+                                    <th class="text-right" data-i18n="worker_follow_up_action">Follow-up action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="worker-followup-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 10: LANGUAGE SETTINGS
+                     ========================================================================= -->
+                <section id="view-language" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker" data-i18n="settings_kicker">Settings</span>
+                        <h2 class="page-intro-title" data-i18n="nav_lang_accessibility">Language &amp; Accessibility</h2>
+                        <p class="page-intro-subtitle" data-i18n="lang_config_subtitle">
+                            Configure your primary language for medical guidance, prescription simplification, and voice audio.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 max-w-2xl mx-auto space-y-5">
+                        <div class="p-4 rounded-lg bg-[var(--primary-tint)] border border-[var(--border)] flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-base font-bold text-[var(--primary)] uppercase tracking-wider" data-i18n="current_lang_is">Current Preferred Language</p>
+                                <p class="text-lg font-bold text-[var(--text)] mt-0.5" id="worker-current-lang-name">English</p>
+                            </div>
+                            <span class="w-10 h-10 rounded-lg bg-[var(--surface)] text-[var(--primary)] font-bold text-base flex items-center justify-center border border-[var(--border)]" id="worker-lang-flag">
+                                EN
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--primary)] bg-[var(--primary-tint)] cursor-pointer space-y-1" id="wlang-card-en" onclick="selectWorkerLanguage('en')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">English</h4>
+                                    <input type="radio" name="wlang-choice" id="wradio-en" value="en" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">Clear medical English</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer space-y-1" id="wlang-card-hi" onclick="selectWorkerLanguage('hi')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)] hindi-text">हिंदी (Hindi)</h4>
+                                    <input type="radio" name="wlang-choice" id="wradio-hi" value="hi" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)] hindi-text">सरल हिंदी</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer space-y-1" id="wlang-card-te" onclick="selectWorkerLanguage('te')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">తెలుగు (Telugu)</h4>
+                                    <input type="radio" name="wlang-choice" id="wradio-te" value="te" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">సులభమైన తెలుగు</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer space-y-1" id="wlang-card-ta" onclick="selectWorkerLanguage('ta')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">தமிழ் (Tamil)</h4>
+                                    <input type="radio" name="wlang-choice" id="wradio-ta" value="ta" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">எளிய தமிழ்</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="voice_settings_title">Indian Voice Selection</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="voice_settings_desc">Choose a voice for English (en-IN), Hindi (hi-IN), Telugu (te-IN), or Tamil (ta-IN). Your choice is saved across the app.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="worker-voice-select" data-i18n="voice_indian_select_label">Preferred voice</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <select id="worker-voice-select" class="form-select flex-1" aria-label="Preferred Indian voice"></select>
+                                    <button type="button" id="worker-voice-test-btn" class="btn btn-outline touch-target" onclick="testSelectedWorkerVoice()">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                        <span data-i18n="voice_test_listen">Test voice</span>
+                                    </button>
+                                    <button type="button" id="worker-voice-stop-btn" class="btn btn-outline touch-target audio-stop-btn" onclick="stopAllAudioPlayback()">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_stop">Stop</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="worker-voice-availability-notice" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] text-base text-[var(--text)]" hidden></p>
+                            <div class="pt-3 space-y-2">
+                                <h4 class="text-base font-bold text-[var(--text)]" data-i18n="voice_test_suite_title">Voice Persona &amp; 4-Language Playback Verification</h4>
+                                <p class="text-sm text-[var(--text-muted)]" data-i18n="voice_test_suite_desc">Test natural Sarvam AI regional speech independently for English, Hindi, Telugu, and Tamil.</p>
+                                <div id="worker-voice-test-suite" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="speech_speed_title">Speech Speed</h3>
+                                    <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="speech_speed_desc">Choose how fast spoken text plays across all pages.</p>
+                                </div>
+                                <span id="worker-speech-rate-value" class="badge font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="worker-speech-rate" class="w-full" min="0.75" max="1.5" step="0.05" value="1" aria-label="Speech Speed">
+                        </div>
+
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="text_scale_title">Text Size</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="text_scale_desc">Adjust text size across the entire website.</p>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Text Size">
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="small" onclick="setTextScale('small')" data-i18n="text_scale_small">Small</button>
+                                <button type="button" class="btn btn-primary text-scale-btn" data-scale="normal" onclick="setTextScale('normal')" data-i18n="text_scale_normal">Normal</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="large" onclick="setTextScale('large')" data-i18n="text_scale_large">Large</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="xlarge" onclick="setTextScale('xlarge')" data-i18n="text_scale_xlarge">Extra Large</button>
+                            </div>
+                        </div>
+
+                        <div class="text-right pt-2">
+                            <button type="button" onclick="saveWorkerLanguagePreference()" class="btn btn-primary touch-target">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                                <span data-i18n="btn_save_lang">Save Language Preference</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: WORKER APPOINTMENTS & SLOTS -->
+                <section id="view-appointments" class="dashboard-view space-y-6">
+                    <div class="hospital-card card-surface-ice p-6 space-y-4">
+                        <h2 class="text-xl font-bold text-[var(--text)]" data-i18n="nav_appointments">Appointments &amp; Availability</h2>
+                        <form id="worker-slot-form" onsubmit="window.CareConnect.createWorkerSlot(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="appt_date_label">Date</span><input id="wslot-date" type="date" required class="form-input"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="worker_slot_start">Start Time</span><input id="wslot-start" type="time" required class="form-input"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="worker_slot_end">End Time</span><input id="wslot-end" type="time" required class="form-input"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="appt_type_label">Type</span><select id="wslot-type" class="form-select"><option value="any">Any</option><option value="in_person">In-Person</option><option value="audio">Audio</option><option value="video">Video</option></select></label>
+                            <div class="sm:col-span-4 text-right"><button type="submit" class="btn btn-primary btn-sm" data-i18n="worker_publish_slot">Publish Slot</button></div>
+                        </form>
+                        <div id="worker-slots-list" class="space-y-2"></div>
+                    </div>
+                    <div id="worker-appointments-list" class="space-y-3"></div>
+                </section>
+
+                <!-- VIEW: WORKER MESSAGES (Full-Width Messaging Shell) -->
+                <section id="view-messages" class="dashboard-view space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-4 hospital-card p-4 space-y-3">
+                            <h3 class="text-base font-bold text-[var(--text)]" data-i18n="worker_assigned_patients_title">Assigned Patients</h3>
+                            <div id="worker-msg-threads" class="space-y-2"></div>
+                        </div>
+                        <div class="lg:col-span-8 vc-chat-shell">
+                            <div class="vc-chat-header">
+                                <h3 class="text-base font-bold text-[var(--text)]" id="worker-msg-peer-header" data-i18n="nav_messages">Messages</h3>
+                                <button type="button" onclick="window.CareConnect.loadWorkerMessagesView()" class="btn btn-outline btn-sm" data-i18n="btn_refresh">Refresh</button>
+                            </div>
+                            <div id="worker-messages-feed" class="vc-chat-feed" aria-live="polite"></div>
+                            <form id="worker-msg-form" onsubmit="window.CareConnect.sendWorkerMessage(event)" class="vc-chat-composer space-y-2">
+                                <input id="worker-msg-body" type="text" class="form-input" maxlength="2000" placeholder="Reply to patient...">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <input id="worker-msg-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="text-base">
+                                    <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="send" class="w-4 h-4"></i> <span data-i18n="btn_send_message">Send Message</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: WORKER CONSULTATIONS & UNIFIED RECORD -->
+                <section id="view-consultations" class="dashboard-view space-y-6">
+                    <div class="hospital-card p-6 space-y-4">
+                        <div>
+                            <h2 class="text-xl font-bold text-[var(--text)]" data-i18n="nav_consultations">Consultations &amp; Unified Record</h2>
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="cons_clinical_notice">Record patient-reported symptoms and clinical findings directly. AI outputs are educational drafts, never clinical decisions.</p>
+                        </div>
+                        <form id="worker-consultation-form" onsubmit="window.CareConnect.submitWorkerConsultation(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="admin_assign_patient">Patient</span><select id="wcons-patient-select" onchange="window.CareConnect.loadWorkerConsultationContext(this.value)" class="form-select"></select></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="th_status">Consultation Status</span><select id="wcons-status" class="form-select"><option value="open">Open</option><option value="follow_up_needed">Follow-up Needed</option><option value="completed">Completed</option></select></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="cons_symptoms">Patient Symptoms</span><textarea id="wcons-symptoms" rows="2" class="form-textarea"></textarea></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="cons_observations">Clinical Observations</span><textarea id="wcons-observations" rows="2" class="form-textarea"></textarea></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="cons_remarks">Clinical Remarks</span><textarea id="wcons-remarks" rows="2" class="form-textarea"></textarea></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="cons_followup">Follow-up Instructions</span><textarea id="wcons-followup-inst" rows="2" class="form-textarea"></textarea></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="cons_next_date">Next Follow-up Date</span><input id="wcons-next-date" type="date" class="form-input"></label>
+                            <div class="form-group mb-0"><span class="form-label" data-i18n="cons_link_docs">Link Prescriptions / Reports</span><div id="wcons-docs-checkboxes" class="flex flex-wrap gap-2"></div></div>
+                            <div class="md:col-span-2 text-right"><button type="submit" class="btn btn-primary touch-target" data-i18n="btn_save">Save Consultation</button></div>
+                        </form>
+                    </div>
+                    <div id="worker-consultations-list" class="space-y-3"></div>
+                    <div id="worker-unified-record-box" class="space-y-4"></div>
+                </section>
+
+                <!-- VIEW: WORKER URGENT CASES -->
+                <section id="view-emergencies" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Escalations</span>
+                        <h2 class="page-intro-title text-[var(--danger)]" data-i18n="nav_urgent_cases">Urgent Cases</h2>
+                        <p class="page-intro-subtitle" data-i18n="worker_urgent_subtitle">Review urgent patient requests, update urgency levels, add remarks, and escalate critical cases.</p>
+                    </div>
+                    <div id="worker-emergencies-list" class="space-y-3"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation (Worker) -->
+    <nav id="worker-mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button type="button" class="mobile-bottom-nav-btn active" data-bottom-view="dashboard" onclick="switchWorkerView('dashboard')">
+            <i data-lucide="house" class="w-5 h-5"></i>
+            <span data-i18n="nav_short_home">Home</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="patient-mgmt" onclick="switchWorkerView('patient-mgmt')">
+            <i data-lucide="users" class="w-5 h-5"></i>
+            <span data-i18n="nav_short_patients">Patients</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="followup" onclick="switchWorkerView('followup')">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+            <span data-i18n="nav_short_followup">Follow-up</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="more" onclick="toggleWorkerMoreSheet(true)">
+            <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+            <span data-i18n="nav_short_more">More</span>
+        </button>
+    </nav>
+
+    <!-- Worker Mobile "More" Drawer Sheet -->
+    <div id="worker-mobile-more-sheet" class="mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="worker-more-title" onclick="if (event.target === this) toggleWorkerMoreSheet(false)">
+        <div class="mobile-more-panel">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <h3 id="worker-more-title" class="text-lg font-bold text-[var(--text)]" data-i18n="nav_short_more">More</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="toggleWorkerMoreSheet(false)" aria-label="Close menu" data-i18n="btn_close">Close</button>
+            </div>
+            <div class="mobile-more-list">
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('appointments')"><i data-lucide="calendar-check" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_appointments">Appointments</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('messages')"><i data-lucide="message-square" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_messages">Messages</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('consultations')"><i data-lucide="clipboard-plus" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_consultations">Consultations</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('emergencies')"><i data-lucide="alert-triangle" class="w-5 h-5 text-[var(--danger)]"></i><span data-i18n="nav_urgent_cases">Urgent Cases</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('patient-reg')"><i data-lucide="user-plus" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_patient_reg">Patient Registration</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('patient-records')"><i data-lucide="file-text" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_patient_records">Patient Medical Records</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('rx-mgmt')"><i data-lucide="clipboard-list" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_rx_mgmt">Prescription Management</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('ai-trans')"><i data-lucide="languages" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_ai_trans">Medical Translation</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('profile')"><i data-lucide="user" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_worker_profile">My Profile</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchWorkerView('language')"><i data-lucide="settings" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_lang_settings">Language Settings</span></button>
+                <button type="button" class="mobile-more-item is-danger" onclick="clearAuthSession()"><i data-lucide="log-out" class="w-5 h-5"></i><span data-i18n="nav_logout">Logout</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/api.js?v=23"></script>
+    <script src="/static/js/i18n.js?v=23"></script>
+    <script src="/static/js/ui_accessibility.js?v=23"></script>
+    <script src="/static/js/pwa.js?v=23"></script>
+    <script src="/static/js/tts.js?v=23"></script>
+    <script src="/static/js/worker.js?v=23"></script>
+    <script src="/static/js/webrtc_call.js?v=23"></script>
+    <script src="/static/js/care_connect.js?v=23"></script>
+    <script src="/static/js/navigation_guide.js?v=23"></script>
+</body>
+</html>
+
+
+
+

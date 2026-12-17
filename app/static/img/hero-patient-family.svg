@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="Rural family and primary health home">
+  <defs>
+    <clipPath id="patClip">
+      <rect x="0" y="0" width="360" height="220" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#patClip)">
+    <rect width="360" height="220" fill="#E5D4BC"/>
+    <circle cx="58" cy="46" r="24" fill="#F0DFBE"/>
+    <circle cx="58" cy="46" r="15" fill="#D49D56" opacity="0.55"/>
+    <path d="M0 156 Q90 124 185 152 T360 144 L360 220 L0 220 Z" fill="#A9B093"/>
+    <path d="M0 170 Q110 148 220 170 T360 164 L360 220 L0 220 Z" fill="#788064"/>
+    <rect x="30" y="138" width="8" height="26" rx="2" fill="#6D4B34"/>
+    <circle cx="34" cy="126" r="18" fill="#4F573C"/>
+    <circle cx="24" cy="133" r="13" fill="#788064"/>
+    <circle cx="44" cy="134" r="12" fill="#788064"/>
+    <rect x="64" y="132" width="54" height="36" rx="3" fill="#F3E7D4" stroke="#382D25" stroke-width="2"/>
+    <polygon points="58,134 91,108 124,134" fill="#B66F4D" stroke="#382D25" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="84" y="146" width="14" height="22" rx="2" fill="#6D4B34"/>
+    <rect x="69" y="142" width="10" height="10" rx="2" fill="#DCC6A9"/>
+    <path d="M91 168 Q128 194 176 220 L132 220 Q96 196 84 168 Z" fill="#DCC6A9"/>
+    <ellipse cx="222" cy="212" rx="36" ry="26" fill="#8A4A2E"/>
+    <path d="M204 196 L222 214 L240 196" fill="#F3E7D4" stroke="#382D25" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="214" y="168" width="16" height="18" rx="6" fill="#C98D67"/>
+    <circle cx="222" cy="144" r="24" fill="#D59A72"/>
+    <path d="M198 140 C198 120 246 120 246 140 C242 128 202 128 198 140 Z" fill="#EFE2CE"/>
+    <path d="M212 153 Q222 148 232 153" stroke="#EFE2CE" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <circle cx="214" cy="142" r="2.5" fill="#382D25"/>
+    <circle cx="230" cy="142" r="2.5" fill="#382D25"/>
+    <path d="M216 159 Q222 163 228 159" stroke="#382D25" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="294" cy="214" rx="38" ry="28" fill="#B66F4D"/>
+    <path d="M266 192 Q294 218 328 190 L332 220 L262 220 Z" fill="#4F573C"/>
+    <path d="M266 192 Q294 206 328 190" stroke="#D4B980" stroke-width="3" fill="none"/>
+    <rect x="287" y="170" width="14" height="16" rx="6" fill="#C2845E"/>
+    <circle cx="294" cy="148" r="22" fill="#CE916B"/>
+    <path d="M272 146 C272 122 316 122 316 146 C312 132 276 132 272 146 Z" fill="#382D25"/>
+    <circle cx="294" cy="136" r="2.4" fill="#9C3323"/>
+    <circle cx="286" cy="146" r="2.3" fill="#382D25"/>
+    <circle cx="302" cy="146" r="2.3" fill="#382D25"/>
+    <path d="M288 159 Q294 163 300 159" stroke="#382D25" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

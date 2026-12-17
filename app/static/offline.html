@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#8A4A2E">
+    <title>VillageCare - Offline</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=16">
+    <link rel="stylesheet" href="/static/css/utilities.css">
+    <link rel="stylesheet" href="/static/css/theme.css?v=16">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body class="bg-[var(--bg)] min-h-screen flex items-center justify-center p-4 text-[var(--text)]">
+    <main class="hospital-card p-6 sm:p-8 max-w-lg w-full space-y-4">
+        <h1 class="text-2xl font-bold text-[var(--text)]">VillageCare is currently offline</h1>
+        <p class="text-base text-[var(--text-muted)]">
+            No internet connection was detected. Previously opened health guides remain available in your dashboard once opened on this device.
+        </p>
+        <div class="p-4 rounded-lg border border-[var(--danger-border)] bg-[var(--danger-tint)] space-y-2">
+            <h2 class="text-lg font-bold text-[var(--danger)]">Emergency Helplines (24/7 Toll-Free)</h2>
+            <p class="text-base text-[var(--text)]"><strong>108</strong> Ambulance • <strong>102</strong> Pregnancy &amp; Newborn • <strong>104</strong> Health Advice • <strong>112</strong> Emergency</p>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" class="btn btn-primary" onclick="window.location.reload()">Try reconnecting</button>
+            <a href="/" class="btn btn-outline">Open VillageCare home</a>
+        </div>
+    </main>
+</body>
+</html>

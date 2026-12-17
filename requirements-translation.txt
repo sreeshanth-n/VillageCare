@@ -1,0 +1,2 @@
+# Optional local/offline model runtime for Indian-language translation.
+argostranslate>=1.9.6

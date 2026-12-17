@@ -1,0 +1,619 @@
+{
+  "__review_notice": "General draft information only. A qualified clinician and native Hindi speaker must review this file before real use. It does not replace the prescription or product leaflet.",
+  "medicines": {
+    "paracetamol": {
+      "aliases": [
+        "Dolo",
+        "Crocin",
+        "Calpol"
+      ],
+      "purpose_en": "Often used for fever or pain.",
+      "purpose_hi": "अक्सर बुखार या दर्द में दी जाती है।",
+      "caution_en": "Check other medicines so you do not take two products containing paracetamol.",
+      "caution_hi": "दूसरी दवाओं में पैरासिटामोल हो सकता है; दोहरी मात्रा से बचें।"
+    },
+    "amoxicillin": {
+      "aliases": [
+        "Amoxil"
+      ],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Use only as prescribed; tell the doctor about penicillin allergy.",
+      "caution_hi": "केवल लिखे अनुसार लें; पेनिसिलिन से एलर्जी हो तो डॉक्टर को बताएँ।"
+    },
+    "azithromycin": {
+      "aliases": [
+        "Aziwok"
+      ],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Use only as prescribed and tell the doctor about other medicines.",
+      "caution_hi": "केवल लिखे अनुसार लें और दूसरी दवाओं के बारे में डॉक्टर को बताएँ।"
+    },
+    "amoxicillin clavulanate": {
+      "aliases": [
+        "Augmentin"
+      ],
+      "purpose_en": "An antibiotic combination for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक का मिश्रण।",
+      "caution_en": "Tell the doctor about penicillin allergy or past liver problems.",
+      "caution_hi": "पेनिसिलिन से एलर्जी या पहले की जिगर की समस्या डॉक्टर को बताएँ।"
+    },
+    "cefixime": {
+      "aliases": [
+        "Taxim-O"
+      ],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Use only as prescribed; report a past severe antibiotic allergy.",
+      "caution_hi": "केवल लिखे अनुसार लें; गंभीर दवा एलर्जी डॉक्टर को बताएँ।"
+    },
+    "ciprofloxacin": {
+      "aliases": [],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Use only as prescribed and ask before taking it with other medicines.",
+      "caution_hi": "केवल लिखे अनुसार लें और दूसरी दवाओं के साथ लेने से पहले पूछें।"
+    },
+    "ofloxacin": {
+      "aliases": [],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Use only as prescribed; tell the doctor if you are pregnant.",
+      "caution_hi": "केवल लिखे अनुसार लें; गर्भावस्था हो तो डॉक्टर को बताएँ।"
+    },
+    "metronidazole": {
+      "aliases": [
+        "Flagyl"
+      ],
+      "purpose_en": "Used for some bacterial or parasite infections.",
+      "purpose_hi": "कुछ बैक्टीरिया या परजीवी संक्रमणों में दी जाती है।",
+      "caution_en": "Ask the doctor or pharmacist about alcohol and other medicines.",
+      "caution_hi": "शराब और दूसरी दवाओं के बारे में डॉक्टर या फार्मासिस्ट से पूछें।"
+    },
+    "doxycycline": {
+      "aliases": [],
+      "purpose_en": "An antibiotic for some bacterial infections.",
+      "purpose_hi": "कुछ बैक्टीरियल संक्रमणों के लिए एंटीबायोटिक।",
+      "caution_en": "Tell the doctor if pregnant or breastfeeding; use only as prescribed.",
+      "caution_hi": "गर्भावस्था या स्तनपान हो तो डॉक्टर को बताएँ; केवल लिखे अनुसार लें।"
+    },
+    "pantoprazole": {
+      "aliases": [
+        "Pan-40"
+      ],
+      "purpose_en": "Reduces stomach acid for some people.",
+      "purpose_hi": "कुछ लोगों में पेट का अम्ल कम करती है।",
+      "caution_en": "Ask a doctor if symptoms continue or you take other medicines.",
+      "caution_hi": "लक्षण बने रहें या दूसरी दवा लेते हों तो डॉक्टर से पूछें।"
+    },
+    "omeprazole": {
+      "aliases": [
+        "Omez"
+      ],
+      "purpose_en": "Reduces stomach acid for some people.",
+      "purpose_hi": "कुछ लोगों में पेट का अम्ल कम करती है।",
+      "caution_en": "Ask a doctor if symptoms continue or you take other medicines.",
+      "caution_hi": "लक्षण बने रहें या दूसरी दवा लेते हों तो डॉक्टर से पूछें।"
+    },
+    "rabeprazole": {
+      "aliases": [],
+      "purpose_en": "Reduces stomach acid for some people.",
+      "purpose_hi": "कुछ लोगों में पेट का अम्ल कम करती है।",
+      "caution_en": "Ask a doctor if symptoms continue or you take other medicines.",
+      "caution_hi": "लक्षण बने रहें या दूसरी दवा लेते हों तो डॉक्टर से पूछें।"
+    },
+    "famotidine": {
+      "aliases": [],
+      "purpose_en": "Reduces stomach acid for some people.",
+      "purpose_hi": "कुछ लोगों में पेट का अम्ल कम करती है।",
+      "caution_en": "Tell the doctor about kidney problems or other medicines.",
+      "caution_hi": "गुर्दे की समस्या या दूसरी दवाएँ डॉक्टर को बताएँ।"
+    },
+    "ranitidine": {
+      "aliases": [],
+      "purpose_en": "May be prescribed for stomach-acid symptoms; uses vary.",
+      "purpose_hi": "पेट के अम्ल के लक्षणों में दी जा सकती है; उपयोग अलग हो सकता है।",
+      "caution_en": "Check with a pharmacist that this exact product is suitable and available.",
+      "caution_hi": "फार्मासिस्ट से पूछें कि यही दवा उपयुक्त और उपलब्ध है।"
+    },
+    "cetirizine": {
+      "aliases": [
+        "Cetzine"
+      ],
+      "purpose_en": "Used for some allergy symptoms.",
+      "purpose_hi": "एलर्जी के कुछ लक्षणों में दी जाती है।",
+      "caution_en": "May cause sleepiness; be careful with driving or machinery.",
+      "caution_hi": "नींद आ सकती है; वाहन या मशीन चलाते समय सावधानी रखें।"
+    },
+    "levocetirizine": {
+      "aliases": [],
+      "purpose_en": "Used for some allergy symptoms.",
+      "purpose_hi": "एलर्जी के कुछ लक्षणों में दी जाती है।",
+      "caution_en": "May cause sleepiness; be careful with driving or machinery.",
+      "caution_hi": "नींद आ सकती है; वाहन या मशीन चलाते समय सावधानी रखें।"
+    },
+    "montelukast": {
+      "aliases": [],
+      "purpose_en": "May be used in some asthma or allergy plans.",
+      "purpose_hi": "अस्थमा या एलर्जी की कुछ योजनाओं में दी जा सकती है।",
+      "caution_en": "It is not for a sudden asthma attack; ask the doctor about mood changes.",
+      "caution_hi": "अचानक दमा के दौरे में उपयोग नहीं; मनोदशा बदले तो डॉक्टर को बताएँ।"
+    },
+    "chlorpheniramine": {
+      "aliases": [
+        "Avil"
+      ],
+      "purpose_en": "Used for some allergy or cold symptoms.",
+      "purpose_hi": "एलर्जी या सर्दी के कुछ लक्षणों में दी जाती है।",
+      "caution_en": "May cause sleepiness; ask before giving it to a child.",
+      "caution_hi": "नींद आ सकती है; बच्चे को देने से पहले पूछें।"
+    },
+    "metformin": {
+      "aliases": [],
+      "purpose_en": "Used in some type 2 diabetes treatment plans.",
+      "purpose_hi": "टाइप 2 मधुमेह की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor about kidney problems and limit alcohol as advised.",
+      "caution_hi": "गुर्दे की समस्या डॉक्टर को बताएँ और शराब के बारे में सलाह लें।"
+    },
+    "glimepiride": {
+      "aliases": [],
+      "purpose_en": "Used in some type 2 diabetes treatment plans.",
+      "purpose_hi": "टाइप 2 मधुमेह की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "It can lower blood sugar too much; ask what to do if a meal is missed.",
+      "caution_hi": "खून की शुगर बहुत कम हो सकती है; खाना छूटे तो क्या करें, पूछें।"
+    },
+    "gliclazide": {
+      "aliases": [],
+      "purpose_en": "Used in some type 2 diabetes treatment plans.",
+      "purpose_hi": "टाइप 2 मधुमेह की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "It can lower blood sugar too much; follow the meal instructions given.",
+      "caution_hi": "खून की शुगर बहुत कम हो सकती है; भोजन के निर्देश मानें।"
+    },
+    "teneligliptin": {
+      "aliases": [],
+      "purpose_en": "Used in some type 2 diabetes treatment plans.",
+      "purpose_hi": "टाइप 2 मधुमेह की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor about other diabetes medicines and health problems.",
+      "caution_hi": "मधुमेह की दूसरी दवाएँ और स्वास्थ्य समस्याएँ डॉक्टर को बताएँ।"
+    },
+    "sitagliptin": {
+      "aliases": [],
+      "purpose_en": "Used in some type 2 diabetes treatment plans.",
+      "purpose_hi": "टाइप 2 मधुमेह की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor about kidney problems and other diabetes medicines.",
+      "caution_hi": "गुर्दे की समस्या और मधुमेह की दूसरी दवाएँ डॉक्टर को बताएँ।"
+    },
+    "insulin": {
+      "aliases": [],
+      "purpose_en": "Used to manage blood sugar in some diabetes plans.",
+      "purpose_hi": "मधुमेह की कुछ योजनाओं में खून की शुगर सँभालने के लिए।",
+      "caution_en": "It can cause low blood sugar; never change the amount without medical advice.",
+      "caution_hi": "खून की शुगर कम हो सकती है; सलाह बिना मात्रा न बदलें।"
+    },
+    "amlodipine": {
+      "aliases": [],
+      "purpose_en": "Used in some plans to manage blood pressure.",
+      "purpose_hi": "रक्तचाप सँभालने की कुछ योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor about ankle swelling or dizziness.",
+      "caution_hi": "टखनों में सूजन या चक्कर हों तो डॉक्टर को बताएँ।"
+    },
+    "telmisartan": {
+      "aliases": [],
+      "purpose_en": "Used in some plans to manage blood pressure.",
+      "purpose_hi": "रक्तचाप सँभालने की कुछ योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor if pregnant or planning pregnancy.",
+      "caution_hi": "गर्भावस्था हो या योजना हो तो डॉक्टर को बताएँ।"
+    },
+    "losartan": {
+      "aliases": [],
+      "purpose_en": "Used in some plans to manage blood pressure.",
+      "purpose_hi": "रक्तचाप सँभालने की कुछ योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor if pregnant or planning pregnancy.",
+      "caution_hi": "गर्भावस्था हो या योजना हो तो डॉक्टर को बताएँ।"
+    },
+    "atenolol": {
+      "aliases": [],
+      "purpose_en": "Used for some blood pressure or heart conditions.",
+      "purpose_hi": "रक्तचाप या दिल की कुछ स्थितियों में दी जाती है।",
+      "caution_en": "Do not stop suddenly unless a doctor tells you to.",
+      "caution_hi": "डॉक्टर की सलाह बिना अचानक बंद न करें।"
+    },
+    "enalapril": {
+      "aliases": [],
+      "purpose_en": "Used in some blood pressure or heart treatment plans.",
+      "purpose_hi": "रक्तचाप या दिल की कुछ उपचार योजनाओं में दी जाती है।",
+      "caution_en": "Tell the doctor if pregnant or if you develop face swelling.",
+      "caution_hi": "गर्भावस्था या चेहरे में सूजन हो तो डॉक्टर को बताएँ।"
+    },
+    "hydrochlorothiazide": {
+      "aliases": [],
+      "purpose_en": "Used for blood pressure or extra fluid in some people.",
+      "purpose_hi": "कुछ लोगों में रक्तचाप या अतिरिक्त तरल के लिए दी जाती है।",
+      "caution_en": "Tell the doctor about dizziness, dehydration, or kidney problems.",
+      "caution_hi": "चक्कर, पानी की कमी या गुर्दे की समस्या डॉक्टर को बताएँ।"
+    },
+    "furosemide": {
+      "aliases": [
+        "Lasix"
+      ],
+      "purpose_en": "Helps remove extra fluid in some conditions.",
+      "purpose_hi": "कुछ स्थितियों में शरीर का अतिरिक्त तरल कम करती है।",
+      "caution_en": "It may cause dehydration; follow the doctor's monitoring advice.",
+      "caution_hi": "पानी की कमी हो सकती है; डॉक्टर की जाँच संबंधी सलाह मानें।"
+    },
+    "atorvastatin": {
+      "aliases": [],
+      "purpose_en": "Used to lower cholesterol in some people.",
+      "purpose_hi": "कुछ लोगों में कोलेस्ट्रॉल कम करने के लिए दी जाती है।",
+      "caution_en": "Report new muscle pain or weakness to a doctor.",
+      "caution_hi": "नई मांसपेशी पीड़ा या कमजोरी डॉक्टर को बताएँ।"
+    },
+    "rosuvastatin": {
+      "aliases": [],
+      "purpose_en": "Used to lower cholesterol in some people.",
+      "purpose_hi": "कुछ लोगों में कोलेस्ट्रॉल कम करने के लिए दी जाती है।",
+      "caution_en": "Report new muscle pain or weakness to a doctor.",
+      "caution_hi": "नई मांसपेशी पीड़ा या कमजोरी डॉक्टर को बताएँ।"
+    },
+    "aspirin": {
+      "aliases": [],
+      "purpose_en": "May be used for pain or to reduce clotting, depending on the plan.",
+      "purpose_hi": "योजना के अनुसार दर्द या खून का थक्का कम करने के लिए दी जा सकती है।",
+      "caution_en": "It can increase bleeding; do not start it without medical advice.",
+      "caution_hi": "खून बहने का खतरा बढ़ सकता है; सलाह बिना शुरू न करें।"
+    },
+    "clopidogrel": {
+      "aliases": [],
+      "purpose_en": "Used in some plans to reduce blood clots.",
+      "purpose_hi": "खून के थक्के कम करने की कुछ योजनाओं में दी जाती है।",
+      "caution_en": "It can increase bleeding; tell a doctor before procedures.",
+      "caution_hi": "खून बहने का खतरा बढ़ सकता है; प्रक्रिया से पहले डॉक्टर को बताएँ।"
+    },
+    "warfarin": {
+      "aliases": [],
+      "purpose_en": "Used to prevent or treat blood clots in some people.",
+      "purpose_hi": "कुछ लोगों में खून के थक्के रोकने या इलाज के लिए।",
+      "caution_en": "It needs blood tests and has important medicine and food interactions.",
+      "caution_hi": "इसमें खून की जाँच और दवा-भोजन संबंधी सावधानी ज़रूरी है।"
+    },
+    "ibuprofen": {
+      "aliases": [
+        "Brufen",
+        "Combiflam"
+      ],
+      "purpose_en": "Used for some pain, fever, or swelling.",
+      "purpose_hi": "कुछ दर्द, बुखार या सूजन में दी जाती है।",
+      "caution_en": "Ask a doctor first if you have stomach ulcers, kidney disease, or pregnancy.",
+      "caution_hi": "पेट के अल्सर, गुर्दे की बीमारी या गर्भावस्था में पहले पूछें।"
+    },
+    "diclofenac": {
+      "aliases": [
+        "Voveran"
+      ],
+      "purpose_en": "Used for some pain or swelling.",
+      "purpose_hi": "कुछ दर्द या सूजन में दी जाती है।",
+      "caution_en": "Ask a doctor first if you have ulcers, kidney or heart problems.",
+      "caution_hi": "अल्सर, गुर्दे या दिल की समस्या हो तो पहले पूछें।"
+    },
+    "aceclofenac": {
+      "aliases": [
+        "Zerodol"
+      ],
+      "purpose_en": "Used for some joint or muscle pain.",
+      "purpose_hi": "जोड़ों या मांसपेशियों के कुछ दर्द में दी जाती है।",
+      "caution_en": "Ask a doctor first if you have ulcers, kidney or heart problems.",
+      "caution_hi": "अल्सर, गुर्दे या दिल की समस्या हो तो पहले पूछें।"
+    },
+    "naproxen": {
+      "aliases": [],
+      "purpose_en": "Used for some pain or swelling.",
+      "purpose_hi": "कुछ दर्द या सूजन में दी जाती है।",
+      "caution_en": "Do not combine with similar pain medicines unless a doctor says so.",
+      "caution_hi": "डॉक्टर की सलाह बिना ऐसी दूसरी दर्द की दवा साथ न लें।"
+    },
+    "oral rehydration salts": {
+      "aliases": [
+        "ORS",
+        "Electral"
+      ],
+      "purpose_en": "Replaces water and salts lost during diarrhoea.",
+      "purpose_hi": "दस्त में निकले पानी और नमक की कमी पूरी करता है।",
+      "caution_en": "Mix the packet with exactly the amount of clean water on its label.",
+      "caution_hi": "पैकेट पर लिखी साफ़ पानी की ठीक मात्रा में ही घोलें।"
+    },
+    "zinc sulfate": {
+      "aliases": [
+        "Zinc"
+      ],
+      "purpose_en": "A zinc supplement; a clinician may advise it during diarrhoea.",
+      "purpose_hi": "जिंक की पूरक दवा; दस्त में स्वास्थ्यकर्मी सलाह दे सकते हैं।",
+      "caution_en": "Use the amount and number of days advised for the patient.",
+      "caution_hi": "मरीज़ के लिए बताई मात्रा और दिनों तक ही लें।"
+    },
+    "iron folic acid": {
+      "aliases": [
+        "IFA",
+        "Iron Folic Acid"
+      ],
+      "purpose_en": "Provides iron and folic acid when advised, including for low blood count.",
+      "purpose_hi": "सलाह पर आयरन और फोलिक एसिड देता है, जैसे खून की कमी में।",
+      "caution_en": "Keep away from children; too much iron can be dangerous.",
+      "caution_hi": "बच्चों से दूर रखें; अधिक आयरन खतरनाक हो सकता है।"
+    },
+    "ferrous sulfate": {
+      "aliases": [
+        "Ferrous Sulphate"
+      ],
+      "purpose_en": "Provides iron when advised for iron deficiency.",
+      "purpose_hi": "आयरन की कमी में सलाह पर आयरन देता है।",
+      "caution_en": "Keep away from children; too much iron can be dangerous.",
+      "caution_hi": "बच्चों से दूर रखें; अधिक आयरन खतरनाक हो सकता है।"
+    },
+    "folic acid": {
+      "aliases": [],
+      "purpose_en": "Provides folate when advised, including before or during pregnancy.",
+      "purpose_hi": "सलाह पर फोलेट देता है, गर्भावस्था से पहले या दौरान भी।",
+      "caution_en": "Use the amount advised; it does not replace all pregnancy care.",
+      "caution_hi": "बताई मात्रा लें; यह गर्भावस्था की पूरी देखभाल का विकल्प नहीं।"
+    },
+    "vitamin b complex": {
+      "aliases": [
+        "Becosules"
+      ],
+      "purpose_en": "Provides several B vitamins as a supplement.",
+      "purpose_hi": "कई बी विटामिन की पूरक दवा।",
+      "caution_en": "Ask before taking extra supplements with it.",
+      "caution_hi": "इसके साथ अतिरिक्त पूरक लेने से पहले पूछें।"
+    },
+    "vitamin b12": {
+      "aliases": [
+        "Methylcobalamin"
+      ],
+      "purpose_en": "Provides vitamin B12 when a clinician advises it.",
+      "purpose_hi": "स्वास्थ्यकर्मी की सलाह पर विटामिन बी12 देता है।",
+      "caution_en": "The cause of low B12 may need checking by a clinician.",
+      "caution_hi": "बी12 कम होने का कारण स्वास्थ्यकर्मी से जाँचें।"
+    },
+    "vitamin c": {
+      "aliases": [
+        "Limcee",
+        "Ascorbic Acid"
+      ],
+      "purpose_en": "Provides vitamin C as a supplement.",
+      "purpose_hi": "विटामिन सी की पूरक दवा।",
+      "caution_en": "Ask before taking high amounts, especially with kidney stones.",
+      "caution_hi": "अधिक मात्रा से पहले पूछें, खासकर गुर्दे की पथरी में।"
+    },
+    "calcium": {
+      "aliases": [
+        "Shelcal"
+      ],
+      "purpose_en": "Provides calcium when advised for bone health.",
+      "purpose_hi": "हड्डियों के लिए सलाह पर कैल्शियम देता है।",
+      "caution_en": "Tell the doctor about kidney stones or other supplements.",
+      "caution_hi": "गुर्दे की पथरी या दूसरे पूरक डॉक्टर को बताएँ।"
+    },
+    "vitamin d3": {
+      "aliases": [
+        "Cholecalciferol"
+      ],
+      "purpose_en": "Provides vitamin D when advised for low levels or bone health.",
+      "purpose_hi": "कमी या हड्डियों के लिए सलाह पर विटामिन डी देता है।",
+      "caution_en": "Too much can be harmful; do not take extra doses without advice.",
+      "caution_hi": "अधिक मात्रा नुकसान कर सकती है; सलाह बिना अतिरिक्त मात्रा न लें।"
+    },
+    "salbutamol": {
+      "aliases": [
+        "Asthalin"
+      ],
+      "purpose_en": "Can ease wheezing in some breathing conditions.",
+      "purpose_hi": "साँस की कुछ स्थितियों में घरघराहट कम कर सकती है।",
+      "caution_en": "Use the inhaler as taught; seek help if breathing is still difficult.",
+      "caution_hi": "सिखाए तरीके से इनहेलर लें; साँस में दिक्कत रहे तो मदद लें।"
+    },
+    "budesonide": {
+      "aliases": [],
+      "purpose_en": "Helps prevent swelling in the airways in some asthma plans.",
+      "purpose_hi": "दमा की कुछ योजनाओं में साँस की नलियों की सूजन रोकने में मदद।",
+      "caution_en": "It is not a quick-relief inhaler; rinse your mouth after use.",
+      "caution_hi": "यह तुरंत राहत का इनहेलर नहीं; बाद में कुल्ला करें।"
+    },
+    "prednisolone": {
+      "aliases": [],
+      "purpose_en": "Reduces inflammation in some conditions.",
+      "purpose_hi": "कुछ स्थितियों में सूजन कम करती है।",
+      "caution_en": "Do not stop suddenly after regular use unless a doctor advises.",
+      "caution_hi": "नियमित उपयोग के बाद डॉक्टर की सलाह बिना अचानक बंद न करें।"
+    },
+    "dextromethorphan": {
+      "aliases": [],
+      "purpose_en": "May reduce some dry coughs.",
+      "purpose_hi": "कुछ सूखी खाँसी कम कर सकता है।",
+      "caution_en": "Check the label and ask before giving it to a child.",
+      "caution_hi": "लेबल जाँचें और बच्चे को देने से पहले पूछें।"
+    },
+    "cough syrup": {
+      "aliases": [
+        "Ascoril",
+        "Benadryl",
+        "Corex"
+      ],
+      "purpose_en": "Cough syrups have different ingredients and uses.",
+      "purpose_hi": "खाँसी की सिरप में अलग दवाएँ और उपयोग होते हैं।",
+      "caution_en": "Check the exact ingredients; some can cause sleepiness or be unsafe for children.",
+      "caution_hi": "सही सामग्री जाँचें; कुछ से नींद आ सकती है या बच्चों के लिए ठीक नहीं।"
+    },
+    "bromhexine": {
+      "aliases": [],
+      "purpose_en": "May loosen mucus in some coughs.",
+      "purpose_hi": "कुछ खाँसी में बलगम पतला कर सकता है।",
+      "caution_en": "Ask a clinician if cough is severe, prolonged, or in a young child.",
+      "caution_hi": "तेज़ या लंबे समय की खाँसी या छोटे बच्चे के लिए पूछें।"
+    },
+    "ambroxol": {
+      "aliases": [],
+      "purpose_en": "May loosen mucus in some coughs.",
+      "purpose_hi": "कुछ खाँसी में बलगम पतला कर सकता है।",
+      "caution_en": "Ask a clinician if cough is severe, prolonged, or in a young child.",
+      "caution_hi": "तेज़ या लंबे समय की खाँसी या छोटे बच्चे के लिए पूछें।"
+    },
+    "domperidone": {
+      "aliases": [],
+      "purpose_en": "May be used for nausea or vomiting in some cases.",
+      "purpose_hi": "कुछ मामलों में मतली या उल्टी के लिए दी जा सकती है।",
+      "caution_en": "Ask a doctor first if you have a heart rhythm problem.",
+      "caution_hi": "दिल की धड़कन की समस्या हो तो पहले डॉक्टर से पूछें।"
+    },
+    "ondansetron": {
+      "aliases": [],
+      "purpose_en": "May be used to prevent nausea or vomiting.",
+      "purpose_hi": "मतली या उल्टी रोकने के लिए दी जा सकती है।",
+      "caution_en": "Tell the doctor about heart rhythm problems and other medicines.",
+      "caution_hi": "दिल की धड़कन की समस्या और दूसरी दवाएँ डॉक्टर को बताएँ।"
+    },
+    "loperamide": {
+      "aliases": [],
+      "purpose_en": "Can reduce diarrhoea in some adults.",
+      "purpose_hi": "कुछ वयस्कों में दस्त कम कर सकती है।",
+      "caution_en": "Seek medical advice for blood in stool, fever, or severe diarrhoea.",
+      "caution_hi": "मल में खून, बुखार या तेज़ दस्त हों तो सलाह लें।"
+    },
+    "lactulose": {
+      "aliases": [],
+      "purpose_en": "Softens stool to help with constipation.",
+      "purpose_hi": "कब्ज़ में मल नरम करने में मदद करती है।",
+      "caution_en": "It can cause loose stools; ask if symptoms continue.",
+      "caution_hi": "पतला मल हो सकता है; लक्षण बने रहें तो पूछें।"
+    },
+    "albendazole": {
+      "aliases": [],
+      "purpose_en": "Treats some worm infections.",
+      "purpose_hi": "कीड़ों के कुछ संक्रमणों का इलाज करती है।",
+      "caution_en": "Ask a clinician before use in pregnancy or for a young child.",
+      "caution_hi": "गर्भावस्था या छोटे बच्चे के लिए पहले स्वास्थ्यकर्मी से पूछें।"
+    },
+    "ivermectin": {
+      "aliases": [],
+      "purpose_en": "Used for certain parasite infections when prescribed.",
+      "purpose_hi": "लिखे जाने पर कुछ परजीवी संक्रमणों में उपयोग होती है।",
+      "caution_en": "Use only for the diagnosed condition and prescribed amount.",
+      "caution_hi": "केवल बताई बीमारी और लिखी मात्रा के लिए लें।"
+    },
+    "chloroquine": {
+      "aliases": [],
+      "purpose_en": "Used for some malaria infections where appropriate.",
+      "purpose_hi": "उपयुक्त होने पर मलेरिया के कुछ संक्रमणों में दी जाती है।",
+      "caution_en": "Malaria treatment depends on the place and test; do not self-treat.",
+      "caution_hi": "मलेरिया का इलाज जगह और जाँच पर निर्भर है; खुद इलाज न करें।"
+    },
+    "artemether lumefantrine": {
+      "aliases": [
+        "AL"
+      ],
+      "purpose_en": "Used for some malaria infections.",
+      "purpose_hi": "मलेरिया के कुछ संक्रमणों के लिए दी जाती है।",
+      "caution_en": "Take only after a clinician confirms the treatment and instructions.",
+      "caution_hi": "स्वास्थ्यकर्मी से इलाज और निर्देश पक्का होने पर ही लें।"
+    },
+    "probiotic": {
+      "aliases": [],
+      "purpose_en": "May support gut bacteria in some situations.",
+      "purpose_hi": "कुछ स्थितियों में आँतों के जीवाणुओं के संतुलन में मदद कर सकता है।",
+      "caution_en": "Products differ; ask a clinician if the patient is very unwell.",
+      "caution_hi": "उत्पाद अलग होते हैं; मरीज़ बहुत बीमार हो तो स्वास्थ्यकर्मी से पूछें।"
+    },
+    "levothyroxine": {
+      "aliases": [
+        "Thyroxine"
+      ],
+      "purpose_en": "Replaces thyroid hormone when prescribed.",
+      "purpose_hi": "लिखे जाने पर थायरॉइड हार्मोन की कमी पूरी करती है।",
+      "caution_en": "Take it exactly as instructed and do not change brands without advice.",
+      "caution_hi": "निर्देश के अनुसार लें; सलाह बिना ब्रांड न बदलें।"
+    },
+    "digoxin": {
+      "aliases": [],
+      "purpose_en": "Used for some heart conditions.",
+      "purpose_hi": "दिल की कुछ स्थितियों में दी जाती है।",
+      "caution_en": "The amount needs careful medical checking; report nausea or vision changes.",
+      "caution_hi": "मात्रा की सावधानी से जाँच ज़रूरी; मतली या दृष्टि बदले तो बताएँ।"
+    },
+    "isosorbide mononitrate": {
+      "aliases": [
+        "Monotrate"
+      ],
+      "purpose_en": "May help prevent chest pain in some heart conditions.",
+      "purpose_hi": "दिल की कुछ स्थितियों में सीने का दर्द रोकने में मदद।",
+      "caution_en": "It may cause headache or dizziness; follow exact instructions.",
+      "caution_hi": "सिरदर्द या चक्कर हो सकते हैं; ठीक निर्देश मानें।"
+    },
+    "hydroxychloroquine": {
+      "aliases": [],
+      "purpose_en": "Used for some inflammatory or autoimmune conditions.",
+      "purpose_hi": "सूजन या प्रतिरक्षा की कुछ स्थितियों में दी जाती है।",
+      "caution_en": "It may need eye checks; do not use without a doctor's prescription.",
+      "caution_hi": "आँख की जाँच की ज़रूरत हो सकती है; पर्चे बिना न लें।"
+    },
+    "vitamin a": {
+      "aliases": [],
+      "purpose_en": "Provides vitamin A when a clinician advises it.",
+      "purpose_hi": "स्वास्थ्यकर्मी की सलाह पर विटामिन ए देता है।",
+      "caution_en": "Too much can harm; do not take extra doses without advice.",
+      "caution_hi": "अधिक मात्रा नुकसान कर सकती है; सलाह बिना अतिरिक्त मात्रा न लें।"
+    },
+    "magnesium hydroxide": {
+      "aliases": [
+        "Milk of Magnesia"
+      ],
+      "purpose_en": "May be used for constipation or acidity depending on the product.",
+      "purpose_hi": "उत्पाद के अनुसार कब्ज़ या अम्लता में उपयोग हो सकता है।",
+      "caution_en": "Ask a doctor first if you have kidney disease.",
+      "caution_hi": "गुर्दे की बीमारी हो तो पहले डॉक्टर से पूछें।"
+    },
+    "hydrocortisone cream": {
+      "aliases": [],
+      "purpose_en": "Reduces inflammation or itching in some skin conditions.",
+      "purpose_hi": "त्वचा की कुछ स्थितियों में सूजन या खुजली कम करती है।",
+      "caution_en": "Use only on the advised area and duration; avoid eyes.",
+      "caution_hi": "बताई जगह और अवधि में ही लगाएँ; आँखों से दूर रखें।"
+    },
+    "clotrimazole": {
+      "aliases": [],
+      "purpose_en": "Treats some fungal infections.",
+      "purpose_hi": "फंगल संक्रमणों के कुछ प्रकारों का इलाज करती है।",
+      "caution_en": "Use on the advised area and ask if the rash worsens.",
+      "caution_hi": "बताई जगह पर लगाएँ; दाने बढ़ें तो पूछें।"
+    },
+    "amitriptyline": {
+      "aliases": [],
+      "purpose_en": "May be prescribed for nerve pain or other conditions.",
+      "purpose_hi": "नसों के दर्द या अन्य स्थितियों में दी जा सकती है।",
+      "caution_en": "May cause sleepiness; do not stop regular use suddenly without advice.",
+      "caution_hi": "नींद आ सकती है; सलाह बिना नियमित दवा अचानक बंद न करें।"
+    },
+    "sertraline": {
+      "aliases": [],
+      "purpose_en": "Used for some mental health conditions.",
+      "purpose_hi": "मानसिक स्वास्थ्य की कुछ स्थितियों में दी जाती है।",
+      "caution_en": "Do not stop suddenly; tell the doctor about mood changes.",
+      "caution_hi": "अचानक बंद न करें; मनोदशा बदले तो डॉक्टर को बताएँ।"
+    },
+    "folic acid + iron": {
+      "aliases": [
+        "Iron and folic acid"
+      ],
+      "purpose_en": "Provides iron and folic acid when advised.",
+      "purpose_hi": "सलाह पर आयरन और फोलिक एसिड देता है।",
+      "caution_en": "Keep away from children; excess iron can be dangerous.",
+      "caution_hi": "बच्चों से दूर रखें; अधिक आयरन खतरनाक हो सकता है।"
+    },
+    "zinc sulfate with ORS": {
+      "aliases": [],
+      "purpose_en": "Zinc and oral rehydration salts may be advised during diarrhoea.",
+      "purpose_hi": "दस्त में जिंक और ओआरएस की सलाह दी जा सकती है।",
+      "caution_en": "Mix ORS exactly as directed and use the prescribed zinc amount.",
+      "caution_hi": "ओआरएस ठीक निर्देशानुसार घोलें और लिखी जिंक मात्रा लें।"
+    }
+  }
+}

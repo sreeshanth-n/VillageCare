@@ -1,0 +1,113 @@
+{
+  "title": {
+    "en": "VillageCare quick guide",
+    "hi": "VillageCare उपयोग मार्गदर्शिका"
+  },
+  "intro": {
+    "en": "Choose your role and language. Follow the steps below. Use Listen to hear this guide or Print to keep a copy.",
+    "hi": "अपनी भूमिका और भाषा चुनें। नीचे दिए गए चरण पढ़ें। इस मार्गदर्शिका को सुनने के लिए सुनें दबाएँ या प्रति रखने के लिए प्रिंट करें।"
+  },
+  "ui": {
+    "role": { "en": "Guide for", "hi": "मार्गदर्शिका" },
+    "patient": { "en": "Patient", "hi": "मरीज" },
+    "worker": { "en": "Healthcare worker", "hi": "स्वास्थ्य कार्यकर्ता" },
+    "admin": { "en": "Administrator", "hi": "प्रशासक" },
+    "language": { "en": "Language", "hi": "भाषा" },
+    "english": { "en": "English", "hi": "अंग्रेज़ी" },
+    "hindi": { "en": "Hindi", "hi": "हिंदी" },
+    "listen": { "en": "Listen to this guide", "hi": "यह मार्गदर्शिका सुनें" },
+    "stop": { "en": "Stop listening", "hi": "सुनना रोकें" },
+    "print": { "en": "Print this guide", "hi": "मार्गदर्शिका प्रिंट करें" },
+    "back": { "en": "Back to VillageCare", "hi": "VillageCare पर वापस जाएँ" },
+    "print_hint": {
+      "en": "For a printed Hindi copy, use the browser print command on a device with a Devanagari font installed. This download does not bundle a Hindi font.",
+      "hi": "हिंदी प्रति प्रिंट करने के लिए ऐसे उपकरण पर ब्राउज़र का प्रिंट विकल्प चुनें जिसमें देवनागरी फ़ॉन्ट हो। इस ऐप में हिंदी फ़ॉन्ट शामिल नहीं है।"
+    },
+    "safety_title": { "en": "Safety reminder", "hi": "सुरक्षा सूचना" },
+    "safety": {
+      "en": "VillageCare helps people read and organize information. It does not diagnose illness or replace a clinician. Check medicine details with the prescriber. For an emergency in India, call 112 or 108.",
+      "hi": "VillageCare जानकारी पढ़ने और व्यवस्थित करने में मदद करता है। यह बीमारी की पहचान या चिकित्सक की सलाह का विकल्प नहीं है। दवा की जानकारी लिखने वाले स्वास्थ्यकर्मी से जाँचें। भारत में आपात स्थिति में 112 या 108 पर कॉल करें।"
+    }
+  },
+  "roles": {
+    "patient": {
+      "label": { "en": "Patient", "hi": "मरीज" },
+      "sections": [
+        {
+          "title": { "en": "Start and choose a language", "hi": "शुरू करें और भाषा चुनें" },
+          "steps": [
+            { "en": "Sign in with the patient account given to you, or register a patient account.", "hi": "आपको दिए गए मरीज खाते से साइन इन करें या मरीज खाते के लिए पंजीकरण करें।" },
+            { "en": "Open Language Settings and choose English or Hindi. Use Listen to hear supported pages aloud.", "hi": "भाषा सेटिंग खोलकर अंग्रेज़ी या हिंदी चुनें। उपलब्ध पन्ने सुनने के लिए सुनें दबाएँ।" }
+          ]
+        },
+        {
+          "title": { "en": "Upload, check, understand", "hi": "अपलोड करें, जाँचें, समझें" },
+          "steps": [
+            { "en": "Upload a clear prescription or medical document. Printed text is read on this server when Tesseract is installed.", "hi": "पर्ची या चिकित्सा दस्तावेज़ की साफ़ तस्वीर अपलोड करें। Tesseract स्थापित होने पर छपा हुआ पाठ इसी सर्वर पर पढ़ा जाता है।" },
+            { "en": "Check the draft against the original. Correct medicine names, amounts, and timing, then save your review. Do not guess unreadable details.", "hi": "मसौदे को मूल पर्ची से मिलाएँ। दवा के नाम, मात्रा और समय सुधारकर जाँच सहेजें। न पढ़े जा सकने वाले विवरण का अनुमान न लगाएँ।" },
+            { "en": "Open the explanation only after review. Ask the prescriber or pharmacist when anything is unclear.", "hi": "जाँच के बाद ही सरल जानकारी खोलें। कोई बात स्पष्ट न हो तो पर्ची लिखने वाले स्वास्थ्यकर्मी या फार्मासिस्ट से पूछें।" }
+          ]
+        },
+        {
+          "title": { "en": "Reminders and help", "hi": "याद दिलाना और सहायता" },
+          "steps": [
+            { "en": "Create a reminder from a reviewed prescription or enter one yourself. Mark each dose taken or skipped; check the medicine label before taking it.", "hi": "जाँची हुई पर्ची से याद दिलाने का समय बनाएँ या स्वयं दर्ज करें। हर खुराक लेने या छोड़ने पर निशान लगाएँ; दवा लेने से पहले उसका लेबल देखें।" },
+            { "en": "Use Health Guides for general information. The symptom page does not diagnose or replace a medical visit.", "hi": "सामान्य जानकारी के लिए स्वास्थ्य मार्गदर्शिका देखें। लक्षण वाला पन्ना बीमारी की पहचान नहीं करता और चिकित्सक से मिलने का विकल्प नहीं है।" }
+          ]
+        }
+      ]
+    },
+    "worker": {
+      "label": { "en": "Healthcare worker", "hi": "स्वास्थ्य कार्यकर्ता" },
+      "sections": [
+        {
+          "title": { "en": "Register and find patients", "hi": "मरीज पंजीकृत करें और खोजें" },
+          "steps": [
+            { "en": "Sign in with your worker account. Register a patient from Patient Registration; the new patient is assigned to your account.", "hi": "अपने स्वास्थ्य कार्यकर्ता खाते से साइन इन करें। मरीज पंजीकरण में नया मरीज जोड़ें; वह आपके खाते से जुड़ जाएगा।" },
+            { "en": "Use Patient Management or Patient Medical Records to open records for patients assigned to you.", "hi": "आपको सौंपे गए मरीजों के रिकॉर्ड देखने के लिए मरीज प्रबंधन या मरीज चिकित्सा रिकॉर्ड खोलें।" }
+          ]
+        },
+        {
+          "title": { "en": "Review records and explain", "hi": "रिकॉर्ड जाँचें और समझाएँ" },
+          "steps": [
+            { "en": "Upload a patient document only after selecting the patient. Compare extracted text with the source and save corrections before using an explanation.", "hi": "मरीज चुनने के बाद ही उसका दस्तावेज़ अपलोड करें। निकाले गए पाठ को मूल से मिलाएँ और सरल जानकारी से पहले सुधार सहेजें।" },
+            { "en": "Medical Translation converts reviewed notes to simpler wording. Confirm all medicine details with the source prescription; never use a sample record as a patient record.", "hi": "चिकित्सा अनुवाद जाँचे हुए नोट को सरल भाषा में बदलता है। दवा का हर विवरण मूल पर्ची से मिलाएँ; नमूना रिकॉर्ड को मरीज का रिकॉर्ड न मानें।" }
+          ]
+        },
+        {
+          "title": { "en": "Follow-up and safety", "hi": "अनुवर्ती सहायता और सुरक्षा" },
+          "steps": [
+            { "en": "Use follow-up tools to review reminders and contact details. A reminder record does not prove that a dose was taken.", "hi": "अनुवर्ती सहायता में याद दिलाने की स्थिति और संपर्क विवरण देखें। याद दिलाने का रिकॉर्ड यह प्रमाण नहीं है कि खुराक ली गई।" },
+            { "en": "Do not diagnose from recommendations or change treatment through this app. Refer urgent concerns to a clinician or emergency service.", "hi": "सुझावों से बीमारी की पहचान न करें और इस ऐप से इलाज न बदलें। तुरंत चिंता होने पर चिकित्सक या आपात सेवा से संपर्क करें।" }
+          ]
+        }
+      ]
+    },
+    "admin": {
+      "label": { "en": "Administrator", "hi": "प्रशासक" },
+      "sections": [
+        {
+          "title": { "en": "Manage access", "hi": "पहुँच प्रबंधित करें" },
+          "steps": [
+            { "en": "Sign in with the administrator account. Use User Management and worker management to maintain accounts and assignments.", "hi": "प्रशासक खाते से साइन इन करें। खातों और जिम्मेदारियों के लिए उपयोगकर्ता प्रबंधन और स्वास्थ्य कार्यकर्ता प्रबंधन का उपयोग करें।" },
+            { "en": "Administrators do not open patient medical records in this app. Give each person only the account access needed for their work.", "hi": "इस ऐप में प्रशासक मरीज के चिकित्सा रिकॉर्ड नहीं खोल सकते। हर व्यक्ति को उसके काम के लिए आवश्यक खाते की पहुँच ही दें।" }
+          ]
+        },
+        {
+          "title": { "en": "Maintain public content", "hi": "सार्वजनिक सामग्री बनाए रखें" },
+          "steps": [
+            { "en": "Review health education and facility details before publishing local changes. Shipped facility locations are sample data and may be out of date.", "hi": "स्थानीय बदलाव प्रकाशित करने से पहले स्वास्थ्य शिक्षा और केंद्रों का विवरण जाँचें। दिए गए केंद्रों के स्थान नमूना जानकारी हैं और पुराने हो सकते हैं।" },
+            { "en": "Recommendation switches enable or disable simple prompts; they do not configure clinical decision-making.", "hi": "सुझाव के स्विच सामान्य सूचना दिखाते या छिपाते हैं; वे चिकित्सकीय निर्णय प्रणाली नहीं हैं।" }
+          ]
+        },
+        {
+          "title": { "en": "Keep the service available", "hi": "सेवा चालू रखें" },
+          "steps": [
+            { "en": "Check the system status page for database and OCR availability. Tesseract needs its language files installed on the server.", "hi": "डेटाबेस और पाठ पढ़ने की सुविधा के लिए सिस्टम स्थिति देखें। Tesseract के भाषा फ़ाइलें सर्वर पर स्थापित होनी चाहिए।" },
+            { "en": "Online handwriting reading is disabled by default. If enabled, every upload still requires the patient's clear consent; keep provider keys on the server.", "hi": "ऑनलाइन लिखावट पढ़ना डिफ़ॉल्ट रूप से बंद है। चालू होने पर भी हर अपलोड के लिए मरीज की स्पष्ट सहमति चाहिए; सेवा की कुंजी सर्वर पर रखें।" }
+          ]
+        }
+      ]
+    }
+  }
+}

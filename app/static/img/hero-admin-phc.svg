@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220" role="img" aria-label="VillageCare Primary Health Center">
+  <defs>
+    <clipPath id="admClip">
+      <rect x="0" y="0" width="360" height="220" rx="12"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#admClip)">
+    <rect width="360" height="220" fill="#E5D4BC"/>
+    <circle cx="62" cy="48" r="22" fill="#F0DFBE"/>
+    <path d="M0 162 Q100 138 220 156 T360 150 L360 220 L0 220 Z" fill="#A9B093"/>
+    <path d="M0 182 Q160 170 360 182 L360 220 L0 220 Z" fill="#788064"/>
+    <rect x="34" y="138" width="9" height="38" rx="2" fill="#6D4B34"/>
+    <circle cx="38" cy="122" r="22" fill="#4F573C"/>
+    <circle cx="24" cy="132" r="14" fill="#788064"/>
+    <circle cx="52" cy="132" r="14" fill="#788064"/>
+    <rect x="316" y="142" width="8" height="34" rx="2" fill="#6D4B34"/>
+    <circle cx="320" cy="128" r="19" fill="#4F573C"/>
+    <rect x="92" y="74" width="176" height="108" rx="6" fill="#F3E7D4" stroke="#382D25" stroke-width="2.2"/>
+    <rect x="82" y="60" width="196" height="18" rx="5" fill="#8A4A2E" stroke="#382D25" stroke-width="2"/>
+    <circle cx="180" cy="100" r="17" fill="#F3DDD5" stroke="#9C3323" stroke-width="2"/>
+    <rect x="176" y="90" width="8" height="20" rx="1.5" fill="#9C3323"/>
+    <rect x="170" y="96" width="20" height="8" rx="1.5" fill="#9C3323"/>
+    <rect x="108" y="94" width="32" height="26" rx="3" fill="#E4E6D6" stroke="#382D25" stroke-width="1.6"/>
+    <rect x="220" y="94" width="32" height="26" rx="3" fill="#E4E6D6" stroke="#382D25" stroke-width="1.6"/>
+    <rect x="108" y="132" width="32" height="26" rx="3" fill="#E4E6D6" stroke="#382D25" stroke-width="1.6"/>
+    <rect x="220" y="132" width="32" height="26" rx="3" fill="#E4E6D6" stroke="#382D25" stroke-width="1.6"/>
+    <rect x="158" y="130" width="44" height="52" rx="4" fill="#B66F4D" stroke="#382D25" stroke-width="2"/>
+    <line x1="180" y1="130" x2="180" y2="182" stroke="#382D25" stroke-width="1.8"/>
+    <polygon points="154,182 206,182 232,220 128,220" fill="#DCC6A9"/>
+  </g>
+</svg>

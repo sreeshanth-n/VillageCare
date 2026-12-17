@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3E6B">
+    <title>Hospital Admin Dashboard - VillageCare Healthcare Platform</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=23">
+    <link rel="stylesheet" href="/static/css/utilities.css?v=23">
+    <link rel="stylesheet" href="/static/css/theme.css?v=23">
+    <!-- Lucide Icons -->
+    <script src="/static/js/lucide.min.js"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body class="admin-portal bg-[var(--bg)] text-[var(--text)]">
+
+    <!-- App Container -->
+    <div class="app-container">
+
+        <!-- Mobile Backdrop -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+        <!-- 1. Dedicated Hospital Admin Sidebar Navigation -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <!-- Sidebar Header -->
+            <div class="sidebar-header">
+                <div class="brand-icon-box">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="brand-title">VillageCare</div>
+                    <div class="brand-subtitle">Hospital Admin Portal</div>
+                </div>
+                <button type="button" class="sidebar-mobile-close" onclick="toggleMobileSidebar(false)" aria-label="Close Menu">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Sidebar Navigation Links -->
+            <div class="sidebar-nav-container">
+                <div class="nav-section-title">Overview</div>
+
+                <!-- 1. Dashboard -->
+                <a class="sidebar-link active" href="#view=dashboard" onclick="event.preventDefault(); switchAdminView('dashboard')" id="nav-dashboard">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_admin_dashboard">Dashboard</span>
+                </a>
+
+                <div class="nav-section-title">Users &amp; Staff</div>
+
+                <!-- 2. User Management (Dedicated Section with 4 Modules) -->
+                <a class="sidebar-link" href="#view=user-mgmt" onclick="event.preventDefault(); switchAdminView('user-mgmt')" id="nav-user-mgmt">
+                    <i data-lucide="user-cog" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_user_mgmt">User Management</span>
+                </a>
+
+                <!-- 3. Patient Management -->
+                <a class="sidebar-link" href="#view=patient-mgmt" onclick="event.preventDefault(); switchAdminView('patient-mgmt')" id="nav-patient-mgmt">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_patient_mgmt">Patient Management</span>
+                    <span class="sidebar-badge" id="badge-admin-patients" hidden>0</span>
+                </a>
+
+                <!-- 4. Healthcare Worker Management -->
+                <a class="sidebar-link" href="#view=worker-mgmt" onclick="event.preventDefault(); switchAdminView('worker-mgmt')" id="nav-worker-mgmt">
+                    <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_worker_mgmt">Healthcare Worker Management</span>
+                    <span class="sidebar-badge" id="badge-admin-workers" hidden>0</span>
+                </a>
+
+                <div class="nav-section-title">Operations</div>
+
+                <a class="sidebar-link" href="#view=facilities" onclick="event.preventDefault(); switchAdminView('facilities')" id="nav-facilities"><i data-lucide="map-pin" class="w-4 h-4"></i><span data-i18n="facility_admin_nav">Facilities</span></a>
+                <a class="sidebar-link" href="#view=appointments" onclick="event.preventDefault(); switchAdminView('appointments')" id="nav-appointments"><i data-lucide="calendar-check" class="w-4 h-4"></i><span data-i18n="nav_appointments">Appointments</span></a>
+                <a class="sidebar-link danger-link" href="#view=emergencies" onclick="event.preventDefault(); switchAdminView('emergencies')" id="nav-emergencies"><i data-lucide="alert-triangle" class="w-4 h-4"></i><span data-i18n="nav_urgent_cases">Emergency Cases</span></a>
+                <a class="sidebar-link" href="#view=communications" onclick="event.preventDefault(); switchAdminView('communications')" id="nav-communications"><i data-lucide="bar-chart-2" class="w-4 h-4"></i><span data-i18n="admin_nav_comms">Care Activity Overview</span></a>
+
+                <div class="nav-section-title">Content &amp; System</div>
+
+                <a class="sidebar-link" href="#view=content-mgmt" onclick="event.preventDefault(); switchAdminView('content-mgmt')" id="nav-content-mgmt">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_content_mgmt">Healthcare Content Management</span>
+                </a>
+                <a class="sidebar-link" href="#view=system-logs" onclick="event.preventDefault(); switchAdminView('system-logs')" id="nav-system-logs">
+                    <i data-lucide="activity" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_system_logs">System Monitoring</span>
+                </a>
+
+                <div class="nav-section-title">Account</div>
+
+                <a class="sidebar-link" href="#view=language-config" onclick="event.preventDefault(); switchAdminView('language-config')" id="nav-language-config">
+                    <i data-lucide="languages" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_lang_settings">Language Settings</span>
+                </a>
+                <a class="sidebar-link" href="#view=profile" onclick="event.preventDefault(); switchAdminView('profile')" id="nav-profile">
+                    <i data-lucide="user-round" class="w-4 h-4"></i>
+                    <span class="i18n-text" data-i18n="nav_admin_profile">Admin Profile</span>
+                </a>
+            </div>
+
+            <!-- Sidebar User Card & Logout Footer -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user-card mb-3">
+                    <div class="user-avatar" id="sidebar-admin-avatar">A</div>
+                    <div class="user-info-text">
+                        <div class="user-name-label" id="sidebar-admin-name">Administrator</div>
+                        <div class="user-role-label flex items-center gap-1.5">
+                            <span id="sidebar-admin-code">—</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" onclick="clearAuthSession()" class="btn btn-outline btn-block text-base py-2 text-[var(--danger)] flex items-center justify-center gap-1.5">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span data-i18n="nav_logout">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="app-main">
+
+            <!-- Topbar Navigation -->
+            <header class="app-topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle-btn" onclick="toggleMobileSidebar()" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-4 h-4"></i>
+                    </button>
+                    <div>
+                        <div class="page-breadcrumb">
+                            <span>Portal</span>
+                            <span>/</span>
+                            <span id="topbar-section-breadcrumb">Administration</span>
+                        </div>
+                        <h2 class="page-title-display" id="topbar-section-title">Hospital Admin Dashboard</h2>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" id="global-nav-help-btn" class="btn btn-outline btn-sm vc-nav-help-btn" onclick="window.VillageCareNavGuide?.open()" aria-label="Help Me Find Something">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span class="vc-nav-help-label" data-i18n="nav_find_help">Help Me Find Something</span>
+                    </button>
+                    <!-- User Profile Control & Dropdown -->
+                    <div class="relative topbar-profile-wrap">
+                        <button type="button" id="admin-topbar-profile-btn" class="topbar-user-btn" onclick="toggleAdminDropdown(this)" aria-haspopup="menu" aria-expanded="false" aria-controls="admin-dropdown-menu" aria-label="Account menu">
+                            <span class="topbar-avatar-circle" id="topbar-admin-avatar">A</span>
+                            <span class="text-base font-semibold text-[var(--text)] hidden sm:inline truncate max-w-[160px]" id="topbar-admin-name">Administrator</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                        <div id="admin-dropdown-menu" class="popover-menu header-profile-dropdown" role="menu" aria-hidden="true">
+                            <div class="p-3 border-b border-[var(--border)]">
+                                <p class="font-bold text-base text-[var(--text)]" id="dropdown-admin-name">Administrator</p>
+                                <p class="text-base text-[var(--text-muted)]" id="dropdown-admin-dept">Hospital Administration</p>
+                            </div>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchAdminView('profile'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                                <span data-i18n="nav_admin_profile">Admin Profile</span>
+                            </button>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchAdminView('language-config'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="languages" class="w-4 h-4"></i>
+                                <span data-i18n="nav_lang_accessibility">Language &amp; Accessibility</span>
+                            </button>
+                            <div class="popover-divider"></div>
+                            <button type="button" role="menuitem" class="popover-item danger" onclick="clearAuthSession()">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span data-i18n="nav_logout">Sign Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="header-woven-stripe" aria-hidden="true"></div>
+
+            <!-- Main Content Container -->
+            <div class="content-wrapper" role="main">
+                <div id="admin-subview-backbar" class="patient-subview-backbar" hidden>
+                    <button type="button" id="admin-subview-back-btn" class="btn btn-outline" onclick="goBackAdminView()">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span id="admin-subview-back-label" data-i18n="btn_back">Back</span>
+                    </button>
+                </div>
+
+                <!-- =========================================================================
+                     VIEW 1: ADMIN DASHBOARD OVERVIEW
+                     ========================================================================= -->
+                <section id="view-dashboard" class="dashboard-view active-view space-y-6">
+                    <!-- Welcome & Quick Action Banner -->
+                    <div class="hospital-card welcome-illustrated-card">
+                        <div class="welcome-illustrated-grid">
+                            <div class="welcome-illustrated-copy space-y-2.5">
+                                <p class="text-sm font-semibold text-[var(--primary)] flex items-start gap-1.5 leading-snug">
+                                    <i data-lucide="shield" class="w-4 h-4 shrink-0 mt-0.5"></i>
+                                    <span id="dash-admin-dept-info" class="min-w-0">Hospital Administration &amp; System Supervision</span>
+                                </p>
+                                <h2 class="text-xl sm:text-2xl font-bold">
+                                    <span data-i18n="adm_dash_title">Admin Dashboard</span>
+                                    <span class="sr-only" id="dash-admin-name">Administrator</span>
+                                </h2>
+                                <p class="welcome-subtext" data-i18n="adm_dash_subtitle">Manage users, assignments and services</p>
+                                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                                    <button type="button" onclick="switchAdminView('patient-reg')" class="btn btn-primary btn-sm touch-target">
+                                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_register_patient">Register Patient</span>
+                                    </button>
+                                    <button type="button" onclick="switchAdminView('worker-reg')" class="btn btn-outline btn-sm touch-target">
+                                        <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_register_worker">Register Health Worker</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2x3 Visual Management Action Grid -->
+                    <div class="admin-management-grid" aria-label="Admin management actions">
+                        <button type="button" onclick="switchAdminView('patient-mgmt')" class="feature-tile admin-action-tile tone-cobalt">
+                            <span class="feature-tile-icon"><i data-lucide="users" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_manage_users">Manage Users</span>
+                        </button>
+
+                        <button type="button" onclick="switchAdminView('patient-mgmt')" class="feature-tile admin-action-tile tone-sage">
+                            <span class="feature-tile-icon"><i data-lucide="link-2" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_assignments">Patient–Worker Assignments</span>
+                        </button>
+
+                        <button type="button" onclick="switchAdminView('appointments')" class="feature-tile admin-action-tile tone-gold">
+                            <span class="feature-tile-icon"><i data-lucide="calendar-check" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_appointments">Appointments</span>
+                        </button>
+
+                        <button type="button" onclick="switchAdminView('facilities')" class="feature-tile admin-action-tile tone-purple">
+                            <span class="feature-tile-icon"><i data-lucide="building-2" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_facilities">Healthcare Facilities</span>
+                        </button>
+
+                        <button type="button" onclick="switchAdminView('emergencies')" class="feature-tile admin-action-tile tone-coral">
+                            <span class="feature-tile-icon"><i data-lucide="alert-triangle" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_emergencies">Emergency Cases</span>
+                        </button>
+
+                        <button type="button" onclick="switchAdminView('system-logs')" class="feature-tile admin-action-tile tone-cobalt">
+                            <span class="feature-tile-icon"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></span>
+                            <span class="text-lg font-bold text-[var(--text)]" data-i18n="adm_card_reports">System Reports</span>
+                        </button>
+                    </div>
+
+                    <!-- Summary Metrics Analytics Grid: 4 + 3 on desktop, 2 per row on mobile -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="stat-card tone-cobalt">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_registered_patients">Patients</p>
+                                <p class="stat-value text-[var(--primary)]" id="stat-adm-patients">0</p>
+                                <p class="stat-subtext">Total registered</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="users" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card tone-coral">
+                            <div>
+                                <p class="stat-label" data-i18n="admin_missed_dose_count">Patients with missed doses</p>
+                                <p class="stat-value text-[var(--coral-dark)]" id="stat-adm-missed-patients">0</p>
+                                <p class="stat-subtext" data-i18n="admin_count_only">Count only</p>
+                            </div>
+                            <div class="stat-icon-box"><i data-lucide="bell" class="w-4 h-4"></i></div>
+                        </div>
+
+                        <div class="stat-card tone-teal">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_total_workers">Workers</p>
+                                <p class="stat-value text-[var(--teal-dark)]" id="stat-adm-workers">0</p>
+                                <p class="stat-subtext">Healthcare staff</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card tone-purple">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_total_documents">Prescriptions</p>
+                                <p class="stat-value text-[var(--purple-dark)]" id="stat-adm-docs">0</p>
+                                <p class="stat-subtext">Processed</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card tone-gold">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_ocr_processed">OCR Extractions</p>
+                                <p class="stat-value text-[var(--warn-text)]" id="stat-adm-ocr">0</p>
+                                <p class="stat-subtext">Handwritten notes</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card tone-sage">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_ai_simplified">Documents explained</p>
+                                <p class="stat-value text-[var(--sage-dark)]" id="stat-adm-ai">0</p>
+                                <p class="stat-subtext">Bilingual guidance</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="file-check" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+
+                        <div class="stat-card tone-cobalt">
+                            <div>
+                                <p class="stat-label" data-i18n="stat_active_schedules">Active Schedules</p>
+                                <p class="stat-value text-[var(--primary)]" id="stat-adm-reminders">0</p>
+                                <p class="stat-subtext">Ongoing tracking</p>
+                            </div>
+                            <div class="stat-icon-box">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="admin-connectivity-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <!-- Colourful Data Visualisations & Analytics Charts -->
+                    <div id="admin-visual-analytics" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 hospital-card card-surface-ice p-5 space-y-4">
+                            <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                <span class="section-icon-badge tone-cobalt"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+                                <span data-i18n="admin_pipeline_chart_title">Care &amp; AI Processing Overview</span>
+                            </h3>
+                            <div id="admin-pipeline-chart" class="space-y-3" aria-live="polite"></div>
+                        </div>
+
+                        <div class="lg:col-span-5 hospital-card card-surface-sand p-5 space-y-4">
+                            <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                <span class="section-icon-badge tone-purple"><i data-lucide="pie-chart" class="w-4 h-4"></i></span>
+                                <span data-i18n="admin_distribution_chart_title">Community Languages &amp; Facilities</span>
+                            </h3>
+                            <div id="admin-distribution-chart" class="space-y-4" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity Logs & User Status Highlights -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Recent Activity Stream (7 Cols) -->
+                        <div class="lg:col-span-7 hospital-card card-surface-bluegrey p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                    <i data-lucide="activity" class="w-4 h-4"></i>
+                                    <span data-i18n="admin_activity_logs">Live System Activity & Audit Trail</span>
+                                </h3>
+                                <button onclick="switchAdminView('system-logs')" class="btn btn-outline btn-sm">
+                                    <span>Full Audit</span>
+                                </button>
+                            </div>
+                            <div id="dash-recent-logs-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+                                <!-- Dynamic -->
+                            </div>
+                        </div>
+
+                        <!-- System Status & Quick Management Navigation (5 Cols) -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <!-- Quick Jump to User Management Modules -->
+                            <div class="hospital-card card-surface-ice p-5 space-y-3">
+                                <h3 class="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                                    <i data-lucide="settings" class="w-4 h-4"></i>
+                                    <span>User Management Modules</span>
+                                </h3>
+                                <div class="space-y-2 text-base">
+                                    <a onclick="switchAdminView('patient-reg')" class="p-2.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface-soft)] flex items-center justify-between cursor-pointer transition">
+                                        <span class="font-semibold text-[var(--text)]" data-i18n="um_module_patient_reg">Patient Registration</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a onclick="switchAdminView('worker-reg')" class="p-2.5 rounded-lg border border-[var(--border)] hover:border-[var(--secondary)] bg-[var(--surface-soft)] flex items-center justify-between cursor-pointer transition">
+                                        <span class="font-semibold text-[var(--text)]" data-i18n="um_module_worker_reg">Healthcare Worker Registration</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a onclick="switchAdminView('profile')" class="p-2.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface-soft)] flex items-center justify-between cursor-pointer transition">
+                                        <span class="font-semibold text-[var(--text)]" data-i18n="um_module_profile_mgmt">Profile Management</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a onclick="switchAdminView('language-config')" class="p-2.5 rounded-lg border border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface-soft)] flex items-center justify-between cursor-pointer transition">
+                                        <span class="font-semibold text-[var(--text)]" data-i18n="um_module_lang_config">Language Preference Configuration</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 2: USER MANAGEMENT HUB (Section 3 Requirement)
+                     ========================================================================= -->
+                <section id="view-user-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Administration</span>
+                        <h2 class="page-intro-title" data-i18n="um_title">User Management Hub</h2>
+                        <p class="page-intro-subtitle" data-i18n="um_subtitle">
+                            Independent administration of hospital patients, healthcare workers, profiles, and language configurations.
+                        </p>
+                    </div>
+
+                    <!-- 4 Independent Module Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Module 3.1 -->
+                        <div class="hospital-card p-6 flex flex-col justify-between transition">
+                            <div>
+                                <div class="section-icon-badge tone-cobalt mb-3">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[var(--text)] mt-1 mb-2" data-i18n="um_module_patient_reg">Patient Registration</h3>
+                                <p class="text-base text-[var(--text-muted)] leading-relaxed mb-4">
+                                    Dedicated patient registration module with automated ID generation, demographic details, village tagging, and registration list.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)]">
+                                <button onclick="switchAdminView('patient-reg')" class="btn btn-primary btn-block text-base font-semibold">
+                                    Open Patient Registration →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Module 3.2 -->
+                        <div class="hospital-card p-6 flex flex-col justify-between transition">
+                            <div>
+                                <div class="section-icon-badge tone-teal mb-3">
+                                    <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[var(--text)] mt-1 mb-2" data-i18n="um_module_worker_reg">Healthcare Worker Registration</h3>
+                                <p class="text-base text-[var(--text-muted)] leading-relaxed mb-4">
+                                    Register healthcare workers, ANMs, and nurses, assign them to a health centre, and manage staff records.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)]">
+                                <button onclick="switchAdminView('worker-reg')" class="btn btn-accent btn-block text-base font-semibold">
+                                    Open Worker Registration →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Module 3.3 -->
+                        <div class="hospital-card p-6 flex flex-col justify-between transition">
+                            <div>
+                                <div class="section-icon-badge tone-sage mb-3">
+                                    <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[var(--text)] mt-1 mb-2" data-i18n="um_module_profile_mgmt">Profile Management</h3>
+                                <p class="text-base text-[var(--text-muted)] leading-relaxed mb-4">
+                                    Separate profile management interface to view and edit personal information, contact credentials, and update password.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)]">
+                                <button onclick="switchAdminView('profile')" class="btn btn-outline btn-block text-base font-semibold">
+                                    Open Profile Management →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Module 3.4 -->
+                        <div class="hospital-card p-6 flex flex-col justify-between transition">
+                            <div>
+                                <div class="section-icon-badge tone-purple mb-3">
+                                    <i data-lucide="languages" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-[var(--text)] mt-1 mb-2" data-i18n="um_module_lang_config">Language Preference Configuration</h3>
+                                <p class="text-base text-[var(--text-muted)] leading-relaxed mb-4">
+                                    Dedicated language configuration page to configure English, Hindi, Telugu, or Tamil preferences, preview changes, and save to account.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)]">
+                                <button onclick="switchAdminView('language-config')" class="btn btn-primary btn-block text-base font-semibold">
+                                    Open Language Settings →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Reset Requests Section -->
+                    <div class="hospital-card p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="admin_reset_requests_title">Password Reset Requests</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="admin_reset_requests_subtitle">Approve or reject password reset requests without viewing or sharing existing passwords.</p>
+                            </div>
+                            <button type="button" onclick="loadAdminPasswordResetRequests()" class="btn btn-outline btn-sm">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                <span data-i18n="btn_refresh">Refresh</span>
+                            </button>
+                        </div>
+                        <div id="adm-reset-code-banner" class="p-4 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] text-base text-[var(--text)]" hidden></div>
+                        <div class="table-responsive">
+                            <table class="hospital-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="field_username">Username</th>
+                                        <th data-i18n="th_name">Full Name</th>
+                                        <th>Role</th>
+                                        <th data-i18n="forgot_reason_label">Reason</th>
+                                        <th data-i18n="th_status">Status</th>
+                                        <th>Requested</th>
+                                        <th class="text-right" data-i18n="th_actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-reset-requests-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     MODULE 3.1: DEDICATED PATIENT REGISTRATION PAGE
+                     ========================================================================= -->
+                <section id="view-patient-reg" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Registration</span>
+                        <h2 class="page-intro-title" data-i18n="um_module_patient_reg">Patient Registration</h2>
+                        <p class="page-intro-subtitle">
+                            Dedicated patient registration page with demographic capture, contact records, and registration list.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 sm:p-8 max-w-3xl mx-auto">
+                        <form id="admin-patient-reg-form" onsubmit="handleAdminPatientRegister(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_full_name">Full Name</label>
+                                    <input type="text" id="adm-preg-name" required class="form-input" placeholder="e.g. Ramesh Kumar">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_username">Phone Number / Username</label>
+                                    <input type="text" id="adm-preg-phone" required class="form-input" placeholder="e.g. 9876543210">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_age">Age</label>
+                                    <input type="number" id="adm-preg-age" class="form-input" placeholder="e.g. 45" min="1" max="120">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_gender">Gender</label>
+                                    <select id="adm-preg-gender" class="form-select">
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_preferred_lang">Preferred Language</label>
+                                    <select id="adm-preg-lang" class="form-select">
+                                        <option value="hi">हिंदी (Hindi)</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_village">Address / Village</label>
+                                    <input type="text" id="adm-preg-village" required class="form-input" placeholder="e.g. Rampur Village">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_emergency_contact">Emergency Contact Person & Phone</label>
+                                    <input type="text" id="adm-preg-emergency" class="form-input" placeholder="e.g. Family contact">
+                                </div>
+                            </div>
+
+                            <div class="form-group mb-0">
+                                <label class="form-label required" data-i18n="field_password">Initial Account Password</label>
+                                <input type="password" id="adm-preg-password" required minlength="4" class="form-input" value="password123">
+                            </div>
+
+                            <div class="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
+                                <button type="button" onclick="switchAdminView('user-mgmt')" class="btn btn-outline touch-target" data-i18n="btn_cancel">Cancel</button>
+                                <button type="submit" class="btn btn-primary touch-target" data-i18n="btn_register_patient">Register New Patient</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Patient Registration List -->
+                    <div class="hospital-card p-6">
+                        <h4 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-3">Patient Registration List</h4>
+                        <div class="table-responsive">
+                            <table class="hospital-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_code">Patient ID</th>
+                                        <th data-i18n="th_name">Full Name</th>
+                                        <th data-i18n="th_village">Village</th>
+                                        <th data-i18n="th_phone">Phone</th>
+                                        <th>Registration Date</th>
+                                        <th data-i18n="th_status">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-patient-reg-table-body">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     MODULE 3.2: DEDICATED HEALTHCARE WORKER REGISTRATION PAGE
+                     ========================================================================= -->
+                <section id="view-worker-reg" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Staff Onboarding</span>
+                        <h2 class="page-intro-title" data-i18n="um_module_worker_reg">Healthcare Worker Registration</h2>
+                        <p class="page-intro-subtitle">
+                            Dedicated healthcare worker registration page with designation tagging, PHC assignment, and credentials setup.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 sm:p-8 max-w-3xl mx-auto">
+                        <form id="admin-worker-reg-form" onsubmit="handleAdminWorkerRegister(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_full_name">Full Name</label>
+                                    <input type="text" id="adm-wreg-name" required class="form-input" placeholder="e.g. Sunita Sharma">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_username">Phone Number / Username</label>
+                                    <input type="text" id="adm-wreg-phone" required class="form-input" placeholder="e.g. 9876543211">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_email">Email Address</label>
+                                    <input type="email" id="adm-wreg-email" class="form-input" placeholder="e.g. worker@phc.org">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_designation">Designation</label>
+                                    <select id="adm-wreg-qual" class="form-select">
+                                        <option value="Community Health Worker">Community Health Worker</option>
+                                        <option value="ANM (Auxiliary Nurse Midwife)">ANM (Auxiliary Nurse Midwife)</option>
+                                        <option value="Staff Nurse">Staff Nurse</option>
+                                        <option value="Medical Officer / Doctor">Medical Officer / Doctor</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_phc_center">Hospital / PHC Centre</label>
+                                    <input type="text" id="adm-wreg-phc" required class="form-input" placeholder="e.g. Rampur Primary Health Centre">
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_assigned_village">Assigned Location / Village</label>
+                                    <input type="text" id="adm-wreg-village" required class="form-input" placeholder="e.g. Rampur Block 1">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="form-group mb-0">
+                                    <label class="form-label" data-i18n="field_preferred_lang">Preferred Language</label>
+                                    <select id="adm-wreg-lang" class="form-select">
+                                        <option value="hi">हिंदी (Hindi)</option>
+                                        <option value="en">English</option>
+                                    </select>
+                                </div>
+                                <div class="form-group mb-0">
+                                    <label class="form-label required" data-i18n="field_password">Password</label>
+                                    <input type="password" id="adm-wreg-password" required minlength="4" class="form-input" value="password123">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border)]">
+                                <button type="button" onclick="switchAdminView('user-mgmt')" class="btn btn-outline touch-target" data-i18n="btn_cancel">Cancel</button>
+                                <button type="submit" class="btn btn-accent touch-target" data-i18n="btn_register_worker">Register Healthcare Worker</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Worker Registration List -->
+                    <div class="hospital-card p-6">
+                        <h4 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-3">Healthcare Worker Registration List</h4>
+                        <div class="table-responsive">
+                            <table class="hospital-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="th_code">Worker ID</th>
+                                        <th data-i18n="th_name">Full Name</th>
+                                        <th data-i18n="field_designation">Designation</th>
+                                        <th data-i18n="field_phc_center">PHC / Location</th>
+                                        <th data-i18n="th_phone">Phone</th>
+                                        <th data-i18n="th_status">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-worker-reg-table-body">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     MODULE 3.3: DEDICATED PROFILE MANAGEMENT PAGE
+                     ========================================================================= -->
+                <section id="view-profile" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Account</span>
+                        <h2 class="page-intro-title" data-i18n="um_module_profile_mgmt">Admin Profile Management</h2>
+                        <p class="page-intro-subtitle">
+                            Administrator profile management to inspect personal credentials, update contact details, and modify password.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Profile Card Overview (4 cols) -->
+                        <div class="lg:col-span-4 hospital-card p-6 text-center space-y-4">
+                            <div class="w-20 h-20 rounded-lg bg-[var(--primary)] text-[var(--cream-ink)] font-bold text-2xl flex items-center justify-center mx-auto" id="adm-prof-avatar-large">
+                                A
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-[var(--text)]" id="adm-card-name">Administrator</h3>
+                                <p class="text-base text-[var(--primary)] font-semibold" id="adm-card-code">—</p>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" id="adm-card-dept">Rural Healthcare Administration</p>
+                            </div>
+                            <div class="pt-3 border-t border-[var(--border)] space-y-2 text-left text-base">
+                                <div class="flex justify-between py-1">
+                                    <span class="text-[var(--text-muted)]">Account Status:</span>
+                                    <span class="badge badge-active" data-i18n="field_status_active">Active</span>
+                                </div>
+                                <div class="flex justify-between py-1">
+                                    <span class="text-[var(--text-muted)]">Role:</span>
+                                    <span class="font-semibold text-[var(--text)]">Super Administrator</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Edit Personal Info & Password (8 cols) -->
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-4 pb-2 border-b border-[var(--border)]" data-i18n="profile_personal_info">
+                                    Personal & Department Information
+                                </h3>
+                                <form id="adm-profile-form" onsubmit="handleAdminProfileSave(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="field_full_name">Full Name</label>
+                                            <input type="text" id="aprof-name" required class="form-input">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_email">Email Address</label>
+                                            <input type="email" id="aprof-email" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label" data-i18n="field_phone">Phone Number</label>
+                                            <input type="text" id="aprof-phone" class="form-input">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label">Hospital Department</label>
+                                            <input type="text" id="aprof-dept" class="form-input">
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-2 text-right">
+                                        <button type="submit" class="btn btn-primary touch-target">
+                                            <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                                            <span data-i18n="btn_update_profile">Save Profile Changes</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <!-- Change Password -->
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] uppercase tracking-wider mb-4 pb-2 border-b border-[var(--border)]" data-i18n="profile_security">
+                                    Security & Change Password
+                                </h3>
+                                <form id="adm-password-form" onsubmit="handleAdminPasswordChange(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="profile_current_password">Current Password</label>
+                                            <input type="password" id="aprof-current-pass" required class="form-input">
+                                        </div>
+                                        <div class="form-group mb-0">
+                                            <label class="form-label required" data-i18n="profile_new_password">New Password</label>
+                                            <input type="password" id="aprof-new-pass" required minlength="4" class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="pt-2 text-right">
+                                        <button type="submit" class="btn btn-outline touch-target">
+                                            <i data-lucide="lock" class="w-4 h-4"></i>
+                                            <span data-i18n="btn_change_password">Change Password</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     MODULE 3.4: DEDICATED LANGUAGE PREFERENCE CONFIGURATION PAGE
+                     ========================================================================= -->
+                <section id="view-language-config" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker" data-i18n="settings_kicker">Settings</span>
+                        <h2 class="page-intro-title" data-i18n="nav_lang_accessibility">Language &amp; Accessibility</h2>
+                        <p class="page-intro-subtitle" data-i18n="lang_config_subtitle">
+                            Configure your primary language for medical guidance, prescription simplification, and voice audio.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
+                        <div class="p-4 rounded-lg bg-[var(--primary-tint)] border border-[var(--border)] flex items-center justify-between">
+                            <div>
+                                <p class="text-base font-bold text-[var(--primary)] uppercase tracking-wider" data-i18n="current_lang_is">Current Preferred Language</p>
+                                <p class="text-lg font-extrabold text-[var(--text)] mt-0.5" id="adm-current-lang-name">English</p>
+                            </div>
+                            <span class="w-10 h-10 rounded-lg bg-[var(--surface)] text-[var(--primary)] font-bold text-base flex items-center justify-center border border-[var(--border)]" id="adm-lang-flag">
+                                EN
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--primary)] bg-[var(--primary-tint)] cursor-pointer space-y-1" id="adm-lang-card-en" onclick="selectAdminLanguage('en')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">English</h4>
+                                    <input type="radio" name="adm-lang-choice" id="adm-radio-en" value="en" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">Clear medical English</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] bg-[var(--surface)] cursor-pointer space-y-1" id="adm-lang-card-hi" onclick="selectAdminLanguage('hi')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)] hindi-text">हिंदी (Hindi)</h4>
+                                    <input type="radio" name="adm-lang-choice" id="adm-radio-hi" value="hi" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)] hindi-text">सरल हिंदी</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] bg-[var(--surface)] cursor-pointer space-y-1" id="adm-lang-card-te" onclick="selectAdminLanguage('te')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">తెలుగు (Telugu)</h4>
+                                    <input type="radio" name="adm-lang-choice" id="adm-radio-te" value="te" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">సులభమైన తెలుగు</p>
+                            </div>
+
+                            <div class="p-4 rounded-lg border clickable-card border-[var(--border)] bg-[var(--surface)] cursor-pointer space-y-1" id="adm-lang-card-ta" onclick="selectAdminLanguage('ta')">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-base font-bold text-[var(--text)]">தமிழ் (Tamil)</h4>
+                                    <input type="radio" name="adm-lang-choice" id="adm-radio-ta" value="ta" class="w-4 h-4">
+                                </div>
+                                <p class="text-base text-[var(--text-muted)]">எளிய தமிழ்</p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="text_scale_title">Text Size</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="text_scale_desc">Adjust text size across the entire website.</p>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Text Size">
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="small" onclick="setTextScale('small')" data-i18n="text_scale_small">Small</button>
+                                <button type="button" class="btn btn-primary text-scale-btn" data-scale="normal" onclick="setTextScale('normal')" data-i18n="text_scale_normal">Normal</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="large" onclick="setTextScale('large')" data-i18n="text_scale_large">Large</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="xlarge" onclick="setTextScale('xlarge')" data-i18n="text_scale_xlarge">Extra Large</button>
+                            </div>
+                        </div>
+
+                        <div class="hospital-card p-4 bg-[var(--surface-soft)]">
+                            <h5 class="text-base font-bold text-[var(--text-muted)] uppercase tracking-wider mb-2" data-i18n="lang_preview_heading">Live Interface Preview</h5>
+                            <p class="text-base font-semibold text-[var(--text)]" id="adm-preview-title" data-i18n="lang_preview_title">
+                                Doctor's Advice: Take 1 Paracetamol tablet after food with clean drinking water.
+                            </p>
+                            <p class="text-base text-[var(--text-muted)] mt-1" id="adm-preview-desc" data-i18n="lang_preview_desc">
+                                Selected language will be remembered across all dashboard sections and audio assistance.
+                            </p>
+                        </div>
+
+                        <div class="text-right pt-2">
+                            <button onclick="saveAdminLanguagePreference()" class="btn btn-primary touch-target">
+                                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+                                <span data-i18n="btn_save_lang">Save Language Preference</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 3: PATIENT MANAGEMENT
+                     ========================================================================= -->
+                <section id="view-patient-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="page-kicker">Directory &amp; Care Mapping</span>
+                                <h2 class="page-intro-title" data-i18n="nav_patient_mgmt">Patient Management</h2>
+                                <p class="page-intro-subtitle">
+                                    Manage registered community patients, inspect registration records, and toggle account activation status.
+                                </p>
+                            </div>
+                            <button onclick="switchAdminView('patient-reg')" class="btn btn-primary touch-target">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                <span>Register New Patient</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Patient-to-Worker Assignment Card -->
+                    <div class="hospital-card p-6 space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="admin_assign_title">Patient-to-Worker Assignment</h3>
+                            <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="admin_assign_subtitle">Assign, reassign, or remove a community healthcare worker for each registered patient.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="assign-patient-select" data-i18n="admin_assign_patient">Patient</label>
+                                <select id="assign-patient-select" class="form-select"></select>
+                            </div>
+                            <div class="form-group mb-0">
+                                <label class="form-label" for="assign-worker-select" data-i18n="admin_assign_worker">Healthcare Worker</label>
+                                <select id="assign-worker-select" class="form-select"></select>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-end gap-2">
+                            <button type="button" onclick="handleAdminUnassignPatient()" class="btn btn-danger-outline btn-sm" data-i18n="admin_unassign_btn">Remove Assignment</button>
+                            <button type="button" onclick="handleAdminAssignPatient()" class="btn btn-primary btn-sm" data-i18n="admin_assign_btn">Assign / Reassign</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_code">Patient ID</th>
+                                    <th data-i18n="th_name">Full Name</th>
+                                    <th data-i18n="field_username">Username</th>
+                                    <th data-i18n="th_village">Village</th>
+                                    <th data-i18n="th_phone">Phone</th>
+                                    <th data-i18n="admin_assigned_worker_col">Assigned Worker</th>
+                                    <th>Registered Date</th>
+                                    <th data-i18n="th_status">Status</th>
+                                    <th class="text-right" data-i18n="th_actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-all-patients-tbody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="hospital-card p-6 space-y-3">
+                        <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="admin_assign_history_title">Patient Assignment History</h3>
+                        <div class="table-responsive">
+                            <table class="hospital-table">
+                                <thead>
+                                    <tr>
+                                        <th data-i18n="admin_assign_patient">Patient</th>
+                                        <th data-i18n="th_action_type">Action</th>
+                                        <th data-i18n="admin_assign_worker">Healthcare Worker</th>
+                                        <th data-i18n="admin_prev_worker">Previous Worker</th>
+                                        <th data-i18n="th_date">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-assignment-history-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 4: HEALTHCARE WORKER MANAGEMENT
+                     ========================================================================= -->
+                <section id="view-worker-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="page-kicker">Field Staff</span>
+                                <h2 class="page-intro-title" data-i18n="nav_worker_mgmt">Healthcare Worker Management</h2>
+                                <p class="page-intro-subtitle">
+                                    Manage healthcare workers, ANMs, and health-centre staff across assigned rural blocks.
+                                </p>
+                            </div>
+                            <button onclick="switchAdminView('worker-reg')" class="btn btn-accent touch-target">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                <span>Register Health Worker</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="th_code">Worker ID</th>
+                                    <th data-i18n="th_name">Full Name</th>
+                                    <th data-i18n="field_designation">Designation</th>
+                                    <th data-i18n="field_phc_center">Hospital / PHC Center</th>
+                                    <th data-i18n="field_assigned_village">Assigned Village</th>
+                                    <th data-i18n="th_phone">Phone</th>
+                                    <th data-i18n="th_status">Status</th>
+                                    <th class="text-right" data-i18n="th_actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-all-workers-tbody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 6: HEALTHCARE CONTENT MANAGEMENT
+                     ========================================================================= -->
+                <section id="view-facilities" class="dashboard-view space-y-6">
+                    <div class="page-intro-header"><span class="page-kicker">Network</span><h2 class="page-intro-title" data-i18n="facility_admin_title">Facility directory</h2><p class="page-intro-subtitle" data-i18n="facility_admin_subtitle">Add, update, verify, or remove healthcare facilities used in nearby searches.</p></div>
+                    <form id="facility-admin-form" class="hospital-card p-5 grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="saveAdminFacility(event)">
+                        <label class="form-group mb-0"><span class="form-label required" data-i18n="facility_name">Name</span><input id="facility-admin-name" class="form-input" required maxlength="200"></label>
+                        <label class="form-group mb-0"><span class="form-label required" data-i18n="facility_type">Type</span><select id="facility-admin-type" class="form-select"><option value="PHC">PHC (Primary Health Centre)</option><option value="CHC">CHC (Community Health Centre)</option><option value="district hospital" data-i18n="facility_district_hospital">District hospital</option><option value="government hospital">Government hospital</option><option value="other">Other registered facility</option></select></label>
+                        <label class="form-group mb-0"><span class="form-label required" data-i18n="facility_district">District</span><input id="facility-admin-district" class="form-input" required></label>
+                        <label class="form-group mb-0"><span class="form-label required" data-i18n="facility_locality">Village or town</span><input id="facility-admin-locality" class="form-input" required></label>
+                        <label class="form-group mb-0 md:col-span-2"><span class="form-label" data-i18n="facility_address">Full address</span><input id="facility-admin-address" class="form-input" maxlength="400" placeholder="Street, landmark, district, PIN code"></label>
+                        <label class="form-group mb-0"><span class="form-label" data-i18n="facility_latitude">Latitude</span><input id="facility-admin-latitude" type="number" step="any" min="-90" max="90" class="form-input"></label>
+                        <label class="form-group mb-0"><span class="form-label" data-i18n="facility_longitude">Longitude</span><input id="facility-admin-longitude" type="number" step="any" min="-180" max="180" class="form-input"></label>
+                        <label class="form-group mb-0"><span class="form-label" data-i18n="facility_phone">Phone, if confirmed</span><input id="facility-admin-phone" type="tel" class="form-input"></label>
+                        <label class="form-group mb-0"><span class="form-label" data-i18n="facility_services">Services, separated by commas</span><input id="facility-admin-services" class="form-input"></label>
+                        <label class="flex items-center gap-2 text-base"><input id="facility-admin-open" type="checkbox"><span data-i18n="facility_open_24">Open 24 hours</span></label>
+                        <label class="flex items-center gap-2 text-base"><input id="facility-admin-verified" type="checkbox" checked><span data-i18n="facility_mark_verified">Mark as verified facility</span></label>
+                        <label class="flex items-center gap-2 text-base"><input id="facility-admin-sample" type="checkbox"><span data-i18n="facility_is_sample">Label as sample / unverified entry</span></label>
+                        <div class="md:col-span-2 flex flex-wrap gap-2"><button type="submit" class="btn btn-primary" data-i18n="facility_save">Save facility</button><button type="button" class="btn btn-outline" onclick="resetFacilityForm()" data-i18n="facility_cancel">Clear form</button></div>
+                    </form>
+                    <div class="table-responsive"><table class="hospital-table"><thead><tr><th data-i18n="facility_name">Name</th><th data-i18n="facility_type">Type</th><th data-i18n="facility_district">District</th><th data-i18n="facility_address">Address / Locality</th><th data-i18n="facility_phone">Phone</th><th data-i18n="th_status">Status</th><th data-i18n="th_actions">Actions</th></tr></thead><tbody id="facility-admin-list"></tbody></table></div>
+                </section>
+
+                <section id="view-content-mgmt" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="page-kicker">Health Education</span>
+                                <h2 class="page-intro-title" data-i18n="nav_content_mgmt">Healthcare Content Management</h2>
+                                <p class="page-intro-subtitle">
+                                    Curate bilingual health educational guides, disease prevention FAQs, and emergency protocols.
+                                </p>
+                            </div>
+                            <button onclick="openNewGuideModal()" class="btn btn-primary touch-target">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Create New Health Guide</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hospital-card p-5 space-y-3">
+                        <h3 class="text-xl font-bold" data-i18n="recommendation_rules_title">Recommendation rules</h3>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="recommendation_rules_intro">Turn off a rule to hide cards it can create.</p>
+                        <div id="recommendation-rule-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <button type="button" class="btn btn-primary" onclick="saveRecommendationRules()" data-i18n="recommendation_rules_save">Save rules</button>
+                    </div>
+
+                    <div id="adm-content-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Dynamic -->
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 7: LANGUAGE MANAGEMENT
+                     ========================================================================= -->
+                
+
+                <!-- =========================================================================
+                     VIEW 8: ANALYTICS & REPORTS
+                     ========================================================================= -->
+                
+
+                <!-- =========================================================================
+                     VIEW 9: SYSTEM MONITORING & AUDIT LOGS
+                     ========================================================================= -->
+                <section id="view-system-logs" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Telemetry &amp; Security</span>
+                        <h2 class="page-intro-title" data-i18n="nav_system_logs">System Monitoring & Live Activity Logs</h2>
+                        <p class="page-intro-subtitle">
+                            Real-time audit log of user logins, document uploads, OCR runs, and administrative actions.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-5" aria-live="polite">
+                        <h3 class="font-bold text-[var(--text)] mb-2" data-i18n="admin_ocr_title">Document reading setup</h3>
+                        <p id="admin-ocr-status" class="text-base text-[var(--text)]" data-i18n="admin_ocr_checking">Checking the document reader...</p>
+                        <p id="admin-vision-status" class="text-base text-[var(--text)] mt-2" data-i18n="admin_vision_checking">Checking optional handwriting reading...</p>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th data-i18n="th_date">Timestamp</th>
+                                    <th data-i18n="th_user">User & Role</th>
+                                    <th data-i18n="th_action_type">Action</th>
+                                    <th data-i18n="th_description">Description</th>
+                                    <th>IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-full-logs-tbody">
+                                <!-- Dynamic -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW: ADMIN APPOINTMENTS MONITOR -->
+                <section id="view-appointments" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="page-kicker">Scheduling</span>
+                                <h2 class="page-intro-title" data-i18n="nav_appointments">Platform Appointments Monitor</h2>
+                                <p class="page-intro-subtitle" data-i18n="admin_appt_monitor_subtitle">Review appointments across workers, detect time conflicts, and resolve scheduling overlaps.</p>
+                            </div>
+                            <select id="adm-appt-status-filter" onchange="window.CareConnect.loadAdminAppointments()" class="form-select w-auto">
+                                <option value="">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="approved">Approved</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead><tr><th data-i18n="admin_assign_patient">Patient</th><th data-i18n="admin_assign_worker">Worker</th><th data-i18n="appt_date_label">Schedule</th><th data-i18n="appt_type_label">Type</th><th data-i18n="th_status">Status</th><th class="text-right" data-i18n="th_actions">Action</th></tr></thead>
+                            <tbody id="adm-appointments-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW: ADMIN EMERGENCY CASES -->
+                <section id="view-emergencies" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Urgent Escalations</span>
+                        <h2 class="page-intro-title text-[var(--danger)]" data-i18n="nav_urgent_cases">Emergency Case Monitoring</h2>
+                        <p class="page-intro-subtitle" data-i18n="admin_emerg_monitor_subtitle">Track pending, escalated, and resolved urgent assistance requests and assign/reassign health workers.</p>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="hospital-table">
+                            <thead><tr><th data-i18n="admin_assign_patient">Patient</th><th data-i18n="emerg_urgency_label">Urgency</th><th data-i18n="emerg_symptoms_label">Details</th><th data-i18n="admin_assign_worker">Assigned Worker</th><th data-i18n="th_status">Status</th><th class="text-right" data-i18n="th_actions">Save</th></tr></thead>
+                            <tbody id="adm-emergencies-tbody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- VIEW: ADMIN CARE COMMUNICATIONS ACTIVITY -->
+                <section id="view-communications" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Care Analytics</span>
+                        <h2 class="page-intro-title" data-i18n="admin_nav_comms">Care Activity Overview</h2>
+                        <p class="page-intro-subtitle" data-i18n="admin_comms_privacy_note">Aggregate messaging, consultation, appointment, and emergency counts. Private patient–worker message contents remain restricted to authorized care participants.</p>
+                    </div>
+                    <div id="adm-comms-summary-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Health Guide Modal -->
+    <div id="new-guide-modal" class="modal-overlay">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h4 class="modal-title">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span data-i18n="admin_create_guide">Create a health guide</span>
+                </h4>
+                <button type="button" onclick="closeNewGuideModal()" class="modal-close-btn">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form id="new-guide-form" onsubmit="handleNewGuideSubmit(event)">
+                <div class="modal-body space-y-3">
+                    <div class="form-group mb-0">
+                        <label class="form-label required">Category</label>
+                        <select id="guide-category" class="form-select">
+                            <option value="common_diseases" data-i18n="guide_category_common_diseases">Common health problems</option>
+                            <option value="maternal_care" data-i18n="guide_category_maternal_care">Pregnancy care</option>
+                            <option value="child_care" data-i18n="guide_category_child_care">Child health</option>
+                            <option value="first_aid" data-i18n="guide_category_first_aid">First aid</option>
+                            <option value="preventive" data-i18n="guide_category_preventive">Prevention</option>
+                            <option value="maternal" data-i18n="guide_category_maternal">Maternal</option>
+                            <option value="child" data-i18n="guide_category_child">Child</option>
+                            <option value="elderly" data-i18n="guide_category_elderly">Elderly</option>
+                            <option value="hygiene">Clean Water &amp; Hygiene</option>
+                            <option value="faqs">Prescription FAQs</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label required">English Title</label>
+                            <input type="text" id="guide-title-en" required class="form-input" placeholder="e.g. Managing Fever at Home">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label required">Hindi Title</label>
+                            <input type="text" id="guide-title-hi" required class="form-input" placeholder="e.g. घर पर बुखार का प्राथमिक उपचार">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="form-label required">English Content</label>
+                        <textarea id="guide-content-en" rows="3" required class="form-textarea" placeholder="Detailed advice in English..."></textarea>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label class="form-label required">Hindi Content</label>
+                        <textarea id="guide-content-hi" rows="3" required class="form-textarea" placeholder="सरल हिंदी में चिकित्सीय मार्गदर्शन..."></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="form-group mb-0">
+                            <label class="form-label">Emergency Warning (Optional)</label>
+                            <input type="text" id="guide-warning-en" class="form-input" placeholder="When to rush to hospital...">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label" data-i18n="admin_guide_warning_hi">Emergency Warning in Hindi (Optional)</label>
+                            <input type="text" id="guide-warning-hi" class="form-input" placeholder="अस्पताल कब जाएँ...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" onclick="closeNewGuideModal()" class="btn btn-outline" data-i18n="btn_cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" data-i18n="admin_save_guide">Save guide</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/api.js?v=23"></script>
+    <script src="/static/js/i18n.js?v=23"></script>
+    <script src="/static/js/ui_accessibility.js?v=23"></script>
+    <script src="/static/js/pwa.js?v=23"></script>
+    <script src="/static/js/tts.js?v=23"></script>
+    <script src="/static/js/admin.js?v=23"></script>
+    <script src="/static/js/care_connect.js?v=23"></script>
+    <script src="/static/js/navigation_guide.js?v=23"></script>
+</body>
+</html>
+
+
+
+

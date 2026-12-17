@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3E6B">
+    <title data-i18n="landing_document_title">VillageCare - Patient Registration</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=24">
+    <link rel="stylesheet" href="/static/css/utilities.css">
+    <link rel="stylesheet" href="/static/css/theme.css?v=25">
+    <script src="/static/js/lucide.min.js"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body class="landing-body min-h-screen flex flex-col text-[var(--text-muted)]">
+
+    <header class="public-topbar sticky top-0 z-30">
+        <div class="vc-container py-3 flex flex-wrap items-center justify-between gap-3">
+            <a href="/" class="flex items-center gap-3 text-decoration-none shrink-0">
+                <div class="w-10 h-10 rounded-[6px] brand-icon-box flex items-center justify-center shrink-0">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight flex items-center gap-2 whitespace-nowrap">
+                        <span data-i18n="app_title">VillageCare</span>
+                    </h1>
+                </div>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-2 max-w-full">
+                <div class="lang-switcher-pill" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+                    <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+                    <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+                </div>
+            </div>
+        </div>
+        <div class="header-woven-stripe" aria-hidden="true"></div>
+    </header>
+
+    <main class="vc-container flex-1 flex items-center justify-center py-8 sm:py-10 w-full">
+        <div class="login-split-shell w-full">
+            <section class="landing-hero-panel vc-stagger-1 landing-reveal" aria-label="VillageCare overview">
+                <div class="space-y-4">
+                    <h2 class="hero-display-title">Create your <mark class="hero-word-mark">patient</mark> account</h2>
+                    <p class="hero-lead-copy" data-i18n="landing_register_subtitle">Create a patient account to read prescriptions, set reminders, and view health guidance.</p>
+                </div>
+                <ul class="hero-check-list" aria-label="Included patient features">
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_feature_prescription">Prescription reading</span>
+                    </li>
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_feature_instructions">Plain-language medicine instructions</span>
+                    </li>
+                    <li class="hero-check-item">
+                        <i data-lucide="check" class="w-5 h-5 hero-check-icon" aria-hidden="true"></i>
+                        <span data-i18n="landing_feature_communication">Communication in multiple languages</span>
+                    </li>
+                </ul>
+            </section>
+
+            <div class="landing-signin-col vc-stagger-2 landing-reveal">
+                <div class="landing-register-panel w-full space-y-5">
+            <div class="pb-3 border-b border-[var(--border)]">
+                <h2 class="signin-serif-heading" data-i18n="landing_register_title">Patient registration</h2>
+            </div>
+
+            <form id="patient-register-form" onsubmit="handlePatientRegisterSubmit(event)" class="space-y-4">
+                <div class="form-group">
+                    <label class="form-label" for="reg-fullname" data-i18n="landing_full_name">Full name *</label>
+                    <input type="text" id="reg-fullname" required minlength="2" maxlength="150" class="form-input" data-i18n-placeholder="landing_name_example" placeholder="For example, Meena Devi">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-username" data-i18n="landing_username_required">Username or mobile number *</label>
+                    <input type="text" id="reg-username" required minlength="3" maxlength="50" autocomplete="username" class="form-input" data-i18n-placeholder="landing_mobile_example" placeholder="For example, 9876543210">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="form-group">
+                        <label class="form-label" for="reg-age" data-i18n="landing_age">Age</label>
+                        <input type="number" id="reg-age" min="0" max="120" class="form-input" data-i18n-placeholder="landing_age_example" placeholder="For example, 45">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reg-gender" data-i18n="landing_gender">Gender</label>
+                        <select id="reg-gender" class="form-select">
+                            <option value="Male" data-i18n="landing_gender_male">Male</option>
+                            <option value="Female" data-i18n="landing_gender_female">Female</option>
+                            <option value="Other" data-i18n="landing_gender_other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-village" data-i18n="landing_village">Village or locality</label>
+                    <input type="text" id="reg-village" maxlength="150" class="form-input" data-i18n-placeholder="landing_village_example" placeholder="For example, Rampur">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reg-password" data-i18n="landing_password_required">Password *</label>
+                    <input type="password" id="reg-password" required minlength="8" maxlength="128" autocomplete="new-password" class="form-input" data-i18n-placeholder="landing_password_create" placeholder="Create a password">
+                </div>
+
+                <button type="submit" id="reg-submit-btn" class="btn btn-primary btn-block py-3">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span data-i18n="landing_register_submit">Complete registration</span>
+                </button>
+            </form>
+
+            <div class="pt-3 border-t border-[var(--border)] text-center">
+                <a href="/" class="text-base text-[var(--primary)] hover:underline font-semibold inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span data-i18n="landing_already_account">Already have an account? Sign in</span>
+                </a>
+            </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/i18n.js"></script>
+    <script src="/static/js/landing_i18n.js"></script>
+    <script src="/static/js/ui_accessibility.js"></script>
+    <script src="/static/js/pwa.js"></script>
+    <script src="/static/js/landing_visuals.js?v=1" defer></script>
+    <script>
+        async function handlePatientRegisterSubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById("reg-submit-btn");
+            const full_name = document.getElementById("reg-fullname").value.trim();
+            const username = document.getElementById("reg-username").value.trim();
+            const ageVal = document.getElementById("reg-age").value;
+            const age = ageVal ? parseInt(ageVal, 10) : null;
+            const gender = document.getElementById("reg-gender").value;
+            const village = document.getElementById("reg-village").value.trim() || null;
+            const password = document.getElementById("reg-password").value;
+
+            if (submitBtn) submitBtn.disabled = true;
+            try {
+                const res = await apiRequest("/api/auth/register", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        full_name,
+                        username,
+                        password,
+                        role: "patient",
+                        age,
+                        gender,
+                        village,
+                        preferred_language: localStorage.getItem("app_lang") || "en"
+                    })
+                });
+                if (res && res.access_token) {
+                    setAuthSession(res);
+                    showToast("Registration successful! Redirecting...", "success");
+                    setTimeout(() => {
+                        window.location.href = "/patient";
+                    }, 300);
+                }
+            } catch (err) {
+                // Handled in apiRequest
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide && lucide.createIcons) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>

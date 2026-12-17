@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Osmania General Hospital",
+    "facility_type": "district hospital",
+    "district": "Hyderabad",
+    "locality": "Afzal Gunj, Hyderabad, Telangana",
+    "latitude": 17.37295,
+    "longitude": 78.47427,
+    "open_24x7": true,
+    "services": ["Emergency", "General Medicine", "Surgery", "Maternity"],
+    "phone": "040-24600146",
+    "sample_data": false
+  },
+  {
+    "name": "Gandhi Hospital",
+    "facility_type": "district hospital",
+    "district": "Hyderabad",
+    "locality": "Musheerabad, Secunderabad, Hyderabad, Telangana",
+    "latitude": 17.42412,
+    "longitude": 78.50200,
+    "open_24x7": true,
+    "services": ["Emergency", "Trauma Care", "General Medicine", "Pediatrics"],
+    "phone": "040-27505566",
+    "sample_data": false
+  },
+  {
+    "name": "District Hospital, King Koti",
+    "facility_type": "district hospital",
+    "district": "Hyderabad",
+    "locality": "3-5-773, King Koti Road, Hyderguda, Hyderabad, Telangana",
+    "latitude": 17.39368,
+    "longitude": 78.48240,
+    "open_24x7": true,
+    "services": ["Emergency", "General Medicine", "Maternity", "Outpatient Care"],
+    "phone": "040-24750543",
+    "sample_data": false
+  },
+  {
+    "name": "Government Fever Hospital (Sir Ronald Ross Institute)",
+    "facility_type": "CHC",
+    "district": "Hyderabad",
+    "locality": "Nallakunta X Roads, Hyderabad, Telangana",
+    "latitude": 17.39550,
+    "longitude": 78.50244,
+    "open_24x7": true,
+    "services": ["Fever Clinic", "Infectious Diseases", "Emergency", "Lab"],
+    "phone": "040-27667844",
+    "sample_data": false
+  },
+  {
+    "name": "Area Hospital, Golconda",
+    "facility_type": "CHC",
+    "district": "Hyderabad",
+    "locality": "Fort Road, Golconda, Hyderabad, Telangana 500008",
+    "latitude": 17.38526,
+    "longitude": 78.40261,
+    "open_24x7": true,
+    "services": ["Emergency", "General Outpatient Care", "Maternity", "Lab"],
+    "phone": "040-23513776",
+    "sample_data": false
+  },
+  {
+    "name": "Area Hospital, Kondapur",
+    "facility_type": "district hospital",
+    "district": "Ranga Reddy",
+    "locality": "Kondapur Main Road, Hanuman Nagar, Kondapur, Telangana 500084",
+    "latitude": 17.46500,
+    "longitude": 78.36400,
+    "open_24x7": true,
+    "services": ["Emergency", "Maternity", "General Medicine", "Diagnostics"],
+    "phone": "040-23000301",
+    "sample_data": false
+  }
+]

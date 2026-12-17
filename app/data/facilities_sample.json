@@ -1,0 +1,5 @@
+[
+  {"name":"Rampur Primary Health Centre","facility_type":"PHC","district":"Sitapur","locality":"Rampur","latitude":27.566,"longitude":80.680,"open_24x7":false,"services":["general care","maternal care","child health","vaccination"],"phone":null,"sample_data":true},
+  {"name":"Nawabganj Community Health Centre","facility_type":"CHC","district":"Barabanki","locality":"Nawabganj","latitude":26.932,"longitude":81.197,"open_24x7":true,"services":["emergency care","maternal care","laboratory"],"phone":null,"sample_data":true},
+  {"name":"Sitapur District Hospital","facility_type":"district hospital","district":"Sitapur","locality":"Sitapur town","latitude":27.568,"longitude":80.679,"open_24x7":true,"services":["emergency care","inpatient care","laboratory","imaging"],"phone":null,"sample_data":true}
+]

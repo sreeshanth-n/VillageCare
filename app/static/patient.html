@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D3E6B">
+    <title>Patient Dashboard - VillageCare Rural Healthcare</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=23">
+    <link rel="stylesheet" href="/static/css/utilities.css">
+    <link rel="stylesheet" href="/static/css/theme.css?v=23">
+    <!-- Local Lucide Icons -->
+    <script src="/static/js/lucide.min.js"></script>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+</head>
+<body class="has-bottom-nav bg-[var(--bg)] text-[var(--text)]">
+
+    <!-- App Container -->
+    <div class="app-container">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="toggleMobileSidebar()"></div>
+
+        <!-- Dedicated Patient Sidebar Navigation -->
+        <aside id="app-sidebar" class="app-sidebar">
+            <!-- Sidebar Header / Branding -->
+            <div class="sidebar-header">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="brand-icon-box">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <h2 class="brand-title">VillageCare</h2>
+                        <p class="brand-subtitle" data-i18n="portal_patient">Patient Portal</p>
+                    </div>
+                </div>
+                <button type="button" class="sidebar-mobile-close btn btn-outline btn-sm" onclick="toggleMobileSidebar()" aria-label="Close navigation">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Simplified 4-Item Patient Navigation -->
+            <div class="sidebar-nav-container">
+                <div class="nav-section-title" data-i18n="portal_patient">Patient Portal</div>
+                <a class="sidebar-link active" href="#view=dashboard" onclick="event.preventDefault(); switchPatientView('dashboard')" id="nav-dashboard">
+                    <i data-lucide="house" class="w-5 h-5"></i>
+                    <span data-i18n="nav_home">Home</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=my-health" onclick="event.preventDefault(); switchPatientView('my-health')" id="nav-my-health">
+                    <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                    <span data-i18n="nav_my_health">My Health</span>
+                    <span class="sidebar-badge" id="sidebar-rx-count" hidden>0</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=get-help" onclick="event.preventDefault(); switchPatientView('get-help')" id="nav-get-help">
+                    <i data-lucide="life-buoy" class="w-5 h-5"></i>
+                    <span data-i18n="nav_help">Help</span>
+                    <span class="sidebar-badge" id="sidebar-help-badge" hidden>0</span>
+                </a>
+
+                <a class="sidebar-link" href="#view=more" onclick="event.preventDefault(); switchPatientView('more')" id="nav-more">
+                    <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+                    <span data-i18n="nav_more">More</span>
+                </a>
+            </div>
+
+            <!-- Sidebar Footer / Logout -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user-card mb-3">
+                    <div class="user-avatar" id="sidebar-user-avatar">P</div>
+                    <div class="overflow-hidden">
+                        <p class="user-name-label truncate" id="sidebar-user-name">Patient</p>
+                        <p class="user-role-label" data-i18n="role_patient">Patient</p>
+                    </div>
+                </div>
+                <button onclick="handleLogout()" class="btn btn-outline btn-block text-base py-2 text-[var(--danger)] flex items-center justify-center gap-1.5">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span data-i18n="btn_logout">Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="app-main">
+            <!-- Topbar Header -->
+            <header class="app-topbar">
+                <div class="flex items-center gap-3 min-w-0">
+                    <button onclick="toggleMobileSidebar()" class="topbar-mobile-drawer-btn p-2 rounded-lg text-[var(--text-muted)]" aria-label="Toggle Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div class="min-w-0">
+                        <span class="text-base text-[var(--text-muted)] font-semibold block truncate" id="topbar-section-breadcrumb">Dashboard</span>
+                        <h1 class="text-lg font-bold text-[var(--text)] truncate" id="topbar-section-title">Patient Overview</h1>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button" id="global-nav-help-btn" class="btn btn-outline btn-sm vc-nav-help-btn" onclick="window.VillageCareNavGuide?.open()" aria-label="Help Me Find Something">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span class="vc-nav-help-label" data-i18n="nav_find_help">Help Me Find Something</span>
+                    </button>
+                    <!-- Medication Reminder Bell -->
+                    <button type="button" id="topbar-reminder-bell" class="btn btn-outline btn-sm relative flex items-center gap-1.5" onclick="openPatientReminderBell()" aria-label="Medication reminders">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span id="reminder-bell-badge" class="sidebar-badge" hidden>0</span>
+                    </button>
+
+                    <!-- Profile Control & Dropdown -->
+                    <div class="relative topbar-profile-wrap">
+                        <button type="button" id="topbar-profile-btn" class="topbar-user-btn" onclick="togglePatientDropdown(this)" aria-haspopup="menu" aria-expanded="false" aria-controls="patient-dropdown-menu" aria-label="Account menu">
+                            <span class="topbar-avatar-circle" id="topbar-avatar">P</span>
+                            <span class="text-base font-semibold hidden sm:inline truncate max-w-[160px]" id="topbar-patient-name">Patient</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 shrink-0"></i>
+                        </button>
+                        <div id="patient-dropdown-menu" class="popover-menu header-profile-dropdown" role="menu" aria-hidden="true">
+                            <div class="p-3 border-b border-[var(--border)]">
+                                <p class="font-bold text-base text-[var(--text)]" id="dropdown-patient-name">Patient</p>
+                                <p class="text-base text-[var(--text-muted)]" id="dropdown-patient-meta" data-i18n="role_patient">Patient</p>
+                            </div>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchPatientView('profile'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                                <span data-i18n="nav_my_profile">My Profile</span>
+                            </button>
+                            <button type="button" role="menuitem" class="popover-item" onclick="switchPatientView('language'); window.closeAllProfileMenus?.();">
+                                <i data-lucide="languages" class="w-4 h-4"></i>
+                                <span data-i18n="nav_lang_accessibility">Language &amp; Accessibility</span>
+                            </button>
+                            <button type="button" role="menuitem" class="popover-item danger" onclick="handleLogout()">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span data-i18n="nav_logout">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <div class="header-woven-stripe" aria-hidden="true"></div>
+
+            <!-- Main Content Area -->
+            <main class="app-content">
+                <section id="due-reminder-center" class="hospital-card p-4 mb-5" aria-live="polite" hidden>
+                    <h2 class="text-xl font-bold" data-i18n="reminder_center_title">Medicine reminders</h2>
+                    <p class="text-base text-[var(--text-muted)]" data-i18n="reminder_page_open_notice">Keep this page open to receive reminders. Phone push is not available.</p>
+                    <button type="button" class="btn btn-outline mt-2" onclick="requestReminderNotifications()" data-i18n="reminder_enable_notifications">Enable browser notifications</button>
+                    <div id="due-reminder-list" class="mt-3"></div>
+                </section>
+
+                <!-- Back bar for secondary pages (history-aware) -->
+                <div id="patient-subview-backbar" class="patient-subview-backbar" hidden>
+                    <button type="button" id="patient-subview-back-btn" class="btn btn-outline" onclick="goBackPatientView()">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span id="patient-subview-back-label" data-i18n="btn_back">Back</span>
+                    </button>
+                </div>
+
+                <!-- =========================================================================
+                     VIEW 1: RURAL-FIRST PATIENT HOMEPAGE (4 Clear Sections)
+                     ========================================================================= -->
+                <section id="view-dashboard" class="dashboard-view active-view space-y-5">
+                    <!-- A. Welcome Banner with Illustration & Voice Listen -->
+                    <div class="hospital-card welcome-illustrated-card">
+                        <div class="welcome-illustrated-grid">
+                            <div class="welcome-illustrated-copy space-y-3">
+                                <div>
+                                    <h2 class="text-2xl font-bold">
+                                        <span data-i18n="patient_home_greeting">Hello</span>, <span id="dash-welcome-name">Patient</span>!
+                                    </h2>
+                                    <p class="welcome-subtext" data-i18n="home_how_can_help">How can we help you today?</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="dash-welcome-listen-btn" onclick="speakPatientHomepageWelcome()" class="btn btn-welcome-listen btn-sm touch-target">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                        <span data-i18n="listen">Listen</span>
+                                    </button>
+                                    <button type="button" onclick="stopAllAudioPlayback()" class="btn btn-outline btn-sm touch-target">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_stop">Stop</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B. Compact Medicine Reminder -->
+                    <section id="patient-next-medicine-card" class="hospital-card next-medicine-card space-y-3" aria-live="polite">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[var(--text)] flex items-center gap-2.5">
+                                <span class="section-icon-badge tone-sage"><i data-lucide="pill" class="w-5 h-5"></i></span>
+                                <span data-i18n="next_medicine_due_title">Next Medicine</span>
+                            </h3>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="switchPatientView('reminders')">
+                                <span data-i18n="btn_all_medicines">All Medicines</span>
+                            </button>
+                        </div>
+                        <div id="next-medicine-content" class="space-y-3">
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="no_medicine_due_now">No medicine is due right now.</p>
+                        </div>
+                    </section>
+
+                    <!-- C. 2x2 Visual Primary Action Tiles -->
+                    <div class="patient-home-grid" aria-label="Main actions">
+                        <button type="button" onclick="switchPatientView('prescriptions')" class="feature-tile primary-action-centered tone-cobalt">
+                            <span class="feature-tile-icon"><i data-lucide="camera" class="w-7 h-7"></i></span>
+                            <span class="text-xl font-bold text-[var(--text)]" data-i18n="tile_scan_paper">Scan Paper</span>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('voice')" class="feature-tile primary-action-centered tone-purple">
+                            <span class="feature-tile-icon"><i data-lucide="mic" class="w-7 h-7"></i></span>
+                            <span class="text-xl font-bold text-[var(--text)]" data-i18n="tile_talk_to_us">Talk to Us</span>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('get-help')" class="feature-tile primary-action-centered tone-gold">
+                            <span class="feature-tile-icon"><i data-lucide="stethoscope" class="w-7 h-7"></i></span>
+                            <span class="text-xl font-bold text-[var(--text)]" data-i18n="tile_my_worker">My Health Worker</span>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('my-health')" class="feature-tile primary-action-centered tone-sage">
+                            <span class="feature-tile-icon"><i data-lucide="folder-heart" class="w-7 h-7"></i></span>
+                            <span class="text-xl font-bold text-[var(--text)]" data-i18n="tile_my_health_card">My Health</span>
+                        </button>
+                    </div>
+
+                    <!-- D. Urgent Emergency Help -->
+                    <section id="patient-home-emergency-card" class="hospital-card emergency-urgent-card space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-start gap-3">
+                                <span class="emergency-call-circle"><i data-lucide="phone-call" class="w-6 h-6"></i></span>
+                                <div>
+                                    <h3 class="text-lg font-bold text-[var(--danger)]" data-i18n="emergency_need_help_title">Need Help Urgently?</h3>
+                                    <p class="text-base text-[var(--text)] mt-0.5" data-i18n="ambulance_location_notice">VillageCare does not notify an ambulance. Call 108 directly.</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <a href="tel:108" class="btn btn-emergency-cta touch-target" id="dash-call-108-btn">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                    <span data-i18n="call_ambulance_108">Call Ambulance – 108</span>
+                                </a>
+                                <button type="button" onclick="switchPatientView('emergency')" class="btn btn-outline touch-target">
+                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                                    <span data-i18n="btn_emergency_guide">Emergency help</span>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+
+                <!-- =========================================================================
+                     HUB VIEW: MY HEALTH (Canonical Health Records, Medicines, Appointments, Health Guides)
+                     ========================================================================= -->
+                <section id="view-my-health" class="dashboard-view space-y-5">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Health Hub</span>
+                        <h2 class="page-intro-title" data-i18n="nav_my_health">My Health</h2>
+                        <p class="page-intro-subtitle" data-i18n="hub_my_health_desc">Your medicines, prescriptions, and medical records</p>
+                    </div>
+
+                    <div class="help-actions-grid">
+                        <button type="button" onclick="switchPatientView('reminders')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="pill" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_my_medicines">My Medicines</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="reminder_center_title">Medicine reminders</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('prescriptions')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="file-text" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_scan_prescription">Health Records &amp; Prescriptions</span>
+                                    <span class="action-count-badge" id="dash-total-rx" hidden>0</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="nav_prescriptions">My Prescriptions</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('unified-record')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="folder-heart" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_unified_record">Medical History &amp; Reports</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="tile_my_reports">My Reports</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('appointments')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="calendar-clock" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_appointments">Appointments</span>
+                                    <span class="action-count-badge" id="health-appt-badge" hidden>0</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_appt_desc">Request a visit or audio/video consultation</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('guides')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="book-open" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_health_guides">Health Guides</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_guides_desc">Browse step-by-step rural health guides</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <section class="hospital-card space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold text-[var(--text)] flex items-center gap-2">
+                                <span class="section-icon-badge tone-cobalt"><i data-lucide="file-text" class="w-5 h-5"></i></span>
+                                <span data-i18n="recent_prescriptions_heading">Recent prescriptions</span>
+                            </h3>
+                            <button type="button" onclick="switchPatientView('prescriptions')" class="btn btn-outline btn-sm shrink-0">
+                                <span data-i18n="btn_view_all">View All</span>
+                            </button>
+                        </div>
+                        <div id="dash-recent-docs-list" class="space-y-3"></div>
+                    </section>
+                </section>
+
+                <!-- =========================================================================
+                     HUB VIEW: HELP (Assigned Worker Card + Aligned Help Actions)
+                     ========================================================================= -->
+                <section id="view-get-help" class="dashboard-view space-y-5">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Support &amp; Care</span>
+                        <h2 class="page-intro-title" data-i18n="nav_help">Help</h2>
+                        <p class="page-intro-subtitle" data-i18n="hub_help_desc">Contact your health worker, book visits, or ask questions</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <button type="button" id="help-open-nav-guide-btn" class="btn btn-outline btn-sm" onclick="window.VillageCareNavGuide?.open()">
+                                <i data-lucide="compass" class="w-4 h-4"></i>
+                                <span data-i18n="nav_find_help">Help Me Find Something</span>
+                            </button>
+                            <button type="button" id="help-open-appt-guide-btn" class="btn btn-outline btn-sm" onclick="switchPatientView('appointments'); setTimeout(() => document.getElementById('patient-appt-guide-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span data-i18n="appt_guide_title">How to Book an Appointment</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <section id="patient-assigned-worker-card" class="hospital-card card-surface-teal space-y-4">
+                        <div class="flex items-center gap-3 pb-3 border-b border-[var(--border)]">
+                            <span class="section-icon-badge tone-teal"><i data-lucide="stethoscope" class="w-5 h-5"></i></span>
+                            <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="patient_assigned_worker_heading">My Assigned Health Worker</h3>
+                        </div>
+                        <div id="patient-assigned-worker-body" class="space-y-4"></div>
+                    </section>
+
+                    <div class="help-actions-grid" aria-label="Help actions">
+                        <button type="button" onclick="switchPatientView('messages')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="message-circle" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_messages">Messages</span>
+                                    <span class="action-count-badge" id="sidebar-msg-badge" hidden>0</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_msg_desc">Chat privately with your assigned health worker</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('appointments')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="calendar-clock" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="btn_book_appointment">Request Appointment</span>
+                                    <span class="action-count-badge" id="sidebar-appt-badge" hidden>0</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_appt_desc">Request a visit or audio/video consultation</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('guides')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="book-open" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_health_guides">Health Guides</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_guides_desc">Browse step-by-step rural health guides</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('voice')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="mic" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_ask_voice">Ask by Voice</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="tile_talk_to_us_sub">Speak your question</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('health')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="stethoscope" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="tile_feel_sick">I Feel Sick</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_sick_desc">Check common symptoms and when to get care</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" id="nav-emergency" onclick="switchPatientView('emergency')" class="help-action-card is-emergency">
+                            <span class="help-action-icon tone-emergency"><i data-lucide="phone-call" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_emergency">Emergency Assistance</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="help_emergency_desc">Call ambulance 108 &amp; find nearby health centers</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     HUB VIEW: MORE (Secondary Settings, Profile, Notifications, Logout — No Duplicates)
+                     ========================================================================= -->
+                <section id="view-more" class="dashboard-view space-y-5">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Preferences &amp; Account</span>
+                        <h2 class="page-intro-title" data-i18n="nav_more">More</h2>
+                        <p class="page-intro-subtitle" data-i18n="hub_more_desc">Profile, language, notifications, and health tips</p>
+                    </div>
+
+                    <div class="help-actions-grid">
+                        <button type="button" id="nav-profile" onclick="switchPatientView('profile')" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="user-round" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_my_profile">My Profile</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="role_patient">Patient</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="switchPatientView('language')" class="help-action-card">
+                            <span class="help-action-icon tone-forest"><i data-lucide="languages" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_lang_accessibility">Language &amp; Accessibility</span>
+                                </div>
+                                <span class="help-action-desc" data-i18n="settings_kicker">Settings</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="requestReminderNotifications()" class="help-action-card">
+                            <span class="help-action-icon tone-teal"><i data-lucide="bell" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="notifications_title">Notifications</span>
+                                </div>
+                                <span class="help-action-desc" data-reminder-notif-status data-i18n="notifications_desc">Turn reminder alerts on or off for this device</span>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" onclick="handleLogout()" class="help-action-card is-emergency">
+                            <span class="help-action-icon tone-emergency"><i data-lucide="log-out" class="w-6 h-6"></i></span>
+                            <div class="help-action-body">
+                                <div class="help-action-head">
+                                    <span class="help-action-title" data-i18n="nav_logout">Logout</span>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-5 h-5 help-action-chevron" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <section class="hospital-card space-y-4" aria-labelledby="recommendations-heading">
+                        <div class="flex items-start gap-3">
+                            <span class="section-icon-badge tone-gold"><i data-lucide="heart-handshake" class="w-5 h-5"></i></span>
+                            <div>
+                                <h3 id="recommendations-heading" class="text-xl font-bold" data-i18n="recommendations_title">For you today</h3>
+                                <p class="text-base text-[var(--text-muted)]" data-i18n="recommendations_intro">A few reminders based on details you shared.</p>
+                            </div>
+                        </div>
+                        <div id="patient-recommendations" class="space-y-3" aria-live="polite"></div>
+                    </section>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 2: MEDICATION REMINDERS & PAST MEDICINES
+                     ========================================================================= -->
+                <section id="view-reminders" class="dashboard-view space-y-4">
+                    <div class="hospital-card card-surface-teal space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-2xl font-bold" data-i18n="reminder_center_title">Medicine reminders</h2>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-reminder-notif-status>Notifications: Off (click to enable)</p>
+                            </div>
+                            <button type="button" id="btn-enable-reminder-notifs" class="btn btn-outline shrink-0" onclick="requestReminderNotifications()">
+                                <i data-lucide="bell" class="w-4 h-4"></i>
+                                <span data-i18n="reminder_enable_notifications">Enable browser notifications</span>
+                            </button>
+                        </div>
+                        <form id="custom-reminder-form" onsubmit="handleCustomReminderSubmit(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[var(--border)]">
+                            <input type="hidden" id="rem-edit-id" value="">
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="reminder_medicine_name">Medicine name</span><input id="rem-med-name" class="form-input" required maxlength="150" placeholder="e.g. Paracetamol"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="reminder_dosage">Dosage</span><input id="rem-dosage" class="form-input" required maxlength="100" placeholder="e.g. 500 mg"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="reminder_exact_times">Reminder time</span><input id="rem-times" class="form-input" placeholder="08:00 AM, 08:00 PM" required></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="reminder_frequency">Frequency</span><input id="rem-frequency" class="form-input" required maxlength="100" placeholder="e.g. Twice daily"></label>
+                            <div class="md:col-span-2 flex flex-wrap items-center justify-end gap-2 pt-1">
+                                <button type="button" id="rem-cancel-edit" class="btn btn-outline" onclick="cancelEditReminder()" hidden data-i18n="btn_cancel">Cancel</button>
+                                <button type="submit" id="rem-submit-btn" class="btn btn-primary" data-i18n="reminder_save_button">Save Reminder</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="full-reminders-list-container" class="space-y-3"></div>
+                    <section id="past-medicines-section" class="hospital-card space-y-3" hidden>
+                        <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="past_medicines_title">Past medicines</h3>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="past_medicines_intro">Stopped or discontinued medicines are saved here for your history.</p>
+                        <div id="past-medicines-list-container" class="space-y-3"></div>
+                    </section>
+                    <section id="caregiver-alerts-section" class="hospital-card space-y-3" hidden>
+                        <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="caregiver_alerts_heading">Missed-dose &amp; caregiver alerts</h3>
+                        <div id="caregiver-alerts-list" class="space-y-2"></div>
+                        <p id="reminder-capabilities-note" class="text-base text-[var(--text-muted)] pt-2 border-t border-[var(--border)]"></p>
+                    </section>
+                </section>
+
+                <section id="view-profile" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Account</span>
+                        <h2 class="page-intro-title" data-i18n="nav_my_profile">My Profile Management</h2>
+                        <p class="page-intro-subtitle">
+                            Review your rural patient registration details, contact numbers, and security credentials.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-4">
+                            <div class="hospital-card p-6 text-center space-y-4">
+                                <div class="profile-avatar" id="prof-avatar-letter">P</div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-[var(--text)]" id="prof-card-name">Patient</h3>
+                                    <p class="text-base text-[var(--primary)] font-bold mt-0.5" id="prof-card-code">—</p>
+                                    <p class="text-base text-[var(--text-muted)]" id="prof-card-village">—</p>
+                                </div>
+                                <div class="pt-3 border-t border-[var(--border)] text-left text-base space-y-2">
+                                    <div class="flex justify-between">
+                                        <span class="text-[var(--text-muted)]">Account Status:</span>
+                                        <span class="badge badge-active">ACTIVE</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-[var(--text-muted)]">Role:</span>
+                                        <span class="font-semibold text-[var(--text)]">Rural Patient</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-8 space-y-6">
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] mb-4 pb-2 border-b border-[var(--border)]">
+                                    Personal Information
+                                </h3>
+                                <form id="patient-profile-form" onsubmit="handlePatientProfileSave(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Full Name</label>
+                                            <input type="text" id="prof-full-name" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="text" id="prof-phone" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Age</label>
+                                            <input type="number" id="prof-age" class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Gender</label>
+                                            <select id="prof-gender" class="form-select">
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Village / Address</label>
+                                        <input type="text" id="prof-village" class="form-input">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Emergency Contact Details</label>
+                                        <input type="text" id="prof-emergency" class="form-input" placeholder="e.g. 9898989898 (Son - Suresh)">
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <label class="form-group"><span class="form-label" data-i18n="caregiver_name">Caregiver name</span><input type="text" id="prof-caregiver-name" class="form-input" maxlength="150"></label>
+                                        <label class="form-group"><span class="form-label" data-i18n="caregiver_phone">Caregiver phone</span><input type="tel" id="prof-caregiver-phone" class="form-input" maxlength="30"></label>
+                                    </div>
+                                    <label class="flex items-start gap-3 p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] cursor-pointer">
+                                        <input type="checkbox" id="prof-caregiver-consent" class="mt-1">
+                                        <span class="text-base text-[var(--text)]" data-i18n="caregiver_consent_label">I give permission to notify my caregiver about missed medication reminders.</span>
+                                    </label>
+                                    <div class="text-right">
+                                        <button type="submit" class="btn btn-primary touch-target">
+                                            <i data-lucide="check" class="w-4 h-4"></i>
+                                            <span>Save Profile Changes</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="hospital-card p-6">
+                                <h3 class="text-base font-bold text-[var(--text)] mb-4 pb-2 border-b border-[var(--border)]">
+                                    Change Password
+                                </h3>
+                                <form id="patient-password-form" onsubmit="handlePatientPasswordChange(event)" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Current Password</label>
+                                            <input type="password" id="prof-current-pass" required class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">New Password</label>
+                                            <input type="password" id="prof-new-pass" required class="form-input">
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <button type="submit" class="btn btn-outline touch-target">
+                                            <i data-lucide="lock" class="w-4 h-4"></i>
+                                            <span>Update Password</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 3: UNIFIED PRESCRIPTION WORKSPACE
+                     Upload a record, review its text, and get a simple explanation.
+                     ========================================================================= -->
+                <section id="view-prescriptions" class="dashboard-view space-y-6">
+                    <header class="page-intro-header">
+                        <div>
+                            <span class="badge badge-info" data-i18n="prescription_page_label">My prescription</span>
+                            <h2 class="section-heading text-[var(--text)] mt-2" data-i18n="prescription_page_title">Read and understand your prescription</h2>
+                            <p class="text-base text-[var(--text-muted)] mt-1 max-w-2xl" data-i18n="prescription_page_intro">Upload a photo, check the words, then read a simple explanation.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#prescription-upload" class="btn btn-primary touch-target"><i data-lucide="camera" class="w-4 h-4"></i> <span data-i18n="btn_scan_document">Upload a prescription</span></a>
+                            <a href="#prescription-history" class="btn btn-outline touch-target"><i data-lucide="folder-open" class="w-4 h-4"></i> <span data-i18n="btn_my_records">My records</span></a>
+                        </div>
+                    </header>
+
+                    <div class="prescription-step-indicator" aria-label="Prescription steps" data-i18n-aria-label="prescription_steps_label">
+                        <button type="button" class="prescription-step current" data-step-indicator="1" onclick="setPrescriptionStep(1)"><span>1</span><span data-i18n="step_upload">Upload</span></button>
+                        <button type="button" class="prescription-step" data-step-indicator="2" onclick="setPrescriptionStep(2)"><span>2</span><span data-i18n="step_check">Check the text</span></button>
+                        <button type="button" class="prescription-step" data-step-indicator="3" onclick="setPrescriptionStep(3)"><span>3</span><span data-i18n="step_understand">Understand</span></button>
+                    </div>
+
+                    <div id="prescription-step-summary-1" class="prescription-step-summary hidden"><span data-i18n="step_upload_summary">Upload a photo of your prescription.</span><button type="button" onclick="setPrescriptionStep(1)" data-i18n="edit_step">Edit</button></div>
+                    <div id="prescription-step-summary-2" class="prescription-step-summary hidden"><span data-i18n="step_check_summary">Check the words against the original photo.</span><button type="button" onclick="setPrescriptionStep(2)" data-i18n="edit_step">Edit</button></div>
+                    <div id="prescription-step-summary-3" class="prescription-step-summary hidden"><span data-i18n="step_understand_summary">Read the simple explanation and ask a question.</span><button type="button" onclick="setPrescriptionStep(3)" data-i18n="edit_step">Edit</button></div>
+
+                    <div id="prescription-upload" class="hospital-card p-6 space-y-4 scroll-mt-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-[var(--surface-soft)] text-[var(--primary)] flex items-center justify-center border border-[var(--border)]"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="document_upload_heading">Upload a prescription</h3>
+                                <p class="text-base text-[var(--text-muted)]">JPG, PNG, WEBP or PDF • Maximum 10 MB</p>
+                            </div>
+                        </div>
+                        <form id="ocr-reader-upload-form" onsubmit="handleOcrReaderUpload(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="form-group">
+                                <label class="form-label" for="ocr-reader-title" data-i18n="document_title">Document title</label>
+                                <input id="ocr-reader-title" class="form-input" value="My medical document" maxlength="200" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="ocr-reader-type" data-i18n="document_type">Document type</label>
+                                <select id="ocr-reader-type" class="form-select">
+                                    <option value="prescription" data-i18n="document_type_prescription">Prescription</option>
+                                    <option value="discharge_summary" data-i18n="document_type_discharge">Discharge summary</option>
+                                    <option value="medical_report" data-i18n="document_type_report">Medical report</option>
+                                    <option value="lab_report" data-i18n="document_type_lab">Lab report</option>
+                                    <option value="healthcare_instructions" data-i18n="document_type_instructions">Healthcare instructions</option>
+                                    <option value="other" data-i18n="document_type_other">Other medical document</option>
+                                </select>
+                            </div>
+                            <div class="form-group md:col-span-2">
+                                <label class="form-label" for="ocr-reader-file" data-i18n="choose_document_file">Choose the document image or PDF</label>
+                                <div id="ocr-dropzone" class="vc-dropzone space-y-2" onclick="document.getElementById('ocr-reader-file')?.click()">
+                                    <div class="vc-dropzone-icon">
+                                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                                    </div>
+                                    <p class="text-base font-semibold text-[var(--text)]">Tap to choose photo/PDF or drag and drop here</p>
+                                    <p class="text-base text-[var(--text-muted)]" data-i18n="upload_file_help">Take a clear photo in good light. The text reader may misread handwriting.</p>
+                                    <input id="ocr-reader-file" type="file" class="form-input mt-2" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" required onclick="event.stopPropagation()">
+                                    <div id="ocr-selected-file-chip" class="hidden flex flex-wrap items-center justify-center gap-2 pt-2">
+                                        <span id="ocr-selected-file-name" class="badge badge-info"></span>
+                                        <button type="button" id="ocr-file-clear-btn" class="btn btn-outline btn-sm" onclick="event.stopPropagation(); clearSelectedOcrFile()">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2 space-y-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3">
+                                <label class="flex items-start gap-3 text-base text-[var(--text)]"><input id="ocr-handwriting-mode" type="checkbox" class="mt-1" onchange="toggleVisionConsent()"><span data-i18n="handwriting_mode">Try online reading for handwriting</span></label>
+                                <label id="vision-consent-wrap" class="hidden flex items-start gap-3 text-base text-[var(--text)]"><input id="vision-consent" type="checkbox" class="mt-1"><span data-i18n="vision_consent">This photo will be sent to an online reading service.</span></label>
+                            </div>
+                            <div id="ocr-upload-progress-wrap" class="md:col-span-2 hidden space-y-1.5">
+                                <div class="vc-upload-progress"><div id="ocr-upload-progress-fill" class="vc-upload-progress-fill"></div></div>
+                            </div>
+                            <div class="md:col-span-2 flex flex-wrap items-center gap-3">
+                                <button type="submit" id="ocr-reader-upload-btn" class="btn btn-primary touch-target"><i data-lucide="upload" class="w-4 h-4"></i> <span data-i18n="btn_upload_scan">Upload & scan</span></button>
+                                <span id="ocr-reader-status" class="text-base text-[var(--text-muted)]" data-i18n="upload_empty">No document uploaded yet.</span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="prescription-history" class="hospital-card p-6 space-y-4 scroll-mt-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="records_title">My medical records</h3>
+                                <p class="text-base text-[var(--text-muted)]" data-i18n="records_intro">Open a record to review its text, explain it or translate it.</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2 sm:items-center">
+                                <label for="patient-document-type-filter" class="sr-only" data-i18n="document_filter_label">Show document type</label>
+                                <select id="patient-document-type-filter" class="form-select" onchange="loadAllPrescriptions()">
+                                    <option value="" data-i18n="document_filter_all">All records</option>
+                                    <option value="prescription" data-i18n="document_type_prescription">Prescription</option>
+                                    <option value="discharge_summary" data-i18n="document_type_discharge">Discharge summary</option>
+                                    <option value="medical_report" data-i18n="document_type_report">Medical report</option>
+                                    <option value="lab_report" data-i18n="document_type_lab">Lab report</option>
+                                    <option value="healthcare_instructions" data-i18n="document_type_instructions">Health instructions</option>
+                                    <option value="other" data-i18n="document_type_other">Other document</option>
+                                </select>
+                                <span class="badge badge-info" id="prescription-record-count" data-i18n="saved_records">Saved records</span>
+                            </div>
+                        </div>
+                        <div id="patient-prescriptions-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    </div>
+
+                    <div id="ocr-reader-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div id="ocr-reader-original-panel" class="hospital-card p-5 space-y-3 lg:col-span-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                <h3 class="font-bold text-[var(--text)]" data-i18n="original_document">Original document</h3>
+                                <p id="ocr-reader-current-title" class="text-base text-[var(--text-muted)]" data-i18n="selected_record">Selected medical record</p>
+                                </div>
+                            <a id="ocr-reader-file-link" href="#" class="text-base font-semibold text-[var(--primary)] underline" data-i18n="open_original">Open original</a>
+                            </div>
+                            <div id="ocr-preview-controls" class="vc-doc-toolbar">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="zoomOcrPreview(-0.2)" aria-label="Zoom out"><i data-lucide="zoom-out" class="w-4 h-4"></i> <span>Zoom -</span></button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="resetOcrPreviewTransform()" aria-label="Fit to screen"><i data-lucide="maximize-2" class="w-4 h-4"></i> <span>Fit</span></button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="zoomOcrPreview(0.2)" aria-label="Zoom in"><i data-lucide="zoom-in" class="w-4 h-4"></i> <span>Zoom +</span></button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="rotateOcrPreview()" aria-label="Rotate 90 degrees"><i data-lucide="rotate-cw" class="w-4 h-4"></i> <span>Rotate</span></button>
+                            </div>
+                            <div class="vc-doc-stage">
+                                <img id="ocr-reader-preview" alt="Uploaded medical document" class="max-h-[560px] max-w-full object-contain hidden">
+                                <p id="ocr-reader-preview-placeholder" class="text-base text-[var(--text-muted)]" data-i18n="original_preview">The original document preview will appear here.</p>
+                            </div>
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="ocr_reader_note">This computer reading can make mistakes. Compare it with the original document.</p>
+                            <p id="ocr-reader-hindi-notice" class="text-base text-[var(--warn-text)]" data-i18n="ocr_hindi_missing" hidden>Hindi text may not be read correctly.</p>
+                        </div>
+
+                        <div id="ocr-reader-review-panel" class="hospital-card p-5 space-y-3 lg:col-span-7">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-bold text-[var(--text)]" data-i18n="ocr_review_title">Text read from the document</h3>
+                                    <p class="text-base text-[var(--text-muted)]" data-i18n="ocr_review_help">Correct any reading mistakes before continuing.</p>
+                                </div>
+                                <span id="ocr-reader-confidence" class="ocr-confidence-text" data-i18n="ocr_check_carefully">Please check carefully</span>
+                            </div>
+                            <div id="ocr-reader-highlight-box" class="hidden space-y-2">
+                                <p class="text-base font-semibold text-[var(--warn-text)]" data-i18n="ocr_uncertain_highlight_title">Uncertain words highlighted (verify against original image):</p>
+                                <div id="ocr-reader-highlight-preview" class="ocr-uncertain-preview"></div>
+                                <div id="ocr-reader-uncertain-chips" class="flex flex-wrap gap-1"></div>
+                            </div>
+                            <textarea id="ocr-reader-text" rows="15" class="form-textarea w-full text-base" data-i18n-placeholder="ocr_review_help" placeholder="Correct any reading mistakes before continuing."></textarea>
+                            <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3 text-base text-[var(--text)]"><strong data-i18n="medical_safety_label">Medicine safety:</strong> <span data-i18n="ocr_medical_safety">Check medicine names and directions with the doctor or pharmacist.</span></div>
+                            <div id="ocr-reader-unclear-fields" class="hidden rounded-lg border border-[var(--warn-border)] bg-[var(--warn-bg)] p-3 text-base text-[var(--text)]">
+                                <strong data-i18n="unclear_items_title">Please check these items</strong>
+                                <ul id="ocr-reader-unclear-list" class="list-disc pl-5 mt-2 space-y-1"></ul>
+                                <label class="flex items-start gap-3 mt-3"><input id="ocr-reader-confirm-unclear" type="checkbox" class="mt-1"><span data-i18n="confirm_unclear_items">I checked these items against the original or asked my doctor or pharmacist.</span></label>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" id="ocr-reader-vision-btn" onclick="analyzeOcrReaderWithVision()" class="btn btn-outline"><i data-lucide="scan-eye" class="w-4 h-4"></i> <span data-i18n="btn_read_vision_ai">Read with AI Vision</span></button>
+                                <button type="button" onclick="retryOcrReaderProcessing()" class="btn btn-outline"><i data-lucide="refresh-cw" class="w-4 h-4"></i> <span data-i18n="btn_run_ocr_again">Read again</span></button>
+                                <button type="button" onclick="analyzeOcrReaderText()" class="btn btn-primary"><i data-lucide="book-open" class="w-4 h-4"></i> <span data-i18n="btn_explain_document">Save and understand</span></button>
+                            </div>
+                            <p id="ocr-reader-review-state" class="text-base text-[var(--text-muted)]" data-i18n="transcript_unreviewed">Text has not been reviewed yet.</p>
+                        </div>
+
+                        <div id="ocr-reader-analysis" class="hospital-card p-5 space-y-4 col-span-full hidden">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="translation_title">Understand and translate this document</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="translation_intro">Translate prescriptions, discharge summaries and healthcare instructions. Review medicine names and directions before using translated text.</p>
+                            </div>
+                            <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3 text-base text-[var(--text)]" data-i18n="automation_safety">These explanations are general information. They do not diagnose or replace a health worker.</div>
+                            <div class="rounded-lg border border-[var(--border)] p-4 bg-[var(--surface-soft)]">
+                                <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="font-semibold" data-i18n="simple_explanation">Simple explanation</h4><div class="flex flex-wrap items-center gap-2"><button type="button" class="btn btn-outline btn-sm" onclick="listenToPrescriptionSummary()"><i data-lucide="volume-2" class="w-4 h-4"></i><span data-i18n="listen_all">Listen to all</span></button><button type="button" class="btn btn-outline btn-sm audio-stop-btn" onclick="stopAllAudioPlayback()"><i data-lucide="square" class="w-4 h-4"></i><span data-i18n="btn_stop">Stop</span></button></div></div>
+                                <p id="ocr-reader-summary" class="mt-2 text-base whitespace-pre-wrap text-[var(--text)]"></p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2" aria-label="Choose explanation language">
+                                <button type="button" class="language-chip active" data-language-chip="en" onclick="selectPrescriptionLanguage('en')"><span data-i18n="language_english">English</span><small data-i18n="language_draft_status">Draft wording</small></button>
+                                <button type="button" class="language-chip" data-language-chip="hi" onclick="selectPrescriptionLanguage('hi')"><span data-i18n="language_hindi">Hindi</span><small data-i18n="language_draft_status">Draft wording</small></button>
+                                <button type="button" class="language-chip" data-language-chip="te" onclick="selectPrescriptionLanguage('te')"><span data-i18n="language_telugu">Telugu</span><small data-i18n="language_draft_status">Draft wording</small></button>
+                                <button type="button" class="language-chip" data-language-chip="ta" onclick="selectPrescriptionLanguage('ta')"><span data-i18n="language_tamil">Tamil</span><small data-i18n="language_draft_status">Draft wording</small></button>
+                                <button type="button" class="btn btn-outline btn-sm" id="prescription-more-languages" onclick="toggleMorePrescriptionLanguages()" data-i18n="more_languages">More languages</button>
+                            </div>
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="language_review_notice">These language drafts need review by a native speaker.</p>
+                            <div id="ocr-reader-medicines" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                            <div id="ocr-reader-clinical-entities" class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-4 space-y-2"></div>
+                            <pre id="ocr-reader-english" class="hidden"></pre><pre id="ocr-reader-hindi" class="hidden"></pre>
+                            <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                                <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-end">
+                                    <div class="form-group mb-0">
+                                        <label class="form-label" for="prescription-target-language" data-i18n="translate_to">Translate to</label>
+                                        <select id="prescription-target-language" class="form-select">
+                                            <option value="en">English</option>
+                                            <option value="hi" selected>Hindi (हिंदी)</option>
+                                            <option value="te">Telugu (తెలుగు)</option>
+                                            <option value="ta">Tamil (தமிழ்)</option>
+                                            <option value="bn">Bengali (বাংলা)</option>
+                                            <option value="gu">Gujarati (ગુજરાતી)</option>
+                                            <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                                            <option value="ml">Malayalam (മലയാളം)</option>
+                                            <option value="mr">Marathi (मराठी)</option>
+                                            <option value="or">Odia (ଓଡ଼ିଆ)</option>
+                                            <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                                            <option value="ur">Urdu (اردو)</option>
+                                        </select>
+                                    </div>
+                                    <button type="button" id="prescription-translate-btn" onclick="translateCurrentPrescription()" class="btn btn-primary touch-target"><i data-lucide="languages" class="w-4 h-4"></i> <span data-i18n="btn_translate_document">Translate document</span></button>
+                                </div>
+                                <p id="prescription-translation-status" class="text-base text-[var(--text-muted)]" data-i18n="translation_privacy_note">Medical documents stay on this device while they are translated.</p>
+                                <div id="prescription-translation-output" class="hidden rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] p-4 space-y-2">
+                                    <div class="flex items-center justify-between gap-2"><h4 id="prescription-translation-title" class="font-bold text-base text-[var(--text)]" data-i18n="translated_text">Translated text</h4><button type="button" class="btn btn-outline btn-sm" onclick="copyPrescriptionTranslation()" data-i18n="btn_copy">Copy</button></div>
+                                    <pre id="prescription-translation-text" class="text-base whitespace-pre-wrap font-sans text-[var(--text)]"></pre>
+                                    <p id="prescription-translation-safety" class="text-base text-[var(--warn-text)]"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        <div id="prescription-chat-panel" class="hospital-card p-6 space-y-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="chat_title">Ask about your prescription</h3>
+                            <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="chat_intro">Choose a saved record and ask about the medicine names or instructions in it.</p>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="ai-assistant-doc-select" data-i18n="select_prescription_to_discuss">Select a prescription to discuss</label>
+                            <select id="ai-assistant-doc-select" class="form-select" onchange="onAIAssistantDocSelect(event)"><option value="">Select a saved prescription</option></select>
+                        </div>
+                        <div class="flex flex-wrap gap-2" id="prescription-chat-suggestions">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="askSuggestedQuestion('What medicines are listed?')" data-i18n="chat_chip_medicines">What medicines are listed?</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="askSuggestedQuestion('When do I take each medicine?')" data-i18n="chat_chip_timing">When do I take each medicine?</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="askSuggestedQuestion('What should I avoid?')" data-i18n="chat_chip_avoid">What should I avoid?</button>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="askSuggestedQuestion('When should I see the doctor?')" data-i18n="chat_chip_doctor">When should I see the doctor?</button>
+                        </div>
+                        <div class="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-4 space-y-3">
+                            <label class="form-label" for="prescription-guidance-focus" data-i18n="guidance_question_label">What do you want to know?</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="prescription-guidance-focus" class="form-select flex-1">
+                                    <option value="explain" data-i18n="guidance_question_explain">Explain this document</option>
+                                    <option value="medicines" data-i18n="guidance_question_medicines">Medicines and treatment</option>
+                                    <option value="follow_up" data-i18n="guidance_question_followup">Questions to ask my doctor</option>
+                                </select>
+                                <button type="button" id="prescription-guidance-button" class="btn btn-primary touch-target" onclick="handlePrescriptionGuidance()"><i data-lucide="help-circle" class="w-4 h-4"></i><span data-i18n="btn_get_guidance">Show guidance</span></button>
+                            </div>
+                            <div id="prescription-guidance-result" class="hidden rounded-lg bg-[var(--surface)] border border-[var(--border)] p-3" aria-live="polite">
+                                <h4 class="font-semibold mb-2" data-i18n="guidance_answer_title">From your reviewed document</h4>
+                                <p id="prescription-guidance-answer" class="text-base whitespace-pre-wrap"></p>
+                            </div>
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="guidance_safety">This explains the document. It does not diagnose illness or change medicine amounts.</p>
+                        </div>
+                        <div id="ai-chat-messages" class="vc-chat-feed rounded-lg border border-[var(--border)]" aria-live="polite">
+                            <div class="chat-bubble-assistant text-base text-[var(--text)]"><strong class="text-[var(--primary)] block mb-1" data-i18n="chat_assistant_label">Medical assistant</strong><span data-i18n="chat_welcome">Ask about the words and directions in your reviewed prescription.</span></div>
+                        </div>
+                        <form id="ai-chat-form" class="flex flex-col sm:flex-row gap-2" onsubmit="handleAIChatSubmit(event)">
+                            <input type="text" id="ai-chat-input" class="form-input flex-1" placeholder="Ask about the medicine name, dose or timing…" maxlength="1200" autocomplete="off" required>
+                            <button type="submit" id="ai-chat-send" class="btn btn-primary touch-target"><i data-lucide="send" class="w-4 h-4"></i><span data-i18n="chat_send">Send</span></button>
+                        </form>
+                        <p class="text-base text-[var(--text-muted)]">This assistant only explains readable document details. For symptoms, side effects, unclear writing or treatment decisions, contact a qualified healthcare professional.</p>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW: VILLAGECARE ASSISTANT (VOICE & CHATBOT)
+                     ========================================================================= -->
+                <section id="view-voice" class="dashboard-view space-y-6">
+                    <header class="page-intro-header">
+                        <div class="flex items-start gap-3">
+                            <span class="section-icon-badge tone-purple"><i data-lucide="mic" class="w-5 h-5"></i></span>
+                            <div>
+                                <h2 class="section-heading text-[var(--text)]" data-i18n="voice_title">VillageCare Assistant</h2>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="voice_intro">Have a healthcare conversation by speaking or typing in English, Hindi, Telugu, or Tamil.</p>
+                            </div>
+                        </div>
+                        <button type="button" id="voice-new-chat" class="btn btn-outline touch-target" onclick="startNewVoiceConversation()">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span data-i18n="voice_new_chat">New conversation</span>
+                        </button>
+                    </header>
+
+                    <div id="voice-privacy-notice" class="hospital-card p-4 voice-notice" hidden>
+                        <p class="text-base text-[var(--text)]" data-i18n="voice_privacy">Your browser may use its speech service for voice input. VillageCare only saves the resulting text.</p>
+                        <button type="button" id="voice-privacy-accept" class="btn btn-outline touch-target mt-3" data-i18n="voice_privacy_accept">Allow microphone &amp; continue</button>
+                    </div>
+
+                    <div class="vc-chat-shell">
+                        <div class="vc-chat-header">
+                            <div class="flex flex-wrap items-center gap-3 flex-1 min-w-0">
+                                <label for="voice-language" class="sr-only" data-i18n="voice_language_label">Assistant language</label>
+                                <select id="voice-language" class="form-select touch-target sm:w-auto">
+                                    <option value="en">English (India) – en-IN</option>
+                                    <option value="hi">हिंदी (Hindi) – hi-IN</option>
+                                    <option value="te">తెలుగు (Telugu) – te-IN</option>
+                                    <option value="ta">தமிழ் (Tamil) – ta-IN</option>
+                                </select>
+                                <label for="voice-doc-select" class="sr-only" data-i18n="voice_doc_label">Prescription context (optional)</label>
+                                <select id="voice-doc-select" class="form-select touch-target sm:w-auto">
+                                    <option value="" data-i18n="voice_general_option">General health &amp; symptom questions</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <label for="voice-tts-voice" class="voice-speed-label" data-i18n="voice_tts_label">Voice</label>
+                                <select id="voice-tts-voice" class="form-select touch-target voice-tts-select" aria-label="Voice"></select>
+                            </div>
+                        </div>
+
+                        <div class="px-4 py-3 border-b border-[var(--border)] bg-[var(--surface-soft)] flex flex-wrap items-center justify-between gap-3">
+                            <div class="voice-mic-panel">
+                                <button type="button" id="voice-start" class="btn btn-primary touch-target voice-mic-btn" onclick="toggleVoiceMicrophone()">
+                                    <i data-lucide="mic" class="w-4 h-4"></i>
+                                    <span id="voice-start-label" data-i18n="voice_start">Tap to speak</span>
+                                </button>
+                                <button type="button" id="voice-stop" class="btn btn-outline touch-target" onclick="stopAllAudioPlayback()" disabled>
+                                    <i data-lucide="square" class="w-4 h-4"></i>
+                                    <span data-i18n="voice_stop">Stop</span>
+                                </button>
+                                <span id="voice-status" class="voice-status" data-state="ready" aria-live="polite" data-i18n="voice_state_ready">Ready to speak</span>
+                            </div>
+                            <label class="flex items-center gap-2 text-base"><input id="voice-handsfree" type="checkbox"><span data-i18n="voice_handsfree">Listen again after each answer</span></label>
+                        </div>
+
+                        <p id="voice-error" class="px-4 pt-3 text-base text-[var(--danger)]" role="alert" hidden></p>
+                        <p id="voice-browser-note" class="px-4 pt-3 text-base text-[var(--text-muted)]" data-i18n="voice_browser_unsupported" hidden>Speech recognition is unavailable in this browser. Type your question below.</p>
+                        <p id="voice-live-transcript" class="px-4 pt-2 voice-live-transcript" aria-live="polite"></p>
+
+                        <div id="voice-transcript-review" class="m-4 p-4 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] space-y-3" hidden>
+                            <h3 id="voice-confirm-title" class="text-lg font-bold" data-i18n="voice_confirm_title">Recognized speech (edit if needed)</h3>
+                            <textarea id="voice-recognized-text" class="form-textarea" rows="3" maxlength="500" aria-labelledby="voice-confirm-title"></textarea>
+                            <label class="flex items-center gap-2 text-base"><input id="voice-quick-send" type="checkbox"><span data-i18n="voice_quick_send">Send recognized words automatically</span></label>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary" onclick="sendReviewedVoiceText()" data-i18n="voice_send_corrected">Send these words</button>
+                                <button type="button" class="btn btn-outline" onclick="useVoiceTextAsSymptom()" data-i18n="voice_use_symptom">Check symptom guidance</button>
+                                <button type="button" class="btn btn-outline" onclick="startVoiceRecognition()" data-i18n="voice_record_again">Record again</button>
+                            </div>
+                        </div>
+
+                        <div id="voice-chat-thread" class="vc-chat-feed" aria-live="polite">
+                            <div class="chat-bubble-assistant text-base text-[var(--text)]" id="voice-chat-welcome">
+                                <p class="font-semibold text-[var(--primary)]" data-i18n="voice_title">VillageCare Assistant</p>
+                                <p class="mt-1" data-i18n="voice_chat_empty">Ask a question about symptoms, first aid, human biology, clean water, nutrition, or a reviewed prescription. You can ask follow-up questions in the same chat.</p>
+                            </div>
+                        </div>
+
+                        <div id="voice-typing-indicator" class="mx-4 mb-3 vc-typing-indicator" hidden>
+                            <span data-i18n="voice_typing_status">VillageCare Assistant is preparing a response...</span>
+                        </div>
+
+                        <div class="vc-chat-composer space-y-2">
+                            <form id="voice-typed-form" class="flex flex-col sm:flex-row gap-2" onsubmit="submitTypedVoiceQuestion(event)">
+                                <input id="voice-typed-input" type="text" class="form-input flex-1" maxlength="500" autocomplete="off" data-i18n-placeholder="voice_input_placeholder" placeholder="Ask about health care, symptoms, or your prescription" required>
+                                <button type="submit" id="voice-submit" class="btn btn-primary touch-target">
+                                    <i data-lucide="send" class="w-4 h-4"></i><span data-i18n="voice_submit">Ask</span>
+                                </button>
+                            </form>
+                            <p class="text-base text-[var(--text-muted)]" data-i18n="chatbot_safety_note">This assistant gives general healthcare information only. It is not a doctor and cannot prescribe medicines.</p>
+                        </div>
+                    </div>
+
+                    <div id="voice-result" class="hospital-card p-4 sm:p-6 voice-result" hidden aria-live="polite">
+                        <p id="voice-question-label" class="text-base font-semibold text-[var(--text-muted)]"></p>
+                        <p id="voice-answer" class="voice-answer mt-2 whitespace-pre-line"></p>
+                        <p id="voice-sources" class="text-base text-[var(--primary)] font-medium mt-2" hidden></p>
+                        <div id="voice-call-actions" class="voice-call-actions mt-4" hidden>
+                            <a href="tel:112" class="btn btn-danger-outline touch-target">Call 112</a>
+                            <a href="tel:108" class="btn btn-danger-outline touch-target" data-i18n="voice_call_108">Call 108</a>
+                            <a href="tel:102" class="btn btn-outline touch-target" data-i18n="voice_call_102">Call 102</a>
+                        </div>
+                        <p id="voice-translation-notice" class="text-base text-[var(--text-muted)] mt-3" hidden></p>
+                        <p id="voice-tts-notice" class="text-base text-[var(--text-muted)] mt-3" hidden></p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <button type="button" class="btn btn-outline touch-target" onclick="replayVoiceAnswer()">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i><span data-i18n="voice_replay">Replay answer</span>
+                            </button>
+                            <button type="button" id="voice-stop-tts" class="btn btn-outline touch-target audio-stop-btn" onclick="stopAllAudioPlayback()">
+                                <i data-lucide="square" class="w-4 h-4"></i><span data-i18n="voice_stop_speaking">Stop audio</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="hospital-card p-4 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="voice_recent_title">Recent questions</h3>
+                            <button type="button" class="btn btn-outline touch-target" onclick="clearVoiceHistory()" data-i18n="voice_clear_history">Clear history</button>
+                        </div>
+                        <ul id="voice-history-list" class="voice-history-list mt-3" aria-live="polite"></ul>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 6: LANGUAGE SETTINGS
+                     ========================================================================= -->
+                <section id="view-language" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker" data-i18n="settings_kicker">Settings</span>
+                        <h2 class="page-intro-title" data-i18n="nav_lang_accessibility">Language &amp; Accessibility</h2>
+                        <p class="page-intro-subtitle" data-i18n="language_settings_desc">
+                            Select your preferred language for interface navigation, prescription translations, and voice instructions.
+                        </p>
+                    </div>
+
+                    <div class="hospital-card p-6 max-w-2xl mx-auto space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div onclick="selectLanguageOption('en')" id="lang-card-en" class="p-4 rounded-lg border clickable-card border-[var(--primary)] bg-[var(--primary-tint)] cursor-pointer text-center space-y-1">
+                                <h4 class="text-base font-bold text-[var(--text)]">English</h4>
+                                <p class="text-base text-[var(--text-muted)]">Clear medical English</p>
+                            </div>
+                            <div onclick="selectLanguageOption('hi')" id="lang-card-hi" class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer text-center space-y-1">
+                                <h4 class="text-base font-bold text-[var(--text)]">हिंदी (Hindi)</h4>
+                                <p class="text-base text-[var(--text-muted)]">सरल हिंदी</p>
+                            </div>
+                            <div onclick="selectLanguageOption('te')" id="lang-card-te" class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer text-center space-y-1">
+                                <h4 class="text-base font-bold text-[var(--text)]">తెలుగు (Telugu)</h4>
+                                <p class="text-base text-[var(--text-muted)]">సులభమైన తెలుగు</p>
+                            </div>
+                            <div onclick="selectLanguageOption('ta')" id="lang-card-ta" class="p-4 rounded-lg border clickable-card border-[var(--border)] hover:border-[var(--primary)] bg-[var(--surface)] cursor-pointer text-center space-y-1">
+                                <h4 class="text-base font-bold text-[var(--text)]">தமிழ் (Tamil)</h4>
+                                <p class="text-base text-[var(--text-muted)]">எளிய தமிழ்</p>
+                            </div>
+                        </div>
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="voice_settings_title">Indian Voice Selection</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="voice_settings_desc">Choose a voice for English (en-IN), Hindi (hi-IN), Telugu (te-IN), or Tamil (ta-IN). Your choice is saved across the app.</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="patient-voice-select" data-i18n="voice_indian_select_label">Preferred voice</label>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <select id="patient-voice-select" class="form-select flex-1" aria-label="Preferred Indian voice"></select>
+                                    <button type="button" id="patient-voice-test-btn" class="btn btn-outline touch-target" onclick="testSelectedPortalVoice()">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                        <span data-i18n="voice_test_listen">Test voice</span>
+                                    </button>
+                                    <button type="button" id="patient-voice-stop-btn" class="btn btn-outline touch-target audio-stop-btn" onclick="stopAllAudioPlayback()">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_stop">Stop</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <p id="patient-voice-availability-notice" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] text-base text-[var(--text)]" hidden></p>
+                            <div class="pt-3 space-y-2">
+                                <h4 class="text-base font-bold text-[var(--text)]" data-i18n="voice_test_suite_title">Voice Persona &amp; 4-Language Playback Verification</h4>
+                                <p class="text-sm text-[var(--text-muted)]" data-i18n="voice_test_suite_desc">Test natural Sarvam AI regional speech independently for English, Hindi, Telugu, and Tamil.</p>
+                                <div id="patient-voice-test-suite" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                            </div>
+                        </div>
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="speech_speed_title">Speech Speed</h3>
+                                    <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="speech_speed_desc">Choose how fast spoken text plays across all pages.</p>
+                                </div>
+                                <span id="patient-speech-rate-value" class="badge font-bold">1.0x</span>
+                            </div>
+                            <input type="range" id="patient-speech-rate" class="w-full" min="0.75" max="1.5" step="0.05" value="1" aria-label="Speech Speed">
+                        </div>
+                        <div class="border-t border-[var(--border)] pt-4 space-y-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--text)]" data-i18n="text_scale_title">Text Size</h3>
+                                <p class="text-base text-[var(--text-muted)] mt-0.5" data-i18n="text_scale_desc">Adjust text size across the entire website.</p>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Text Size">
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="small" onclick="setTextScale('small')" data-i18n="text_scale_small">Small</button>
+                                <button type="button" class="btn btn-primary text-scale-btn" data-scale="normal" onclick="setTextScale('normal')" data-i18n="text_scale_normal">Normal</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="large" onclick="setTextScale('large')" data-i18n="text_scale_large">Large</button>
+                                <button type="button" class="btn btn-outline text-scale-btn" data-scale="xlarge" onclick="setTextScale('xlarge')" data-i18n="text_scale_xlarge">Extra Large</button>
+                            </div>
+                        </div>
+                        <div class="text-right pt-2">
+                            <button onclick="saveSelectedLanguagePreference()" class="btn btn-primary touch-target">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                                <span data-i18n="save_language_btn">Save Language Preference</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 5: SYMPTOM INFORMATION (I FEEL SICK)
+                     ========================================================================= -->
+                <section id="view-health" class="dashboard-view space-y-6">
+                    <div class="hospital-card card-surface-sage p-5 sm:p-6 space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="section-icon-badge tone-sage"><i data-lucide="stethoscope" class="w-5 h-5"></i></span>
+                            <div>
+                                <h2 class="text-xl font-bold text-[var(--text)]" data-i18n="symptom_title">Symptom information</h2>
+                                <p class="text-base text-[var(--text)] mt-1" data-i18n="symptom_intro">Choose or type a symptom to read general information and when to get help.</p>
+                            </div>
+                        </div>
+                        <form id="symptom-search-form" class="space-y-3" onsubmit="handleSymptomSearch(event)">
+                            <label class="form-label" for="symptom-query" data-i18n="symptom_label">What are you feeling?</label>
+                            <input id="symptom-query" class="form-input" list="symptom-topics" maxlength="100" data-i18n-placeholder="symptom_placeholder" placeholder="For example: fever, cough, or loose motions" required>
+                            <datalist id="symptom-topics"></datalist>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-outline touch-target" onclick="searchSymptom('fever')"><i data-lucide="thermometer" class="w-4 h-4"></i><span data-i18n="symptom_fever">Fever</span></button>
+                                <button type="button" class="btn btn-outline touch-target" onclick="searchSymptom('cough')"><i data-lucide="wind" class="w-4 h-4"></i><span data-i18n="symptom_cough">Cough</span></button>
+                                <button type="button" class="btn btn-outline touch-target" onclick="searchSymptom('loose motions')"><i data-lucide="droplet" class="w-4 h-4"></i><span data-i18n="symptom_loose">Loose motions</span></button>
+                            </div>
+                            <button type="submit" class="btn btn-primary touch-target"><i data-lucide="search" class="w-4 h-4"></i><span data-i18n="symptom_submit">Show information</span></button>
+                        </form>
+                        <div id="symptom-result" class="hidden rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-4 space-y-3" aria-live="polite"></div>
+                        <p class="text-base text-[var(--text)]" data-i18n="symptom_note">This page cannot diagnose an illness. Ask a doctor or health worker for personal advice.</p>
+                    </div>
+                    <section class="hospital-card card-surface-ice space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="section-icon-badge tone-cobalt"><i data-lucide="shield-check" class="w-5 h-5"></i></span>
+                            <h3 class="text-xl font-bold" data-i18n="vaccine_calculator_title">Child vaccination date estimate</h3>
+                        </div>
+                        <label class="form-group"><span class="form-label" data-i18n="vaccine_dob_label">Child's date of birth</span><input id="vaccine-child-dob" type="date" class="form-input"></label>
+                        <button type="button" class="btn btn-primary" onclick="calculateChildVaccines()" data-i18n="vaccine_calculate">Show estimated dates</button>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="vaccine_schedule_notice">These dates are estimates. Confirm them at your health centre.</p>
+                        <div id="vaccine-date-results" class="space-y-2" aria-live="polite"></div>
+                    </section>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 6: HEALTH GUIDES (Topics -> Category Articles -> Individual Guide)
+                     ========================================================================= -->
+                <section id="view-guides" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker" data-i18n="nav_my_health">My Health</span>
+                        <h2 class="page-intro-title" data-i18n="health_guides_title">Health guides</h2>
+                        <p class="page-intro-subtitle" data-i18n="health_guides_topics_intro">Select a health topic to open its guides.</p>
+                    </div>
+
+                    <div class="hospital-card space-y-4">
+                        <div id="guide-topics-panel" class="space-y-4">
+                            <div id="guide-topics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                        </div>
+
+                        <div id="guide-articles-panel" class="space-y-4" hidden>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+                                <button type="button" id="btn-back-to-guide-topics" class="btn btn-outline" onclick="showGuideTopicList()">
+                                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                    <span data-i18n="back_to_topics">Back to topics</span>
+                                </button>
+                                <h3 id="selected-guide-topic-title" class="text-lg font-bold text-[var(--text)]"></h3>
+                            </div>
+                            <div id="guide-categories-filter" class="flex flex-wrap gap-2" aria-label="Health guide categories"></div>
+                            <div id="full-healthcare-guides-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        </div>
+
+                        <div id="guide-detail-panel" class="space-y-4" hidden>
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+                                <button type="button" id="btn-back-to-guide-list" class="btn btn-outline" onclick="goBackPatientView()">
+                                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                    <span data-i18n="back_to_guides">Back to guides</span>
+                                </button>
+                                <span id="guide-detail-category-badge" class="badge badge-info"></span>
+                            </div>
+                            <article class="space-y-4">
+                                <h3 id="guide-detail-title" class="text-2xl font-bold text-[var(--heading)]"></h3>
+                                <p id="guide-detail-content" class="text-base text-[var(--text)] leading-relaxed whitespace-pre-line"></p>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="guide-detail-listen-btn" class="btn btn-primary touch-target">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                        <span data-i18n="listen">Listen</span>
+                                    </button>
+                                    <button type="button" class="btn btn-outline audio-stop-btn touch-target" onclick="stopAllAudioPlayback()">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                        <span data-i18n="btn_stop">Stop</span>
+                                    </button>
+                                </div>
+                                <div id="guide-detail-warning-box" class="p-4 bg-[var(--warn-bg)] rounded-lg border border-[var(--warn-text)] text-[var(--warn-text)] text-base flex items-start gap-2" hidden>
+                                    <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0"></i>
+                                    <span id="guide-detail-warning-text"></span>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =========================================================================
+                     VIEW 7: EMERGENCY ASSISTANCE
+                     ========================================================================= -->
+                <section id="view-emergency" class="dashboard-view space-y-6">
+                    <div class="hospital-card card-surface-coral p-6">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 shrink-0 rounded-lg bg-[var(--danger)] text-[var(--cream-ink)] flex items-center justify-center">
+                                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h2 class="text-xl font-bold text-[var(--danger)]" data-i18n="emergency_title">Emergency Medical Assistance</h2>
+                                <p class="text-base sm:text-base text-[var(--danger)] mt-0.5" data-i18n="emergency_subtitle">
+                                    If you or someone in your village requires immediate critical medical care, use these government 24/7 toll-free lines immediately.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" aria-label="Emergency phone numbers">
+                        <a href="tel:108" class="btn btn-danger-outline touch-target col-span-1 min-h-[72px] text-2xl">108 · <span data-i18n="emergency_call_108">Call ambulance</span></a>
+                        <a href="tel:102" class="btn btn-outline touch-target">102 · <span data-i18n="emergency_call_102">Patient transport</span></a>
+                        <a href="tel:112" class="btn btn-outline touch-target">112 · <span data-i18n="emergency_call_112">Emergency help</span></a>
+                        <a href="tel:104" class="btn btn-outline touch-target">104 · <span data-i18n="emergency_call_104">Health information</span></a>
+                        <a href="tel:181" class="btn btn-outline touch-target">181 · <span data-i18n="emergency_call_181">Women helpline</span></a>
+                        <a href="tel:1098" class="btn btn-outline touch-target">1098 · <span data-i18n="emergency_call_1098">Child helpline</span></a>
+                        <a id="emergency-caregiver-link" class="btn btn-outline touch-target" hidden></a>
+                    </div>
+                    <div class="hospital-card p-5 space-y-3">
+                        <h3 class="text-xl font-bold text-[var(--danger)]" data-i18n="emerg_request_title">Request Urgent Assistance</h3>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="emerg_request_notice">VillageCare alerts your assigned health worker and team, but does NOT replace 108/112 ambulance services. Call 108 immediately in emergencies.</p>
+                        <form id="pat-emerg-form" onsubmit="window.CareConnect.submitPatientEmergencyCase(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="emerg_urgency_label">Urgency</span><select id="pat-emerg-urgency" class="form-select"><option value="critical">Critical</option><option value="high" selected>High</option><option value="moderate">Moderate</option></select></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="th_phone">Contact Phone</span><input id="pat-emerg-phone" type="tel" class="form-input" maxlength="30" placeholder="Optional phone number"></label>
+                            <label class="form-group mb-0 md:col-span-2"><span class="form-label" data-i18n="emerg_symptoms_label">What is happening?</span><input id="pat-emerg-symptoms" required class="form-input" maxlength="1000" placeholder="Describe urgent symptoms cleanly..."></label>
+                            <label class="form-group mb-0 md:col-span-2"><span class="form-label" data-i18n="emerg_location_label">Village / Landmark</span><input id="pat-emerg-location" class="form-input" maxlength="255" placeholder="Your location"></label>
+                            <div class="md:col-span-2 text-right"><button type="submit" class="btn btn-danger-outline touch-target" data-i18n="emerg_submit_btn">Send Urgent Alert</button></div>
+                        </form>
+                        <div id="pat-emergency-cases-list" class="space-y-2 pt-2"></div>
+                    </div>
+                    <div class="hospital-card p-5 space-y-3">
+                        <h3 class="text-xl font-bold" data-i18n="ambulance_location_title">Share your location with someone you trust</h3>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="ambulance_location_notice">VillageCare does not notify an ambulance. Call 108 directly.</p>
+                        <button type="button" class="btn btn-primary" onclick="prepareAmbulanceLocationShare()" data-i18n="ambulance_share_location">Share my location</button>
+                        <p id="ambulance-operator-prompt" class="text-base" data-i18n="ambulance_operator_prompt">Tell the 108 operator your location, phone number, what happened, how many people need help, and a landmark.</p>
+                        <div id="ambulance-share-links" class="flex gap-2 flex-wrap" hidden></div>
+                    </div>
+                    <section class="hospital-card p-5">
+                        <h3 class="text-xl font-bold" data-i18n="first_aid_title">First aid guides</h3>
+                        <div id="first-aid-guides-list" class="mt-3 space-y-4"></div>
+                    </section>
+                    <section id="emergency-find-health-center" class="hospital-card p-5 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl font-bold flex items-center gap-2">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-[var(--primary)]"></i>
+                                    <span data-i18n="facility_title">Find Health Center</span>
+                                </h3>
+                                <p class="text-base text-[var(--text-muted)] mt-1" data-i18n="facility_permission_explanation">
+                                    We only request your device location when you click "Use My Current Location" to find the closest hospitals and health centers. Your GPS location is not saved.
+                                </p>
+                                <p id="facility-active-location" class="text-base font-semibold text-[var(--text)] mt-2" data-i18n="facility_default_location_label">Location not set — click "Use My Current Location" or search a village, district, or PIN code.</p>
+                            </div>
+                            <button type="button" id="btn-use-current-location" class="btn btn-primary touch-target shrink-0" onclick="sortFacilitiesByLocation()">
+                                <i data-lucide="locate-fixed" class="w-4 h-4"></i>
+                                <span data-i18n="facility_share_location">Use My Current Location</span>
+                            </button>
+                        </div>
+
+                        <div id="facility-location-loading" class="hidden rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-3 text-base font-medium text-[var(--primary)] flex items-center gap-2" aria-live="polite">
+                            <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
+                            <span data-i18n="facility_locating_status">Detecting your current location...</span>
+                        </div>
+
+                        <div id="facility-location-error" class="hidden rounded-lg border border-[var(--warn-text)] bg-[var(--warn-bg)] p-3 text-base text-[var(--warn-text)] space-y-2" aria-live="polite">
+                            <p id="facility-location-error-text"></p>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="sortFacilitiesByLocation()" data-i18n="facility_retry_location">Retry location</button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="focusManualFacilitySearch()" data-i18n="facility_enter_manually">Enter village or PIN code</button>
+                            </div>
+                        </div>
+
+                        <form id="facility-manual-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" onsubmit="handleManualFacilitySearch(event)">
+                            <input type="text" id="facility-manual-search" class="form-input lg:col-span-2" placeholder="Search village, town, district, or PIN code" data-i18n-placeholder="facility_manual_placeholder" maxlength="120">
+                            <select id="facility-district-filter" class="form-select" aria-label="District"><option value="" data-i18n="facility_all_districts">All districts</option></select>
+                            <select id="facility-type-filter" class="form-select" aria-label="Facility type">
+                                <option value="" data-i18n="facility_all_types">All types</option>
+                                <option value="government hospital">Government hospital</option>
+                                <option value="PHC">PHC</option>
+                                <option value="CHC">CHC</option>
+                                <option value="district hospital" data-i18n="facility_district_hospital">District hospital</option>
+                                <option value="other">Other registered facility</option>
+                            </select>
+                            <div class="flex gap-2">
+                                <select id="facility-radius-select" class="form-select flex-1" aria-label="Search radius" onchange="loadFacilities()">
+                                    <option value="10">Within 10 km</option>
+                                    <option value="25" selected>Within 25 km</option>
+                                    <option value="50">Within 50 km</option>
+                                    <option value="100">Within 100 km</option>
+                                    <option value="">All distances</option>
+                                </select>
+                                <button type="submit" id="facility-manual-search-btn" class="btn btn-outline shrink-0">
+                                    <i data-lucide="search" class="w-4 h-4"></i>
+                                    <span data-i18n="facility_search_btn">Search</span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="facility-radius-prompt" class="hidden flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)]">
+                            <span id="facility-radius-summary" class="text-base text-[var(--text)]"></span>
+                            <button type="button" id="facility-expand-radius-btn" class="btn btn-outline btn-sm" onclick="expandFacilityRadius()" data-i18n="facility_expand_radius">Expand search radius</button>
+                        </div>
+
+                        <div id="facility-map-container" class="space-y-3"></div>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="facility_sample_notice">Confirm the facility, services, and hours before travelling.</p>
+                        <div id="facility-directory-list" class="space-y-3"></div>
+                    </section>
+                </section>
+
+                <!-- VIEW: PATIENT APPOINTMENTS -->
+                <section id="view-appointments" class="dashboard-view space-y-6">
+                    <div class="hospital-card card-surface-coral p-6 space-y-3">
+                        <h2 class="text-xl font-bold text-[var(--text)]" data-i18n="nav_appointments">Appointments</h2>
+                        <p class="text-base text-[var(--text-muted)]" data-i18n="appt_patient_intro">Book an in-person, audio, or video consultation with your assigned healthcare worker.</p>
+                        <div id="pat-available-slots-list" class="flex flex-wrap gap-2"></div>
+                        <form id="pat-appt-form" onsubmit="window.CareConnect.submitPatientAppointment(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="appt_date_label">Date</span><input id="pat-appt-date" type="date" required class="form-input"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="appt_time_label">Time (24h)</span><input id="pat-appt-time" type="time" required class="form-input"></label>
+                            <label class="form-group mb-0"><span class="form-label" data-i18n="appt_type_label">Consultation Type</span><select id="pat-appt-type" class="form-select"><option value="in_person">In-Person Visit</option><option value="audio">Audio Consultation</option><option value="video">Video Consultation</option></select></label>
+                            <label class="form-group mb-0 md:col-span-3"><span class="form-label" data-i18n="appt_reason_label">Reason (optional)</span><input id="pat-appt-reason" type="text" class="form-input" maxlength="500"></label>
+                            <div class="md:col-span-3 text-right"><button type="submit" class="btn btn-primary touch-target" data-i18n="btn_book_appointment">Book Appointment</button></div>
+                        </form>
+                    </div>
+                    <div id="pat-appointments-list" class="space-y-3"></div>
+                    <article id="patient-appt-guide-card" class="vc-appt-guide-card space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+                            <div>
+                                <h3 class="text-lg font-bold text-[var(--heading)]" data-i18n="appt_guide_title">How to Book an Appointment</h3>
+                                <p class="text-base text-[var(--text-muted)]" data-i18n="appt_guide_intro">Follow these simple steps to request an in-person, audio, or video visit with your health worker:</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="appt-guide-listen-btn" class="btn btn-outline btn-sm" onclick="window.CareConnect.speakAppointmentGuide()">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i><span data-i18n="listen">Listen</span>
+                                </button>
+                                <button type="button" id="appt-guide-stop-btn" class="btn btn-outline btn-sm audio-stop-btn" onclick="stopAllAudioPlayback()">
+                                    <i data-lucide="square" class="w-4 h-4"></i><span data-i18n="btn_stop">Stop</span>
+                                </button>
+                            </div>
+                        </div>
+                        <ol class="vc-appt-guide-list text-base text-[var(--text)]">
+                            <li data-i18n="appt_step_1">1. Sign in to the Patient Portal.</li>
+                            <li data-i18n="appt_step_2">2. Open the Appointments section (from My Health or Help).</li>
+                            <li data-i18n="appt_step_3">3. Check your assigned healthcare worker shown at the top of the Help or Appointments page.</li>
+                            <li data-i18n="appt_step_4">4. Look at any published available dates and time slots above the booking form.</li>
+                            <li data-i18n="appt_step_5">5. Tap a slot (or choose your preferred future Date and 24-hour Time) and select In-Person, Audio, or Video.</li>
+                            <li data-i18n="appt_step_6">6. Type your visit reason or notes if needed.</li>
+                            <li data-i18n="appt_step_7">7. Review the date, time, consultation type, and notes carefully.</li>
+                            <li data-i18n="appt_step_8">8. Tap Book Appointment to confirm your request.</li>
+                            <li data-i18n="appt_step_9">9. Wait for confirmation — your appointment will appear below with its status (Pending until approved).</li>
+                            <li data-i18n="appt_step_10">10. Under My Appointments below, you can view status, Reschedule a pending or approved visit, or Cancel if plans change.</li>
+                        </ol>
+                    </article>
+                </section>
+
+                <!-- VIEW: PATIENT MESSAGES (Full-Width Messaging Shell) -->
+                <section id="view-messages" class="dashboard-view space-y-6">
+                    <div class="vc-chat-shell">
+                        <div class="vc-chat-header">
+                            <div>
+                                <h2 class="section-heading text-[var(--text)]" data-i18n="nav_messages">Messages</h2>
+                                <p class="text-base text-[var(--text-muted)]" id="pat-msg-peer-header">Healthcare Worker</p>
+                            </div>
+                            <button type="button" onclick="window.CareConnect.loadPatientMessagesView()" class="btn btn-outline btn-sm" data-i18n="btn_refresh">Refresh</button>
+                        </div>
+                        <div id="pat-messages-feed" class="vc-chat-feed" aria-live="polite"></div>
+                        <form id="pat-msg-form" onsubmit="window.CareConnect.sendPatientMessage(event)" class="vc-chat-composer space-y-3">
+                            <input id="pat-msg-body" type="text" class="form-input" maxlength="2000" placeholder="Write a message to your health worker...">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <input id="pat-msg-file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" class="text-base">
+                                <button type="submit" class="btn btn-primary touch-target"><i data-lucide="send" class="w-4 h-4"></i> <span data-i18n="btn_send_message">Send Message</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- VIEW: UNIFIED MEDICAL RECORD -->
+                <section id="view-unified-record" class="dashboard-view space-y-6">
+                    <div class="page-intro-header">
+                        <span class="page-kicker">Medical History</span>
+                        <h2 class="page-intro-title" data-i18n="nav_unified_record">My Medical Record</h2>
+                        <p class="page-intro-subtitle" data-i18n="unified_record_intro">Complete medical summary including documents, medicines, consultations, follow-ups, appointments, and emergency history.</p>
+                    </div>
+                    <div id="pat-unified-record-body" class="space-y-4"></div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Fixed Bottom Navigation (4 Simple Rural Actions) -->
+    <nav id="patient-mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button type="button" class="mobile-bottom-nav-btn active" data-bottom-view="dashboard" onclick="switchPatientView('dashboard')">
+            <i data-lucide="house" class="w-5 h-5"></i>
+            <span data-i18n="nav_home">Home</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="my-health" onclick="switchPatientView('my-health')">
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            <span data-i18n="nav_my_health">My Health</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="get-help" onclick="switchPatientView('get-help')">
+            <i data-lucide="life-buoy" class="w-5 h-5"></i>
+            <span data-i18n="nav_help">Help</span>
+        </button>
+        <button type="button" class="mobile-bottom-nav-btn" data-bottom-view="more" onclick="switchPatientView('more')">
+            <i data-lucide="grid-2x2" class="w-5 h-5"></i>
+            <span data-i18n="nav_more">More</span>
+        </button>
+    </nav>
+
+    <!-- Patient Mobile "More" Drawer Sheet -->
+    <div id="patient-mobile-more-sheet" class="mobile-more-sheet" role="dialog" aria-modal="true" aria-labelledby="patient-more-title" onclick="if (event.target === this) togglePatientMoreSheet(false)">
+        <div class="mobile-more-panel">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+                <h3 id="patient-more-title" class="text-lg font-bold text-[var(--text)]" data-i18n="nav_short_more">More</h3>
+                <button type="button" class="btn btn-outline btn-sm" onclick="togglePatientMoreSheet(false)" aria-label="Close menu" data-i18n="btn_close">Close</button>
+            </div>
+            <div class="mobile-more-list">
+                <button type="button" class="mobile-more-item" onclick="switchPatientView('profile')"><i data-lucide="user-round" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_my_profile">My Profile</span></button>
+                <button type="button" class="mobile-more-item" onclick="switchPatientView('language')"><i data-lucide="languages" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="nav_lang_accessibility">Language &amp; Accessibility</span></button>
+                <button type="button" class="mobile-more-item" onclick="requestReminderNotifications(); togglePatientMoreSheet(false);"><i data-lucide="bell" class="w-5 h-5 text-[var(--primary)]"></i><span data-i18n="notifications_title">Notifications</span></button>
+                <button type="button" class="mobile-more-item is-danger" onclick="handleLogout()"><i data-lucide="log-out" class="w-5 h-5"></i><span data-i18n="nav_logout">Logout</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/js/api.js?v=23"></script>
+    <script src="/static/js/i18n.js?v=23"></script>
+    <script src="/static/js/ui_accessibility.js?v=23"></script>
+    <script src="/static/js/pwa.js?v=23"></script>
+    <script src="/static/js/facility_map.js?v=23"></script>
+    <script src="/static/js/camera.js?v=23"></script>
+    <script src="/static/js/tts.js?v=23"></script>
+    <script src="/static/js/voice.js?v=23"></script>
+    <script src="/static/js/patient.js?v=23"></script>
+    <script src="/static/js/webrtc_call.js?v=23"></script>
+    <script src="/static/js/care_connect.js?v=23"></script>
+    <script src="/static/js/navigation_guide.js?v=23"></script>
+</body>
+</html>
+
+
+
+
