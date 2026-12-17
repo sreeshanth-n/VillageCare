@@ -8,9 +8,7 @@ VillageCare is a rural healthcare assistance web platform built for patients, co
 
 **Built with:** Python · FastAPI · SQLAlchemy · SQLite · HTML/CSS/JavaScript · Tesseract OCR
 
-![VillageCare patient dashboard](app/static/img/previews/patient-dashboard.png)
-
-*Patient portal dashboard*
+_Blue-theme screenshots are not yet available in the repository. The README will include the approved screenshots when they are added._
 
 <details>
 <summary>Contents</summary>
@@ -67,17 +65,13 @@ The platform has three roles: **Patients** can manage health information and app
 
 ## Screenshots
 
-| Patient portal | Healthcare worker portal |
-|---|---|
-| ![Patient dashboard](app/static/img/previews/patient-dashboard.png) | ![Worker portal](app/static/img/previews/worker-portal.png) |
+The existing preview images show the previous green-themed interface, so they are omitted pending the latest approved blue-themed captures.
 
-| Administrator portal | Prescription review |
-|---|---|
-| ![Admin portal](app/static/img/previews/admin-portal.png) | ![Prescription OCR review](app/static/img/previews/prescription-vision.png) |
-
-![Voice assistant](app/static/img/previews/voice-assistant.png)
-
-*Voice assistant and speech controls*
+- Patient Dashboard — blue-themed screenshot needed
+- Healthcare Worker Portal — blue-themed screenshot needed
+- Administrator Portal — blue-themed screenshot needed
+- Prescription OCR — blue-themed screenshot needed
+- Voice Assistant — blue-themed screenshot needed
 
 ## Technology
 
